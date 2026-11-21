@@ -1,0 +1,14 @@
+{
+  "id": "leijiazui-site-designation",
+  "placeId": "leijiazui-site",
+  "title": "列入武汉市文物保护单位",
+  "description": "武汉市政府 2023 年 12 月 6 日成文的通知将此处列入第六批市级文物保护单位，通知于 12 月 12 日上网发布。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

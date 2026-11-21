@@ -1,0 +1,26 @@
+{
+  "id": "hankou-new-market",
+  "slug": "hankou-new-market",
+  "name": "汉口新市场旧址",
+  "aliases": ["民众乐园"],
+  "summary": "江汉区的历史建筑，名录记载年代为1918—1920年。",
+  "description": "市政府公报名单序号 14 将该处列为汉口新市场旧址，年代栏为 1918 至 1920 年。武汉市档案馆的文章称其 1919 年建成，曾用汉口新市场之名，后来称为民众乐园。",
+  "category": "architecture",
+  "districts": ["江汉区"],
+  "recordedPeriod": "1918—1920年",
+  "address": "江汉区中山大道704号",
+  "existence": {
+    "precision": "range",
+    "startYear": 1918,
+    "endYear": 1920
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-new-market-built", "hankou-new-market-designation"],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-municipal-heritage-sixth-gazette",
+    "wuhan-archives-hankou-new-market"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

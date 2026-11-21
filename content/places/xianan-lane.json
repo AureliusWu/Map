@@ -1,0 +1,24 @@
+{
+  "id": "xianan-lane",
+  "slug": "xianan-lane",
+  "name": "咸安坊",
+  "aliases": [],
+  "summary": "江岸区的里分住宅，现有两份资料记载的年代不同。",
+  "description": "市政府公报名单将咸安坊列在序号 12，年代栏写作 1915 年。武汉市政府门户网站 2023 年刊载的报道则称其于 1933 年建成。本档案并列两种记载，建成年份待查。",
+  "category": "district",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1915 年（名录）",
+  "address": "江岸区鄱阳街21号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["xianan-lane-designation"],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-municipal-heritage-sixth-gazette",
+    "wuhan-xianan-lane-renewal-report"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

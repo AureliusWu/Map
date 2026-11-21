@@ -17,6 +17,17 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              { name: "archive-data", test: /[\\/]content[\\/].*\.json$/ },
+            ],
+          },
+        },
+      },
+    },
     server: {
       host: "127.0.0.1",
       proxy: secret

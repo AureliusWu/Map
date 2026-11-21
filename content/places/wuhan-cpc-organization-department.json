@@ -1,0 +1,22 @@
+{
+  "id": "wuhan-cpc-organization-department",
+  "slug": "wuhan-cpc-organization-department",
+  "name": "武汉中共中央组织部旧址",
+  "aliases": [],
+  "summary": "江岸区的历史建筑，名录记载年代为1921年。",
+  "description": "公布资料记载的年代为1921年。见市政府公报名单序号 1。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1921年",
+  "address": "江岸区铭新街13号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1921
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-cpc-organization-department-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

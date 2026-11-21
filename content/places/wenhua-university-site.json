@@ -1,0 +1,21 @@
+{
+  "id": "wenhua-university-site",
+  "slug": "wenhua-university-site",
+  "name": "文华大学旧址",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为20世纪初。",
+  "description": "公布资料记载的年代为20世纪初。见市政府公报名单序号 16。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "20世纪初",
+  "address": "武昌区湖北中医药大学昙华林校区",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["wenhua-university-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

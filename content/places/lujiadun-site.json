@@ -1,0 +1,20 @@
+{
+  "id": "lujiadun-site",
+  "slug": "lujiadun-site",
+  "name": "鲁家墩遗址",
+  "aliases": [],
+  "summary": "新洲区的遗址或纪念地，名录记载年代为周代。",
+  "description": "公布资料记载的年代为周代。见市政府公报名单序号 34。",
+  "category": "site",
+  "districts": ["新洲区"],
+  "recordedPeriod": "周代",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["lujiadun-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

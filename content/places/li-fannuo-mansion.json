@@ -1,0 +1,22 @@
+{
+  "id": "li-fannuo-mansion",
+  "slug": "li-fannuo-mansion",
+  "name": "李凡诺夫公馆旧址",
+  "aliases": [],
+  "summary": "江岸区的历史建筑，名录记载年代为1902年。",
+  "description": "公布资料记载的年代为1902年。见市政府公报名单序号 10。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1902年",
+  "address": "江岸区洞庭街88号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1902
+  },
+  "historicalNames": [],
+  "eventIds": ["li-fannuo-mansion-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

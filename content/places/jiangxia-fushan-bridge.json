@@ -1,0 +1,21 @@
+{
+  "id": "jiangxia-fushan-bridge",
+  "slug": "jiangxia-fushan-bridge",
+  "name": "浮山桥",
+  "aliases": [],
+  "summary": "江夏区的设施或工业遗产，名录记载年代为清代。",
+  "description": "公布资料记载的年代为清代。见市政府公报名单序号 42。",
+  "category": "infrastructure",
+  "districts": ["江夏区"],
+  "recordedPeriod": "清代",
+  "address": "江夏区湖泗街道浮山村下浮山湾",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["jiangxia-fushan-bridge-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

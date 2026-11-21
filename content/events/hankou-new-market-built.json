@@ -1,0 +1,14 @@
+{
+  "id": "hankou-new-market-built",
+  "placeId": "hankou-new-market",
+  "title": "汉口新市场建成",
+  "description": "武汉市档案馆的文章将原汉口新市场的建成年份记为 1919 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1919
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-archives-hankou-new-market"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

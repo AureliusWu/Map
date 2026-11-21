@@ -9,7 +9,7 @@ import {
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import type { PlaceRepository } from "../../data/repository";
-import type { Source } from "../../domain/schema";
+import type { Source, Story } from "../../domain/schema";
 import { formatTime } from "../../domain/time";
 import {
   categoryLabels,
@@ -30,6 +30,47 @@ function EvidenceLinks({ sources }: { sources: Source[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function StoryRouteNav({
+  story,
+  placeId,
+  repository,
+}: {
+  story: Story;
+  placeId: string;
+  repository: PlaceRepository;
+}) {
+  const index = story.steps.findIndex((step) => step.placeId === placeId);
+  if (index < 0) return null;
+  const links = [
+    { label: "上一站", step: story.steps[index - 1] },
+    { label: "下一站", step: story.steps[index + 1] },
+  ];
+  return (
+    <nav className="story-route-nav" aria-label="专题路线">
+      <p>
+        {story.title} · 第 {index + 1} / {story.steps.length} 站
+      </p>
+      <ul>
+        {links.map(({ label, step }) => {
+          if (!step) return null;
+          const { place } = repository.readStoryStep(step);
+          return (
+            <li key={label}>
+              <Link
+                className="text-link"
+                to={`/place/${place.slug}`}
+                state={{ storySlug: story.slug }}
+              >
+                {label} · {place.name}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
@@ -129,6 +170,13 @@ export default function PlaceDetail({
           )}
         </div>
       </section>
+      {story && (
+        <StoryRouteNav
+          story={story}
+          placeId={place.id}
+          repository={repository}
+        />
+      )}
       <div className="detail-grid">
         <div className="detail-main">
           <section
@@ -309,6 +357,7 @@ export default function PlaceDetail({
                       {source.accessedAt}
                     </time>
                   </p>
+                  {source.archiveId && <p>档案号或文号 {source.archiveId}</p>}
                   {source.notes && (
                     <p className="source-notes">{source.notes}</p>
                   )}

@@ -1,0 +1,44 @@
+# 时光地图 ChronoMap
+
+武汉老汉口的城市历史档案。R1 收录 3 处地点和逐条带出处的历史时间轴，可直接按名称或旧称搜索。地图视图在 R1 提供列表模式，浏览无需账号或高德凭据。
+
+## 本地运行
+
+需要 Node.js 24.x、npm。安装后打开终端显示的本地地址。
+
+```bash
+npm ci
+npm run dev
+```
+
+## 检查与生产预览
+
+```bash
+npm run check
+npm run test
+npm run build
+npx playwright install chromium
+npm run e2e
+npm run preview
+```
+
+`check` 包含格式、lint、strict 类型与资料校验。可以用 `npm run format` 自动整理格式。构建产物在 `dist/`。Playwright 对构建产物启动本地预览服务。若下载浏览器受限，可设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 为现有 Chromium 可执行文件的绝对路径：
+
+```bash
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
+```
+
+静态站点宿主须把应用路由（例如 `/place/jianghan-customs-museum`）回退至 `index.html`。静态文件直接按原路径提供。Vite 的 `preview` 只用于本地预览。
+
+## 增补资料
+
+1. 先在 `content/sources/` 加来源 JSON，记录题名、机构、原文链接、访问日期及支撑的事实。
+2. 在 `content/places/` 加地点，在 `content/events/` 加事件 JSON。每个文件写一个对象，ID 全库唯一，地点 slug 唯一。通过 `sourceIds`、`eventIds` 和 `placeId` 建立引用。
+3. 经授权的图片元数据放入 `content/media/`，本地图片放入 `public/media/`。提交前运行 `npm run check` 和 `npm run build`。
+4. 时间精度与权限字段详见 [内容政策](docs/CONTENT_POLICY.md)，现有 JSON 可作为格式样例。
+
+## 地图配置
+
+`.env.example` 列出供 R2 使用的公开 Web Key 与代理地址。R1 的 `MapAdapter` 返回列表状态，即便设置了这两个字段也不会加载 SDK。安全密钥由 R2 的服务端代理持有。更多信息见 [架构与 R2 交接](docs/ARCHITECTURE.md)。
+
+[开发任务书](docs/CODEX_R1.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)

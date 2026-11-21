@@ -1,0 +1,14 @@
+{
+  "id": "lianxi-temple-designation",
+  "placeId": "lianxi-temple",
+  "title": "列入武汉市文物保护单位",
+  "description": "1983 年，列入第二批武汉市文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1983
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

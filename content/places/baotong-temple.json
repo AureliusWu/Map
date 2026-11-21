@@ -1,0 +1,21 @@
+{
+  "id": "baotong-temple",
+  "slug": "baotong-temple",
+  "name": "宝通寺",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为明，清。",
+  "description": "公布资料记载的年代为明，清。出处可按名录总序号 20 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "明，清",
+  "address": "武汉市武昌区武珞路549号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["baotong-temple-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

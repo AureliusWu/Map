@@ -1,0 +1,22 @@
+{
+  "id": "wuchang-first-textile-mill",
+  "slug": "wuchang-first-textile-mill",
+  "name": "武昌第一纱厂旧址",
+  "aliases": [],
+  "summary": "武昌区的设施或工业遗产，名录记载年代为1919年。",
+  "description": "公布资料记载的年代为1919年。出处可按名录总序号 26 查询。",
+  "category": "infrastructure",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1919年",
+  "address": "武汉市武昌区临江大道76号蓝湾俊园",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1919
+  },
+  "historicalNames": [],
+  "eventIds": ["wuchang-first-textile-mill-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

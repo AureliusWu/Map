@@ -39,5 +39,6 @@
     "accuracy": "approximate",
     "sourceIds": ["amap-lihuangpi-road"],
     "notes": "沿江大道 162 号的街头博物馆是街区的参考点，代表沿江入口附近。"
-  }
+  },
+  "districts": ["江岸区"]
 }

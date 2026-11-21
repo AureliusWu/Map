@@ -1,0 +1,14 @@
+{
+  "id": "changchun-temple-designation",
+  "placeId": "changchun-temple",
+  "title": "列入湖北省文物保护单位",
+  "description": "1992 年，列入第三批湖北省文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1992
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wuchang-first-uprising-memorial-designation",
+  "placeId": "wuchang-first-uprising-memorial",
+  "title": "列入湖北省文物保护单位",
+  "description": "2008 年，列入第五批湖北省文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2008
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "fangyingtai-site-designation",
+  "placeId": "fangyingtai-site",
+  "title": "列入湖北省文物保护单位",
+  "description": "2014 年，列入第六批湖北省文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2014
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

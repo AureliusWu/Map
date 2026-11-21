@@ -4,6 +4,7 @@ import {
   Droplets,
   Landmark,
   MapPin,
+  Milestone,
   House,
   Search,
   X,
@@ -23,6 +24,7 @@ const icons = {
   infrastructure: Droplets,
   district: Building2,
   architecture: House,
+  site: Milestone,
 };
 
 function PlaceCard({
@@ -42,7 +44,9 @@ function PlaceCard({
   const firstDatedEvent = repository
     .listEvents(place)
     .find(({ time }) => time.precision !== "unknown");
-  const firstRecord = formatTime(firstDatedEvent?.time ?? place.existence);
+  const firstRecord =
+    place.recordedPeriod ??
+    formatTime(firstDatedEvent?.time ?? place.existence);
 
   return (
     <li>
@@ -53,6 +57,7 @@ function PlaceCard({
         <div className="card-body">
           <div className="card-meta">
             <span>{categoryLabels[place.category]}</span>
+            {place.districts && <span>{place.districts.join("、")}</span>}
             <span className="meta-dot" aria-hidden="true" />
             <span>{firstRecord}</span>
           </div>
@@ -105,17 +110,22 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
     rawDecade === "undated" && repository.hasUndatedPlaces
       ? "undated"
       : availableDecades.find((year) => String(year) === rawDecade);
+  const districts = repository.listDistricts();
+  const district = districts.find((value) => value === params.get("district"));
   const places = repository.searchPlaces(query, {
+    ...(district ? { district } : {}),
     ...(category ? { category } : {}),
     ...(decade === undefined ? {} : { decade }),
   });
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
-  const hasFilters = Boolean(query.trim() || category || decade !== undefined);
+  const hasFilters = Boolean(
+    query.trim() || category || district || decade !== undefined,
+  );
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "pin",
+    name: "q" | "decade" | "category" | "district" | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -155,7 +165,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           <br className="mobile-break" />
           读一座城<span>。</span>
         </h1>
-        <p>从老汉口到武昌，循着地点的时间线查阅武汉的城市档案。</p>
+        <p>循着三镇与郊区的地点档案，查阅武汉的历史时间线。</p>
         <Link className="text-link explore-stories" to="/stories">
           从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
@@ -219,6 +229,22 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                 {categories.map((item) => (
                   <option key={item} value={item}>
                     {categoryLabels[item]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              所在区
+              <select
+                value={district ?? ""}
+                onChange={(event) =>
+                  updateParam("district", event.target.value)
+                }
+              >
+                <option value="">全部区</option>
+                {districts.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
                   </option>
                 ))}
               </select>

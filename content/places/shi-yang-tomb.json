@@ -1,0 +1,22 @@
+{
+  "id": "shi-yang-tomb",
+  "slug": "shi-yang-tomb",
+  "name": "施洋烈士墓",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为1923年。",
+  "description": "公布资料记载的年代为1923年。出处可按名录总序号 14 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1923年",
+  "address": "武汉市武昌区武珞路509号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1923
+  },
+  "historicalNames": [],
+  "eventIds": ["shi-yang-tomb-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

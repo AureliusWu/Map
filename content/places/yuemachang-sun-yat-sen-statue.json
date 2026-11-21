@@ -1,0 +1,22 @@
+{
+  "id": "yuemachang-sun-yat-sen-statue",
+  "slug": "yuemachang-sun-yat-sen-statue",
+  "name": "阅马场孙中山铜像",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为1931年。",
+  "description": "公布资料记载的年代为1931年。出处可按名录总序号 28 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1931年",
+  "address": "武汉市武昌区武珞路1号首义广场内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1931
+  },
+  "historicalNames": [],
+  "eventIds": ["yuemachang-sun-yat-sen-statue-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "shengxiang-pagoda",
+  "slug": "shengxiang-pagoda",
+  "name": "胜像宝塔",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为元至正三年。",
+  "description": "公布资料记载的年代为元至正三年。出处可按名录总序号 10 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "元至正三年",
+  "address": "武汉市武昌区蛇山西山坡特1号黄鹤楼公园内",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["shengxiang-pagoda-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "wuhan-peasant-movement-institute",
+  "slug": "wuhan-peasant-movement-institute",
+  "name": "武汉农民运动讲习所旧址",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为1927年。",
+  "description": "公布资料记载的年代为1927年。出处可按名录总序号 2 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1927年",
+  "address": "武汉市武昌区红巷13号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-peasant-movement-institute-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

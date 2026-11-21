@@ -1,0 +1,14 @@
+{
+  "id": "wuhan-peasant-movement-institute-designation",
+  "placeId": "wuhan-peasant-movement-institute",
+  "title": "列入全国重点文物保护单位",
+  "description": "2001 年，列入第五批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2001
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

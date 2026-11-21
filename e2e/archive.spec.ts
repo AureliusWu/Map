@@ -27,7 +27,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(19);
+  await expect(page.getByRole("article")).toHaveCount(45);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -65,7 +65,7 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(19);
+  await expect(page.getByRole("article")).toHaveCount(45);
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -123,6 +123,8 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("地点类别")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByLabel("所在区")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
@@ -136,7 +138,7 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   const decade = page.getByLabel("档案年代");
   const category = page.getByLabel("地点类别");
   await decade.selectOption("1920");
-  await expect(page.getByRole("article")).toHaveCount(8);
+  await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/decade=1920/);
   await category.selectOption("infrastructure");
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
@@ -307,4 +309,26 @@ test("1927 专题区分两岸会址，每站均可回查史料", async ({ page }
   const target = page.locator("#event-fifth-congress-hankou-sessions");
   await expect(target).toBeFocused();
   await expect(target).toContainText("4 月 29 日至 5 月 9 日");
+});
+
+test("所在区和名录年代可联合筛选，返回后保留条件", async ({ page }) => {
+  await page.goto("/");
+  const district = page.getByLabel("所在区");
+  await district.selectOption("武昌区");
+  await page.getByLabel("档案年代").selectOption("1910");
+  const item = page.getByRole("link", { name: "起义门", exact: true });
+  await expect(item).toBeVisible();
+  await expect(page.getByRole("link", { name: "江汉关博物馆" })).toHaveCount(0);
+  await page.reload();
+  await expect(district).toHaveValue("武昌区");
+  await item.click();
+  await expect(
+    page.getByRole("term").filter({ hasText: "名录记载年代" }),
+  ).toBeVisible();
+  await expect(page.getByRole("region", { name: "历史时间轴" })).toContainText(
+    "2013 年",
+  );
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+  await expect(district).toHaveValue("武昌区");
+  await expect(page.getByLabel("档案年代")).toHaveValue("1910");
 });

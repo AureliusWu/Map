@@ -1,0 +1,22 @@
+{
+  "id": "gengzi-martyrs-tomb",
+  "slug": "gengzi-martyrs-tomb",
+  "name": "庚子革命烈士墓",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为1912年。",
+  "description": "公布资料记载的年代为1912年。出处可按名录总序号 15 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1912年",
+  "address": "武汉市武昌区小洪山2号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1912
+  },
+  "historicalNames": [],
+  "eventIds": ["gengzi-martyrs-tomb-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

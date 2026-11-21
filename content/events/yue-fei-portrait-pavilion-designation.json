@@ -1,0 +1,14 @@
+{
+  "id": "yue-fei-portrait-pavilion-designation",
+  "placeId": "yue-fei-portrait-pavilion",
+  "title": "列入湖北省文物保护单位",
+  "description": "2020 年，列入第八批湖北省文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2020
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

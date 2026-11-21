@@ -1,0 +1,22 @@
+{
+  "id": "yue-fei-portrait-pavilion",
+  "slug": "yue-fei-portrait-pavilion",
+  "name": "岳武穆遗像亭",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为1937年。",
+  "description": "公布资料记载的年代为1937年。出处可按名录总序号 38 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1937年",
+  "address": "武汉市武昌区蛇山西山坡特1号黄鹤楼公园内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1937
+  },
+  "historicalNames": [],
+  "eventIds": ["yue-fei-portrait-pavilion-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

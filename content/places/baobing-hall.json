@@ -1,0 +1,21 @@
+{
+  "id": "baobing-hall",
+  "slug": "baobing-hall",
+  "name": "抱冰堂",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为清。",
+  "description": "公布资料记载的年代为清。出处可按名录总序号 23 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "清",
+  "address": "武汉市武昌区武珞路47号首义公园广场内",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["baobing-hall-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

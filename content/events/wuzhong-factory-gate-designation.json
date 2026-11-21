@@ -1,0 +1,14 @@
+{
+  "id": "wuzhong-factory-gate-designation",
+  "placeId": "wuzhong-factory-gate",
+  "title": "列入武汉市文物保护单位",
+  "description": "2011 年，列入第五批武汉市文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

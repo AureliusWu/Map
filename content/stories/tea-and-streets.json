@@ -1,0 +1,23 @@
+{
+  "id": "story-tea-and-streets",
+  "slug": "tea-and-streets",
+  "title": "从茶栈到黎黄陂路",
+  "summary": "用洞庭街旧茶栈、巴公房子和一条老街的档案，观察老汉口的仓储、居住和街道。",
+  "steps": [
+    {
+      "placeId": "shunfeng-tea-warehouse",
+      "eventIds": ["shunfeng-tea-warehouse-built"],
+      "prompt": "从茶栈开始。留意文保名录以年份范围记录这处建筑。"
+    },
+    {
+      "placeId": "banov-mansion",
+      "eventIds": ["banov-mansion-built", "banov-mansion-protection"],
+      "prompt": "把视线移到三个街口围出的公寓，再比较早期用途与今天的文保记录。"
+    },
+    {
+      "placeId": "lihuangpi-road",
+      "eventIds": ["lihuangpi-renamed", "lihuangpi-protected"],
+      "prompt": "回到街道本身，从定名与历史保护两条记录读同一处街区。"
+    }
+  ]
+}

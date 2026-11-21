@@ -111,6 +111,8 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "从专题开始" })).toBeFocused();
+  await page.keyboard.press("Tab");
   const search = page.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("江汉关");
@@ -206,4 +208,29 @@ test("六张授权影像实际加载，署名和许可可回查", async ({ page 
       /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
     );
   }
+});
+
+test("专题可回查史料，地点详情能返回专题", async ({ page, request }) => {
+  const entry = await request.get("/stories/riverfront-customs-and-banks");
+  expect(entry.ok()).toBe(true);
+  const html = await entry.text();
+  expect(html).toContain("<title>江岸上的海关与银行 · 时光地图</title>");
+  expect(html).toContain('content="noindex,nofollow"');
+  await page.goto("/stories");
+  await page.getByRole("link", { name: "江岸上的海关与银行" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "江岸上的海关与银行" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: "史料出处" })
+      .first()
+      .getByRole("link")
+      .first(),
+  ).toHaveAttribute("href", /^https:\/\//);
+  await page.getByRole("link", { name: "江汉关博物馆", exact: true }).click();
+  await page.getByRole("link", { name: "返回专题" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "江岸上的海关与银行" }),
+  ).toBeVisible();
 });

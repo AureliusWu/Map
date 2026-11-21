@@ -6,6 +6,7 @@ import { NotFound } from "../shared/NotFound";
 import { Layout } from "./Layout";
 
 const PlaceDetail = lazy(() => import("../features/place/PlaceDetail"));
+const Stories = lazy(() => import("../features/story/Stories"));
 const About = lazy(() => import("./About"));
 
 let repository: ReturnType<typeof loadRepository> | undefined;
@@ -27,6 +28,10 @@ export function App() {
           <Route
             path="place/:slug"
             element={<PlaceDetail repository={content} />}
+          />
+          <Route
+            path="stories/:slug?"
+            element={<Stories repository={content} />}
           />
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />

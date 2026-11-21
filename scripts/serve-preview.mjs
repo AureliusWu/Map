@@ -30,8 +30,23 @@ createServer(async (request, response) => {
   }
 
   try {
-    const file = isAsset ? `../dist${path}` : "../dist/index.html";
-    const content = await readFile(new URL(file, import.meta.url));
+    const route =
+      /^\/(?:about|stories)(?:\/[a-z0-9-]+)?\/?$|^\/place\/[a-z0-9-]+\/?$/.test(
+        path,
+      );
+    let file = isAsset
+      ? `../dist${path}`
+      : route
+        ? `../dist${path.replace(/\/$/, "")}.html`
+        : "../dist/index.html";
+    let content;
+    try {
+      content = await readFile(new URL(file, import.meta.url));
+    } catch (error) {
+      if (!route || error?.code !== "ENOENT") throw error;
+      file = "../dist/index.html";
+      content = await readFile(new URL(file, import.meta.url));
+    }
     const ext = file.split(".").at(-1);
     response.writeHead(200, {
       "Content-Type": types[ext] ?? "application/octet-stream",

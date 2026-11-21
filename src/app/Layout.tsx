@@ -37,6 +37,7 @@ export function Layout() {
             <NavLink to="/" end>
               探索
             </NavLink>
+            <NavLink to="/stories">专题</NavLink>
             <NavLink to="/about">关于</NavLink>
           </nav>
         </div>

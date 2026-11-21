@@ -202,3 +202,15 @@ export type AmapReference = z.infer<typeof amapReferenceSchema>;
 export type Event = z.infer<typeof eventSchema>;
 export type Media = z.infer<typeof mediaSchema>;
 export type Source = z.infer<typeof sourceSchema>;
+
+export const storySchema = z.strictObject({
+  id,
+  slug: id,
+  title: text,
+  summary: text,
+  steps: z
+    .array(z.strictObject({ placeId: id, eventIds: ids.min(1), prompt: text }))
+    .min(2),
+});
+
+export type Story = z.infer<typeof storySchema>;

@@ -21,6 +21,12 @@ export function loadRepository() {
         import: "default",
       }),
     ),
+    stories: Object.values(
+      import.meta.glob("../../content/stories/*.json", {
+        eager: true,
+        import: "default",
+      }),
+    ),
     sources: Object.values(
       import.meta.glob("../../content/sources/*.json", {
         eager: true,

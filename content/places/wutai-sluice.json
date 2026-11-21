@@ -1,0 +1,22 @@
+{
+  "id": "wutai-sluice",
+  "slug": "wutai-sluice",
+  "name": "武泰闸",
+  "aliases": [],
+  "summary": "武昌区的设施或工业遗产，名录记载年代为1906年。",
+  "description": "公布资料记载的年代为1906年。出处可按名录总序号 25 查询。",
+  "category": "infrastructure",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1906年",
+  "address": "武汉市武昌区武泰闸",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1906
+  },
+  "historicalNames": [],
+  "eventIds": ["wutai-sluice-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

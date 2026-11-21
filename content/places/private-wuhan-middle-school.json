@@ -1,0 +1,22 @@
+{
+  "id": "private-wuhan-middle-school",
+  "slug": "private-wuhan-middle-school",
+  "name": "私立武汉中学旧址",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为1920年。",
+  "description": "公布资料记载的年代为1920年。出处可按名录总序号 37 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1920年",
+  "address": "武汉市武昌区粮道街275号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1920
+  },
+  "historicalNames": [],
+  "eventIds": ["private-wuhan-middle-school-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shi-yang-tomb-designation",
+  "placeId": "shi-yang-tomb",
+  "title": "列入湖北省文物保护单位",
+  "description": "1956 年，列入第一批湖北省文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

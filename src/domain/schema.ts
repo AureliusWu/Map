@@ -82,6 +82,24 @@ export const amapReferenceSchema = z.strictObject({
   notes: text,
 });
 
+export const districtSchema = z.enum([
+  "江岸区",
+  "江汉区",
+  "硚口区",
+  "汉阳区",
+  "武昌区",
+  "青山区",
+  "洪山区",
+  "东西湖区",
+  "汉南区",
+  "蔡甸区",
+  "江夏区",
+  "黄陂区",
+  "新洲区",
+  "东湖高新区",
+]);
+export type District = z.infer<typeof districtSchema>;
+
 const comparisonSchema = z.strictObject({
   olderMediaId: id,
   newerMediaId: id,
@@ -98,7 +116,15 @@ export const placeSchema = z
     aliases: z.array(text),
     summary: text,
     description: text,
-    category: z.enum(["museum", "infrastructure", "district", "architecture"]),
+    category: z.enum([
+      "museum",
+      "infrastructure",
+      "district",
+      "architecture",
+      "site",
+    ]),
+    districts: z.array(districtSchema).min(1).optional(),
+    recordedPeriod: text.optional(),
     address: text.optional(),
     location: locationSchema.optional(),
     amapReference: amapReferenceSchema.optional(),

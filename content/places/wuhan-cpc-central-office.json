@@ -18,5 +18,6 @@
   "mediaIds": [],
   "sourceIds": ["wuhan-culture-central-office"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "districts": ["江岸区"]
 }

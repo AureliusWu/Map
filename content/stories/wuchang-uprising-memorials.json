@@ -1,0 +1,28 @@
+{
+  "id": "wuchang-uprising-memorials",
+  "slug": "wuchang-uprising-memorials",
+  "title": "从起义门到首义广场",
+  "summary": "从文保名录里对读武昌首义遗存和后建纪念设施的年代。",
+  "steps": [
+    {
+      "placeId": "wuchang-uprising-gate",
+      "eventIds": ["wuchang-uprising-gate-designation"],
+      "prompt": "先查看名录如何记载起义门的年代。"
+    },
+    {
+      "placeId": "huang-xing-assembly-site",
+      "eventIds": ["huang-xing-assembly-site-designation"],
+      "prompt": "对读遗址年代和它列入保护名录的时间。"
+    },
+    {
+      "placeId": "wuchang-uprising-headquarters",
+      "eventIds": ["wuchang-uprising-headquarters-designation"],
+      "prompt": "核对旧址进入全国重点文物保护单位名录的批次。"
+    },
+    {
+      "placeId": "wuchang-first-uprising-memorial",
+      "eventIds": ["wuchang-first-uprising-memorial-designation"],
+      "prompt": "将纪念碑的年代和前几站的遗址年代对照。"
+    }
+  ]
+}

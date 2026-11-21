@@ -1,0 +1,21 @@
+{
+  "id": "hongshan-cliff-inscriptions",
+  "slug": "hongshan-cliff-inscriptions",
+  "name": "洪山摩崖题刻",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为南宋。",
+  "description": "公布资料记载的年代为南宋。出处可按名录总序号 22 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "南宋",
+  "address": "武汉市武昌区武珞路549号宝通寺内",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["hongshan-cliff-inscriptions-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

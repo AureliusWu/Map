@@ -55,8 +55,11 @@ const definitions = {
       infrastructure: "城市设施",
       district: "街区",
       architecture: "建筑",
+      site: "遗址与纪念地",
     }),
     optional("address", "地址"),
+    optional("districts", "所在区（每行输入一个）", "lines"),
+    optional("recordedPeriod", "名录记载年代"),
     ...timeFields,
     sources,
     ...review,
@@ -247,6 +250,8 @@ function applyForm(content) {
     if (type === "sources")
       target[name] = [...control.selectedOptions].map((option) => option.value);
     else if (type === "checkbox") target[name] = control.checked;
+    else if (type === "lines" && name === "districts" && !value)
+      delete target[name];
     else if (type === "lines")
       target[name] = value
         .split("\n")

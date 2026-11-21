@@ -1,0 +1,21 @@
+{
+  "id": "fangyingtai-site",
+  "slug": "fangyingtai-site",
+  "name": "放鹰台遗址",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为新石器时代、周代。",
+  "description": "公布资料记载的年代为新石器时代、周代。出处可按名录总序号 35 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "新石器时代、周代",
+  "address": "武汉市武昌区白鹭街与天鹅路交叉处往南约100米",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["fangyingtai-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "wuchang-first-uprising-memorial",
+  "slug": "wuchang-first-uprising-memorial",
+  "name": "武昌首义纪念碑",
+  "aliases": [],
+  "summary": "武昌区的遗址或纪念地，名录记载年代为1981年。",
+  "description": "公布资料记载的年代为1981年。出处可按名录总序号 34 查询。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1981年",
+  "address": "武汉市武昌区武珞路47号首义公园广场内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1981
+  },
+  "historicalNames": [],
+  "eventIds": ["wuchang-first-uprising-memorial-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

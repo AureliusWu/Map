@@ -1,0 +1,14 @@
+{
+  "id": "wuchang-uprising-headquarters-designation",
+  "placeId": "wuchang-uprising-headquarters",
+  "title": "列入全国重点文物保护单位",
+  "description": "1961 年，列入第一批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1961
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

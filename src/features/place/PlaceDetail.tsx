@@ -137,6 +137,22 @@ export default function PlaceDetail({
           >
             <h2 id="overview-heading">地点概况</h2>
             <p>{place.description}</p>
+            {(place.districts || place.recordedPeriod) && (
+              <dl className="historical-names">
+                {place.districts && (
+                  <div>
+                    <dt>所在区</dt>
+                    <dd>{place.districts.join("、")}</dd>
+                  </div>
+                )}
+                {place.recordedPeriod && (
+                  <div>
+                    <dt>名录记载年代</dt>
+                    <dd>{place.recordedPeriod}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
             {place.historicalNames.length > 0 && (
               <dl className="historical-names">
                 {place.historicalNames.map((name) => (

@@ -1,4 +1,9 @@
-import type { Event, Place } from "../domain/schema";
+import {
+  districtSchema,
+  type District,
+  type Event,
+  type Place,
+} from "../domain/schema";
 import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
 
@@ -24,7 +29,11 @@ function resolveIds<T>(
 }
 
 export type DecadeFilter = number | "undated";
-type PlaceFilters = { category?: Place["category"]; decade?: DecadeFilter };
+type PlaceFilters = {
+  category?: Place["category"];
+  decade?: DecadeFilter;
+  district?: District;
+};
 
 export function createRepository(content: Content) {
   const places = [...content.places].sort((a, b) =>
@@ -40,9 +49,11 @@ export function createRepository(content: Content) {
     const relatedEvents = resolveIds(events, place.eventIds);
     return {
       decades: new Set(
-        [...relatedEvents, ...resolveIds(media, place.mediaIds)].flatMap(
-          ({ time }) => evidenceDecade(time),
-        ),
+        [
+          ...(place.recordedPeriod ? [place.existence] : []),
+          ...relatedEvents.map(({ time }) => time),
+          ...resolveIds(media, place.mediaIds).map(({ time }) => time),
+        ].flatMap(evidenceDecade),
       ),
       place,
       terms: [
@@ -59,6 +70,7 @@ export function createRepository(content: Content) {
   const decades = [
     ...new Set(searchIndex.flatMap((entry) => [...entry.decades])),
   ].sort((a, b) => a - b);
+  const districts = new Set(places.flatMap((place) => place.districts ?? []));
   const hasUndatedPlaces = searchIndex.some(
     (entry) => entry.decades.size === 0,
   );
@@ -70,6 +82,8 @@ export function createRepository(content: Content) {
       place: resolveId(placesById, step.placeId),
       events: resolveIds(events, step.eventIds),
     }),
+    listDistricts: () =>
+      districtSchema.options.filter((district) => districts.has(district)),
     listDecades: (): readonly number[] => decades,
     hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,
@@ -90,6 +104,8 @@ export function createRepository(content: Content) {
             terms.some((term) => term.includes(value));
           return (
             categoryMatches &&
+            (!filters.district ||
+              place.districts?.includes(filters.district)) &&
             dateMatches &&
             (contains(normalized) || tokens.every(contains))
           );

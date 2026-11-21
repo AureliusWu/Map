@@ -1,0 +1,21 @@
+{
+  "id": "changchun-temple",
+  "slug": "changchun-temple",
+  "name": "长春观",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为清至1931年。",
+  "description": "公布资料记载的年代为清至1931年。出处可按名录总序号 21 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "清至1931年",
+  "address": "武汉市武昌区武珞路269号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["changchun-temple-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

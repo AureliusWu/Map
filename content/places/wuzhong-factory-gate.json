@@ -1,0 +1,22 @@
+{
+  "id": "wuzhong-factory-gate",
+  "slug": "wuzhong-factory-gate",
+  "name": "武重老厂门",
+  "aliases": [],
+  "summary": "武昌区的设施或工业遗产，名录记载年代为1960年。",
+  "description": "公布资料记载的年代为1960年。出处可按名录总序号 45 查询。",
+  "category": "infrastructure",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1960年",
+  "address": "武汉市武昌区水果湖街中北路青鱼嘴地铁站B出口处",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1960
+  },
+  "historicalNames": [],
+  "eventIds": ["wuzhong-factory-gate-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

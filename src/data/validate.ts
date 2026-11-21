@@ -61,6 +61,9 @@ export function validateContent(raw: RawContent): Content {
   const places = new Map(content.places.map((place) => [place.id, place]));
   for (const place of content.places) {
     register(slugs, place.slug, "slug");
+    const districts = new Set<string>();
+    for (const district of place.districts ?? [])
+      register(districts, district, `${place.id} 行政区`);
     checkRefs(place.id, place.sourceIds, sources);
     if (place.location)
       checkRefs(`${place.id} 位置`, place.location.sourceIds, sources);

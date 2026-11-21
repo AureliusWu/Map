@@ -1,0 +1,22 @@
+{
+  "id": "hongshan-pagoda",
+  "slug": "hongshan-pagoda",
+  "name": "洪山宝塔",
+  "aliases": [],
+  "summary": "武昌区的历史建筑，名录记载年代为1291年。",
+  "description": "公布资料记载的年代为1291年。出处可按名录总序号 12 查询。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "recordedPeriod": "1291年",
+  "address": "武汉市武昌区武珞路549号宝通寺内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1291
+  },
+  "historicalNames": [],
+  "eventIds": ["hongshan-pagoda-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuchang-immovable-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

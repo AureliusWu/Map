@@ -1,5 +1,5 @@
 import type { Place } from "../domain/schema";
-import { compareTime } from "../domain/time";
+import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
 
 function normalize(value: string): string {
@@ -21,6 +21,9 @@ function resolveIds<T>(
   });
 }
 
+export type DecadeFilter = number | "undated";
+type PlaceFilters = { category?: Place["category"]; decade?: DecadeFilter };
+
 export function createRepository(content: Content) {
   const places = [...content.places].sort((a, b) =>
     a.slug.localeCompare(b.slug),
@@ -30,6 +33,12 @@ export function createRepository(content: Content) {
   const events = indexById(content.events);
   const media = indexById(content.media);
   const searchIndex = places.map((place) => ({
+    decades: new Set(
+      [
+        ...resolveIds(events, place.eventIds),
+        ...resolveIds(media, place.mediaIds),
+      ].flatMap(({ time }) => evidenceDecade(time)),
+    ),
     place,
     terms: [
       place.name,
@@ -38,14 +47,38 @@ export function createRepository(content: Content) {
     ].map(normalize),
   }));
 
+  const decades = [
+    ...new Set(searchIndex.flatMap((entry) => [...entry.decades])),
+  ].sort((a, b) => a - b);
+  const hasUndatedPlaces = searchIndex.some(
+    (entry) => entry.decades.size === 0,
+  );
+
   return {
+    listDecades: (): readonly number[] => decades,
+    hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,
     findPlaceBySlug: (slug: string) => slugs.get(slug),
-    searchPlaces(query: string): readonly Place[] {
+    searchPlaces(query: string, filters: PlaceFilters = {}): readonly Place[] {
       const normalized = normalize(query);
-      if (!normalized) return places;
+      const tokens = query.normalize("NFKC").trim().split(/\s+/).map(normalize);
       return searchIndex
-        .filter(({ terms }) => terms.some((term) => term.includes(normalized)))
+        .filter(({ place, terms, decades }) => {
+          const categoryMatches =
+            !filters.category || filters.category === place.category;
+          const dateMatches =
+            filters.decade === undefined ||
+            (filters.decade === "undated"
+              ? decades.size === 0
+              : decades.has(filters.decade));
+          const contains = (value: string) =>
+            terms.some((term) => term.includes(value));
+          return (
+            categoryMatches &&
+            dateMatches &&
+            (contains(normalized) || tokens.every(contains))
+          );
+        })
         .map(({ place }) => place);
     },
     listEvents: (place: Place) =>

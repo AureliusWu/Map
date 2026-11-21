@@ -20,5 +20,11 @@
   "sourceIds": ["wuhan-water-1909", "changjiang-daily-water-tower"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",
-  "address": "武汉市汉口中山大道与前进五路交会处"
+  "address": "武汉市汉口中山大道与前进五路交会处",
+  "amapReference": {
+    "poiId": "B001B18OIZ",
+    "accuracy": "exact",
+    "sourceIds": ["amap-hankou-water-tower"],
+    "notes": "中山大道与前进五路交会处的水塔点位。地图开启时由高德返回 GCJ-02 坐标。"
+  }
 }

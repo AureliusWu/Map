@@ -33,5 +33,11 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",
-  "address": "武汉市江岸区黎黄陂路"
+  "address": "武汉市江岸区黎黄陂路",
+  "amapReference": {
+    "poiId": "B001B0B59E",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-lihuangpi-road"],
+    "notes": "沿江大道 162 号的街头博物馆是街区的参考点，代表沿江入口附近。"
+  }
 }

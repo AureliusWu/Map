@@ -1,31 +1,139 @@
 import { List, MapPin } from "lucide-react";
-import type { MapAdapter } from "./adapter";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
+import type { Place } from "../domain/schema";
+import type { MapAdapter, MapSession } from "./adapter";
 
-type ListMode = Extract<MapAdapter, { mode: "list-only" }>;
+type Props = {
+  adapter: MapAdapter;
+  places: readonly Place[];
+  selected: Place | undefined;
+  onSelect: (id: string | null) => void;
+  onMarkers: (ids: string[]) => void;
+};
 
-export function MapPanel({ adapter }: { adapter: ListMode }) {
+export function MapPanel({
+  adapter,
+  places,
+  selected,
+  onSelect,
+  onMarkers,
+}: Props) {
+  const { search } = useLocation();
+  const canvas = useRef<HTMLDivElement>(null);
+  const [session, setSession] = useState<MapSession | "failed" | null>(null);
+  const [markers, setMarkers] = useState<string[] | null>(null);
+  const selectPlace = useEffectEvent((id: string) => onSelect(id));
+  const updateMarkers = useEffectEvent((ids: string[]) => onMarkers(ids));
+  const mapEnabled = adapter.mode === "map";
+  const failed = session === "failed";
+  const shown =
+    selected && markers?.includes(selected.id) ? selected : undefined;
+
+  useEffect(() => {
+    const container = canvas.current;
+    if (adapter.mode !== "map" || !container) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    adapter
+      .mount(container, (id) => selectPlace(id), signal)
+      .then(
+        (map) => {
+          if (!signal.aborted) setSession(map);
+        },
+        () => {
+          if (!signal.aborted) setSession("failed");
+        },
+      );
+    return () => controller.abort();
+  }, [adapter]);
+
+  const selectedId = selected?.id ?? null;
+  const visibleIds = places.map(({ id }) => id).join(",");
+  const getPlaces = useEffectEvent(() => places);
+  useEffect(() => {
+    if (!session || session === "failed") return;
+    let stale = false;
+    session.showPlaces(getPlaces(), selectedId).then(
+      (ids) => {
+        if (stale) return;
+        setMarkers(ids);
+        updateMarkers(ids);
+      },
+      () => {
+        if (stale) return;
+        setSession("failed");
+        updateMarkers([]);
+      },
+    );
+    return () => {
+      stale = true;
+    };
+  }, [session, visibleIds, selectedId]);
+
   return (
-    <aside className="map-panel" aria-labelledby="map-title">
+    <aside className="map-panel" id="explore-map" aria-labelledby="map-title">
       <div className="map-panel-header flex items-center justify-between gap-3">
         <h2 id="map-title" className="flex items-center gap-2">
           <MapPin size={18} aria-hidden="true" /> 地图视图
         </h2>
         <span className="mode-indicator">
           <span aria-hidden="true" />
-          列表模式
+          {mapEnabled && !failed ? "高德地图" : "列表模式"}
         </span>
       </div>
-      <div className="map-empty">
-        <div className="map-icon">
-          <List size={25} strokeWidth={1.5} aria-hidden="true" />
+      {mapEnabled && (
+        <div className="map-stage" hidden={failed}>
+          <div ref={canvas} className="map-canvas" aria-label="地点地图" />
+          {!session && (
+            <p className="map-message" role="status">
+              地图加载中…
+            </p>
+          )}
         </div>
-        <p className="map-empty-title">地图尚未启用</p>
-        <p className="map-empty-copy">
-          {adapter.reason === "missing-config"
-            ? "地图需配置高德 Key，当前展示地点列表。"
-            : "高德地图接入安排在 R2，当前展示地点列表。"}
-        </p>
-      </div>
+      )}
+      {(!mapEnabled || failed) && (
+        <div className="map-empty">
+          <div className="map-icon">
+            <List size={25} strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <p className="map-empty-title">
+            {failed ? "地图暂不可用" : "地图尚未启用"}
+          </p>
+          <p className="map-empty-copy">
+            {failed
+              ? "仍可搜索、筛选和查看地点档案。"
+              : "地图需配置高德 Key，当前展示地点列表。"}
+          </p>
+        </div>
+      )}
+      {mapEnabled && !failed && session && (
+        <div className="map-selection" aria-live="polite">
+          {shown ? (
+            <>
+              <Link
+                to={`/place/${shown.slug}`}
+                state={{ exploreSearch: search }}
+              >
+                查看档案 · {shown.name}
+              </Link>
+              <button type="button" onClick={() => onSelect(null)}>
+                查看全部点位
+              </button>
+            </>
+          ) : (
+            <p>
+              {places.length === 0
+                ? "当前筛选无地点。"
+                : markers === null
+                  ? "正在定位地点…"
+                  : markers.length === 0
+                    ? "该组地点暂时无法定位，仍可浏览档案。"
+                    : `${markers.length} 处可定位地点 · 选择点位查看档案`}
+            </p>
+          )}
+        </div>
+      )}
       <div className="map-panel-footer flex justify-between gap-3">
         <span>当前范围</span>
         <strong>湖北 · 武汉 · 汉口</strong>

@@ -1,39 +1,66 @@
-import type { Location } from "../domain/schema";
+import type { Place } from "../domain/schema";
+import { mountAmap } from "./amap";
 
-export interface MapMarker {
-  placeId: string;
-  label: string;
-  position: Location & { accuracy: "exact" | "approximate" };
-}
+export type MapPlace = Pick<
+  Place,
+  "id" | "name" | "location" | "amapReference"
+>;
 
-export interface MapCamera {
-  center: MapMarker["position"];
-  zoom: number;
+export interface MapSession {
+  showPlaces: (
+    places: readonly MapPlace[],
+    selectedId: string | null,
+  ) => Promise<string[]>;
 }
 
 export type MapAdapter =
-  | { mode: "list-only"; reason: "missing-config" | "provider-pending" }
+  | { mode: "list-only" }
   | {
       mode: "map";
       mount: (
         container: HTMLElement,
         onSelect: (placeId: string) => void,
-      ) => () => void;
-      setMarkers: (markers: readonly MapMarker[]) => void;
-      setCamera: (camera: MapCamera) => void;
-      setSelection: (placeId: string | null) => void;
+        signal: AbortSignal,
+      ) => Promise<MapSession>;
     };
 
 export function createMapAdapter(config: {
   webKey?: string;
   serviceHost?: string;
 }): MapAdapter {
+  const webKey = config.webKey?.trim();
+  const host = config.serviceHost?.trim().replace(/\/$/, "");
+  if (!webKey || !host) return { mode: "list-only" };
+  if (!host.startsWith("/") && !host.startsWith("https://"))
+    return { mode: "list-only" };
+
+  let proxy: URL;
+  try {
+    proxy = new URL(host, window.location.origin);
+  } catch {
+    return { mode: "list-only" };
+  }
+  if (proxy.origin !== window.location.origin && proxy.protocol !== "https:")
+    return { mode: "list-only" };
+  if (
+    host.startsWith("//") ||
+    !proxy.pathname.endsWith("/_AMapService") ||
+    proxy.username ||
+    proxy.password ||
+    proxy.search ||
+    proxy.hash
+  )
+    return { mode: "list-only" };
+
   return {
-    mode: "list-only",
-    reason:
-      config.webKey?.trim() && config.serviceHost?.trim()
-        ? "provider-pending"
-        : "missing-config",
+    mode: "map",
+    mount: (container, onSelect, signal) =>
+      mountAmap(
+        { webKey, serviceHost: proxy.href },
+        container,
+        onSelect,
+        signal,
+      ),
   };
 }
 

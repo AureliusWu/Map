@@ -1,0 +1,25 @@
+# 高德地图接入
+
+## 本机开发
+
+1. 在项目根目录把 `.env.example` 复制成 `.env.local`。
+2. 填写和站点域名匹配的 Web 端 `VITE_AMAP_WEB_KEY`，以及其配套 `AMAP_JS_SECURITY_CODE`。后者由 Vite 开发代理读取。
+3. 保持 `VITE_AMAP_SERVICE_HOST=/_AMapService`，执行 `npm run dev`，打开 Vite 显示的回环地址。
+
+缺少公开配置时首页使用列表模式。地图脚本或初始化失败时仍可搜索、筛选和打开档案。点位读取失败时只展示可用点位。
+
+## 构建与代理
+
+`npm run build` 生成静态产物。部署方需在站点服务端挂载 `/_AMapService`（或在 `VITE_AMAP_SERVICE_HOST` 指定一个以 `/_AMapService` 结尾的 HTTPS 代理 URL）。参照高德文档，把服务请求发往高德对应主机，并在服务端写入 `jscode`。同源代理可以避免额外的跨域配置。Vite 开发代理面向本机开发，可复用相同的 URL 约定。部署服务端的安全密钥从自身的环境变量或密钥存储读取。
+
+开发与 CI 中的模拟 SDK 覆盖地图初始化、标记、筛选、相机和脚本失败回退。接入真实环境时，用获准域名验证底图和三个点位的可用性。
+
+[高德 JS API 安全密钥文档](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode) · [高德地点详情查询示例](https://lbs.amap.com/demo/javascript-api-v2/example/poi-search/details-search)
+
+## 首批点位
+
+- 江汉关博物馆使用沿江大道 129 号的博物馆 POI。[高德地图](https://ditu.amap.com/place/B001B08BC3)
+- 汉口水塔使用中山大道与前进五路交会处的水塔 POI。[高德地图](https://www.amap.com/place/B001B18OIZ)
+- 黎黄陂路街区使用沿江大道 162 号的街头博物馆作为参考点，表示街区沿江入口附近。[高德地图](https://ditu.amap.com/place/B001B0B59E)
+
+高德 POI 结果直接用于同坐标系底图，无需转换。仓库保存 POI ID、位置精度和引用，浏览器在单次地图会话内使用坐标。

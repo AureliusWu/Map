@@ -16,5 +16,11 @@
   "sourceIds": ["wuhan-culture-jhgm", "chinanews-customs-house"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",
-  "address": "武汉市汉口沿江大道 129 号"
+  "address": "武汉市汉口沿江大道 129 号",
+  "amapReference": {
+    "poiId": "B001B08BC3",
+    "accuracy": "exact",
+    "sourceIds": ["amap-jianghan-customs-museum"],
+    "notes": "沿江大道 129 号的博物馆点位。地图开启时由高德返回 GCJ-02 坐标。"
+  }
 }

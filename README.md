@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉老汉口的城市历史档案。R1 收录 3 处地点和逐条带出处的历史时间轴，可直接按名称或旧称搜索。地图视图在 R1 提供列表模式，浏览无需账号或高德凭据。
+武汉老汉口的城市历史档案。R1 收录 3 处地点和逐条带出处的历史时间轴，可直接按名称或旧称搜索。可按档案年代和地点类别筛选。高德地图可选，基础浏览无需账号或地图凭据。
 
 ## 本地运行
 
@@ -39,6 +39,6 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 
 ## 地图配置
 
-`.env.example` 列出供 R2 使用的公开 Web Key 与代理地址。R1 的 `MapAdapter` 返回列表状态，即便设置了这两个字段也不会加载 SDK。安全密钥由 R2 的服务端代理持有。更多信息见 [架构与 R2 交接](docs/ARCHITECTURE.md)。
+本地启用地图时，将 `.env.example` 复制为 `.env.local`，填写高德 Web Key 和服务端安全密钥。使用 `npm run dev` 经本机代理访问。构建产物仅包含公开 Web Key 和代理地址。生产环境的代理配置见 [高德接入说明](docs/AMAP.md)。
 
-[开发任务书](docs/CODEX_R1.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)
+[架构](docs/ARCHITECTURE.md) · [首轮开发任务书](docs/CODEX_R1.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)

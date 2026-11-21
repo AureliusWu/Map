@@ -1,0 +1,293 @@
+import type { MapPlace, MapSession } from "./adapter";
+
+type Coordinate = [number, number];
+type AmapPoi = {
+  id?: string;
+  location?: { lng: number; lat: number };
+};
+type AmapMarker = { setzIndex: (value: number) => void };
+type AmapMap = {
+  add: (markers: AmapMarker[]) => void;
+  remove: (markers: AmapMarker[]) => void;
+  setFitView: (
+    markers: AmapMarker[],
+    immediately: boolean,
+    padding: number[],
+    maxZoom: number,
+  ) => void;
+  setZoomAndCenter: (
+    zoom: number,
+    center: Coordinate,
+    immediately: boolean,
+  ) => void;
+  on: (name: string, callback: () => void) => void;
+  off: (name: string, callback: () => void) => void;
+  destroy: () => void;
+};
+type AmapSdk = {
+  Map: new (
+    container: HTMLElement,
+    options: {
+      viewMode: "2D";
+      center: Coordinate;
+      zoom: number;
+      scrollWheel: boolean;
+    },
+  ) => AmapMap;
+  Marker: new (options: {
+    position: Coordinate;
+    content: HTMLElement;
+    anchor: "bottom-center";
+    title: string;
+  }) => AmapMarker;
+  PlaceSearch: new () => {
+    getDetails: (
+      id: string,
+      callback: (
+        status: string,
+        result: { poiList?: { pois?: AmapPoi[] } } | string | null,
+      ) => void,
+    ) => void;
+  };
+};
+
+declare global {
+  interface Window {
+    AMap?: AmapSdk;
+    _AMapSecurityConfig?: { serviceHost: string };
+    chronomapAmapReady?: () => void;
+  }
+}
+
+type Config = { webKey: string; serviceHost: string };
+const waitMs = 10_000;
+let sdkRequest: Promise<AmapSdk> | undefined;
+
+function loadAmap(config: Config): Promise<AmapSdk> {
+  if (sdkRequest) return sdkRequest;
+
+  sdkRequest = new Promise<AmapSdk>((resolve, reject) => {
+    window._AMapSecurityConfig = { serviceHost: config.serviceHost };
+    const script = document.createElement("script");
+    const url = new URL("https://webapi.amap.com/maps");
+    url.search = new URLSearchParams({
+      v: "2.0",
+      key: config.webKey,
+      callback: "chronomapAmapReady",
+      plugin: "AMap.PlaceSearch",
+    }).toString();
+
+    function finish(sdk?: AmapSdk) {
+      clearTimeout(timer);
+      script.onerror = null;
+      delete window.chronomapAmapReady;
+      if (sdk?.Map && sdk.Marker && sdk.PlaceSearch) {
+        resolve(sdk);
+      } else {
+        script.remove();
+        reject(new Error("地图脚本加载失败"));
+      }
+    }
+
+    const timer = window.setTimeout(() => finish(), waitMs);
+    window.chronomapAmapReady = () => finish(window.AMap);
+    script.onerror = () => finish();
+    script.async = true;
+    script.src = url.href;
+    document.head.append(script);
+  }).catch((error: unknown) => {
+    sdkRequest = undefined;
+    throw error;
+  });
+
+  return sdkRequest;
+}
+
+function waitForMap(map: AmapMap, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    function finish(error?: Error) {
+      window.clearTimeout(timer);
+      map.off("complete", complete);
+      map.off("error", failed);
+      signal.removeEventListener("abort", aborted);
+      if (error) reject(error);
+      else resolve();
+    }
+    const complete = () => finish();
+    const failed = () => finish(new Error("地图初始化失败"));
+    const aborted = () => finish(new DOMException("地图已关闭", "AbortError"));
+    const timer = window.setTimeout(failed, waitMs);
+    map.on("complete", complete);
+    map.on("error", failed);
+    signal.addEventListener("abort", aborted, { once: true });
+  });
+}
+
+function coordinates(value: AmapPoi["location"]): Coordinate | undefined {
+  if (
+    !value ||
+    !Number.isFinite(value.lng) ||
+    !Number.isFinite(value.lat) ||
+    Math.abs(value.lng) > 180 ||
+    Math.abs(value.lat) > 90
+  )
+    return undefined;
+  return [value.lng, value.lat];
+}
+
+async function getPoi(
+  search: InstanceType<AmapSdk["PlaceSearch"]>,
+  id: string,
+  signal: AbortSignal,
+): Promise<Coordinate | undefined> {
+  signal.throwIfAborted();
+  return new Promise((resolve) => {
+    function finish(value?: Coordinate) {
+      window.clearTimeout(timer);
+      signal.removeEventListener("abort", canceled);
+      resolve(value);
+    }
+
+    const canceled = () => finish();
+    const timer = window.setTimeout(canceled, waitMs);
+    signal.addEventListener("abort", canceled, { once: true });
+    try {
+      search.getDetails(id, (status, result) => {
+        const match =
+          status === "complete" &&
+          typeof result === "object" &&
+          result?.poiList?.pois?.find((entry) => entry.id === id);
+        finish(coordinates(match ? match.location : undefined));
+      });
+    } catch {
+      finish();
+    }
+  });
+}
+
+export async function mountAmap(
+  config: Config,
+  container: HTMLElement,
+  select: (placeId: string) => void,
+  signal: AbortSignal,
+): Promise<MapSession> {
+  const sdk = await loadAmap(config);
+  signal.throwIfAborted();
+  const search = new sdk.PlaceSearch();
+  const map = new sdk.Map(container, {
+    viewMode: "2D",
+    center: [114.296, 30.581],
+    zoom: 15,
+    scrollWheel: false,
+  });
+
+  try {
+    await waitForMap(map, signal);
+    signal.throwIfAborted();
+  } catch (error) {
+    map.destroy();
+    throw error;
+  }
+
+  const requests = new Map<string, Promise<Coordinate | undefined>>();
+  const markers = new Map<
+    string,
+    { marker: AmapMarker; button: HTMLButtonElement; point: Coordinate }
+  >();
+  let revision = 0;
+  let selected: string | null = null;
+  signal.addEventListener(
+    "abort",
+    () => {
+      map.destroy();
+      markers.clear();
+      requests.clear();
+    },
+    { once: true },
+  );
+
+  function resolvePlace(place: MapPlace): Promise<Coordinate | undefined> {
+    if (place.location && place.location.accuracy !== "unknown") {
+      return Promise.resolve(coordinates(place.location));
+    }
+    if (!place.amapReference) return Promise.resolve(undefined);
+    const { poiId } = place.amapReference;
+    const existing = requests.get(poiId);
+    if (existing) return existing;
+    const pending = getPoi(search, poiId, signal).then((point) => {
+      if (!point) requests.delete(poiId);
+      return point;
+    });
+    requests.set(poiId, pending);
+    return pending;
+  }
+
+  return {
+    async showPlaces(places, selectedId) {
+      if (signal.aborted) return [];
+      const current = ++revision;
+      const visible = new Set(places.map(({ id }) => id));
+      let changed = false;
+      for (const [id, { marker }] of markers) {
+        if (visible.has(id)) continue;
+        map.remove([marker]);
+        markers.delete(id);
+        changed = true;
+      }
+
+      const points = await Promise.all(
+        places.map(async (place) => ({
+          place,
+          point: await resolvePlace(place),
+        })),
+      );
+      if (signal.aborted || current !== revision) return [];
+
+      for (const { place, point } of points) {
+        if (!point || markers.has(place.id)) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-pin";
+        const accuracy =
+          place.location && place.location.accuracy !== "unknown"
+            ? place.location.accuracy
+            : place.amapReference?.accuracy;
+        const label =
+          place.name + (accuracy === "approximate" ? "（参考点）" : "");
+        button.textContent = label;
+        button.onclick = () => select(place.id);
+        const marker = new sdk.Marker({
+          position: point,
+          content: button,
+          anchor: "bottom-center",
+          title: label,
+        });
+        markers.set(place.id, { marker, button, point });
+        map.add([marker]);
+        changed = true;
+      }
+
+      const active = selectedId ? markers.get(selectedId) : undefined;
+      for (const entry of markers.values()) {
+        entry.button.setAttribute("aria-pressed", String(entry === active));
+        entry.marker.setzIndex(entry === active ? 130 : 120);
+      }
+      if (active && selectedId !== selected) {
+        map.setZoomAndCenter(17, active.point, true);
+      } else if (!active && (changed || selected !== null)) {
+        const all = [...markers.values()];
+        if (all.length === 1 && all[0])
+          map.setZoomAndCenter(16, all[0].point, true);
+        else if (all.length > 1)
+          map.setFitView(
+            all.map(({ marker }) => marker),
+            true,
+            [52, 72, 32, 72],
+            16,
+          );
+      }
+      selected = active ? selectedId : null;
+      return [...markers.keys()];
+    },
+  };
+}

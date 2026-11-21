@@ -1,0 +1,85 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ baseURL: "http://127.0.0.1:4174" });
+
+const sdkUrl = /^https:\/\/webapi\.amap\.com\/maps\?/;
+const mockSdk = `
+  window.AMap = {
+    Map: class {
+      constructor(host) { this.host = host; }
+      on(event, callback) {
+        if (event === "complete") queueMicrotask(callback);
+      }
+      off() {}
+      add(markers) {
+        for (const marker of markers) this.host.append(marker.content);
+      }
+      remove(markers) {
+        for (const marker of markers) marker.content.remove();
+      }
+      destroy() { this.host.replaceChildren(); }
+      setFitView() { this.host.dataset.camera = "all"; }
+      setZoomAndCenter(zoom) { this.host.dataset.camera = String(zoom); }
+    },
+    Marker: class {
+      constructor({ content }) { this.content = content; }
+      setzIndex() {}
+    },
+    PlaceSearch: class {
+      getDetails(id, callback) {
+        setTimeout(() => callback("complete", {
+          poiList: { pois: [{ id, location: { lng: 114, lat: 30 } }] }
+        }), 25);
+      }
+    }
+  };
+  window.chronomapAmapReady();
+`;
+
+test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
+  await page.route(sdkUrl, async (route) => {
+    const query = new URL(route.request().url()).searchParams;
+    expect(query.get("key")).toBe("chronomap-e2e");
+    expect(query.get("plugin")).toBe("AMap.PlaceSearch");
+    await route.fulfill({
+      contentType: "application/javascript",
+      body: mockSdk,
+    });
+  });
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const pin = map.getByRole("button", { name: /黎黄陂路街区.*参考点/ });
+  await expect(map.getByRole("button")).toHaveCount(3);
+  await pin.click();
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "在地图查看黎黄陂路街区" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/pin=lihuangpi-road/);
+  await expect(
+    page.getByRole("link", { name: "查看档案 · 黎黄陂路街区" }),
+  ).toBeVisible();
+  await expect(map).toHaveAttribute("data-camera", "17");
+
+  await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+  await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByLabel("档案年代").selectOption("1920");
+  await expect(map.getByRole("button")).toHaveCount(1);
+  await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
+  await expect(page).toHaveURL(/\?decade=1920$/);
+});
+
+test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => {
+  await page.route(sdkUrl, (route) => route.abort());
+  await page.goto("/");
+  await expect(page.getByText("地图暂不可用")).toBeVisible();
+  await page.getByRole("searchbox").fill("夷玛街");
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await page.getByRole("link", { name: "黎黄陂路街区" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "黎黄陂路街区" }),
+  ).toBeVisible();
+});

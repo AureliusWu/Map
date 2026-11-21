@@ -13,7 +13,7 @@ function go(path: string) {
   );
 }
 
-describe("R1 页面", () => {
+describe("档案页面", () => {
   it("无地图服务时提供三个可访问的档案链接", async () => {
     go("/");
     expect(
@@ -58,7 +58,8 @@ describe("R1 页面", () => {
     ).toBeVisible();
     expect(screen.getByText("资料图片待补充")).toBeVisible();
     const sources = screen.getByRole("region", { name: "资料来源" });
-    expect(within(sources).getAllByRole("link")).toHaveLength(3);
+    expect(within(sources).getAllByRole("link")).toHaveLength(4);
+    expect(screen.getByText("参考点 ·")).toBeVisible();
   });
 
   it("未收录地点显示 404 和返回入口", async () => {
@@ -74,26 +75,29 @@ describe("R1 页面", () => {
 });
 
 describe("地图适配器", () => {
-  it("无配置和配置不全时返回可渲染的降级状态", () => {
-    expect(createMapAdapter({})).toEqual({
+  it("缺失或无效的地图配置返回列表模式", () => {
+    for (const serviceHost of [
+      "",
+      "https://[::1",
+      "//other.example/_AMapService",
+      "https://example.com",
+      "/_AMapService?jscode=bad",
+    ]) {
+      expect(createMapAdapter({ webKey: "test", serviceHost })).toEqual({
+        mode: "list-only",
+      });
+    }
+    expect(createMapAdapter({ serviceHost: "/_AMapService" })).toEqual({
       mode: "list-only",
-      reason: "missing-config",
     });
-    expect(createMapAdapter({ webKey: "fixture" })).toEqual({
-      mode: "list-only",
-      reason: "missing-config",
-    });
-    expect(
-      createMapAdapter({ webKey: " ", serviceHost: "https://example.com" }),
-    ).toEqual({ mode: "list-only", reason: "missing-config" });
   });
 
-  it("配置完整时说明 SDK 留待 R2", () => {
-    expect(
-      createMapAdapter({
-        webKey: "fixture",
-        serviceHost: "https://example.com",
-      }),
-    ).toEqual({ mode: "list-only", reason: "provider-pending" });
+  it("启用配置后仅在挂载地图时加载 SDK", () => {
+    const adapter = createMapAdapter({
+      webKey: "test",
+      serviceHost: "/_AMapService",
+    });
+    expect(adapter.mode).toBe("map");
+    expect(document.querySelector("script[src*='webapi.amap.com']")).toBeNull();
   });
 });

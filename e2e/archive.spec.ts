@@ -111,12 +111,35 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "清空搜索" })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByLabel("档案年代")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("地点类别")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("heading", { name: "江汉关博物馆", level: 1, exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("main")).toBeFocused();
+});
+
+test("年代和类别筛选可分享，详情返回保留筛选", async ({ page }) => {
+  await page.goto("/");
+  const decade = page.getByLabel("档案年代");
+  const category = page.getByLabel("地点类别");
+  await decade.selectOption("1920");
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page).toHaveURL(/decade=1920/);
+  await category.selectOption("infrastructure");
+  await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
+  await page.reload();
+  await expect(category).toHaveValue("infrastructure");
+  await category.selectOption("museum");
+  await page.getByRole("link", { name: "江汉关博物馆" }).click();
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+  await expect(decade).toHaveValue("1920");
+  await expect(category).toHaveValue("museum");
+  await expect(page.getByRole("article")).toHaveCount(1);
 });
 
 for (const width of [360, 768, 1440]) {

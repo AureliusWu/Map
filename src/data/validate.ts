@@ -54,6 +54,8 @@ export function validateContent(raw: RawContent): Content {
     checkRefs(place.id, place.sourceIds, sources);
     if (place.location)
       checkRefs(`${place.id} 位置`, place.location.sourceIds, sources);
+    if (place.amapReference)
+      checkRefs(`${place.id} 高德点位`, place.amapReference.sourceIds, sources);
     for (const name of place.historicalNames)
       checkRefs(`${place.id} 旧名`, name.sourceIds, sources);
     checkRefs(

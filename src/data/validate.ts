@@ -56,6 +56,8 @@ export function validateContent(raw: RawContent): Content {
   }
 
   const sources = new Set(content.sources.map(({ id }) => id));
+  const eventsById = new Map(content.events.map((event) => [event.id, event]));
+  const mediaById = new Map(content.media.map((image) => [image.id, image]));
   const places = new Map(content.places.map((place) => [place.id, place]));
   for (const place of content.places) {
     register(slugs, place.slug, "slug");
@@ -86,8 +88,77 @@ export function validateContent(raw: RawContent): Content {
     );
   }
 
+  for (const place of content.places) {
+    const comparisonKeys = new Set<string>();
+    for (const pair of place.comparisons ?? []) {
+      const prefix = `${place.id} 影像对照`;
+      register(
+        comparisonKeys,
+        `${pair.olderMediaId}/${pair.newerMediaId}`,
+        prefix,
+      );
+      checkRefs(
+        prefix,
+        [pair.olderMediaId, pair.newerMediaId],
+        new Set(place.mediaIds),
+      );
+      const older = mediaById.get(pair.olderMediaId);
+      const newer = mediaById.get(pair.newerMediaId);
+      if (
+        !older?.reuseAllowed ||
+        !newer?.reuseAllowed ||
+        !older.localPath ||
+        !newer.localPath ||
+        !older.licenseUrl ||
+        !newer.licenseUrl
+      ) {
+        problems.push(`${prefix}须引用两张有许可、含本地文件的影像`);
+        continue;
+      }
+      const start = older.time;
+      const end = newer.time;
+      if (
+        start.precision !== "exact" ||
+        end.precision !== "exact" ||
+        (start.endYear ?? start.startYear) >= end.startYear
+      ) {
+        problems.push(`${prefix}须有明确且不同的年代`);
+      }
+      if (
+        pair.mode === "aligned" &&
+        (older.viewMatch !== "matched" ||
+          newer.viewMatch !== "matched" ||
+          !older.width ||
+          !older.height ||
+          !newer.width ||
+          !newer.height ||
+          older.width * newer.height !== newer.width * older.height)
+      ) {
+        problems.push(`${prefix}启用滑动对比前须核查匹配机位与画幅`);
+      }
+    }
+  }
+
+  const eventIds = new Set(eventsById.keys());
   for (const event of content.events) {
     checkRefs(event.id, event.sourceIds, sources);
+    const relations = event.relatedEvents ?? [];
+    checkRefs(
+      `${event.id} 关联事件`,
+      relations.map(({ eventId }) => eventId),
+      eventIds,
+    );
+    for (const relation of relations) {
+      checkRefs(`${event.id} 关联证据`, relation.sourceIds, sources);
+      if (relation.eventId === event.id)
+        problems.push(`${event.id} 不能关联自身`);
+      if (
+        event.verificationStatus !== "verified" ||
+        eventsById.get(relation.eventId)?.verificationStatus !== "verified"
+      ) {
+        problems.push(`${event.id} 关联事件须先核验两条事件`);
+      }
+    }
     if (!places.get(event.placeId)?.eventIds.includes(event.id)) {
       problems.push(`${event.id} 缺少对应地点的事件引用: ${event.placeId}`);
     }

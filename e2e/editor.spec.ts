@@ -10,7 +10,7 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
   await page.goto(editor);
   await expect(page.getByRole("heading", { name: "内容编辑台" })).toBeVisible();
   await expect(page.getByRole("link", { name: "查看来源与许可" })).toHaveCount(
-    6,
+    8,
   );
 
   await page.getByLabel("记录类型").selectOption("sources");

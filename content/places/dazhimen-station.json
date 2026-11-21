@@ -13,11 +13,24 @@
   },
   "historicalNames": [],
   "eventIds": ["dazhimen-station-waiting-hall", "dazhimen-station-protection"],
-  "mediaIds": ["dazhimen-station-2008"],
+  "mediaIds": [
+    "dazhimen-station-2008",
+    "dazhimen-facade-2008",
+    "dazhimen-facade-2024"
+  ],
   "sourceIds": [
     "jiangan-heritage-register",
     "hubei-national-heritage-register"
   ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "comparisons": [
+    {
+      "olderMediaId": "dazhimen-facade-2008",
+      "newerMediaId": "dazhimen-facade-2024",
+      "mode": "side-by-side",
+      "reviewedAt": "2026-11-21",
+      "note": "两张照片均从街道望向候车厅正面，可辨认中央拱窗与两侧塔楼。拍摄距离和构图不同，保留两张原画面的取景范围。"
+    }
+  ]
 }

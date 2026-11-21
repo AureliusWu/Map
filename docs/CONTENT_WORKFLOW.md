@@ -14,3 +14,18 @@
 ## 预览页面
 
 构建为地点与专题生成独立 HTML 页头，含标题、摘要及分享元数据。私有预览包的页面带有 `noindex,nofollow`。
+
+## 本地编辑台
+
+安装依赖后运行 `npm run editor`，在本机打开 <http://127.0.0.1:4175>。首次启动从当前仓库初始化 SQLite，后续草稿保存在 `.chronomap/editor.sqlite`。`CHRONOMAP_EDITOR_DB` 可指定独立数据库。事件和影像保存时会同步修改所属地点的关联。编辑台保留既有的坐标、旧称年代与专题记录。这些字段目前通过仓库文件维护。
+
+从编辑台下载 JSON，运行 `npm run content:unpack -- chronomap-content.json ./待核验内容` 导出到一个新目录。把已人工核验的改动复制回仓库相应目录，同时提交关联档案与新增的授权影像文件。用下列检查完成入库，再开 PR。
+
+```sh
+npm run check
+npm run check:release
+npm test
+npm run build
+```
+
+影像审计显示已登记的许可、署名及权利文件链接。逐张核对原页的许可和权利人后，再勾选允许复用。上传图片文件由仓库工作流处理。

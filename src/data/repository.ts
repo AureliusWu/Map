@@ -34,20 +34,25 @@ export function createRepository(content: Content) {
   const events = indexById(content.events);
   const stories = new Map(content.stories.map((story) => [story.slug, story]));
   const media = indexById(content.media);
-  const searchIndex = places.map((place) => ({
-    decades: new Set(
-      [
-        ...resolveIds(events, place.eventIds),
-        ...resolveIds(media, place.mediaIds),
-      ].flatMap(({ time }) => evidenceDecade(time)),
-    ),
-    place,
-    terms: [
-      place.name,
-      ...place.aliases,
-      ...place.historicalNames.map(({ name }) => name),
-    ].map(normalize),
-  }));
+  const searchIndex = places.map((place) => {
+    const relatedEvents = resolveIds(events, place.eventIds);
+    return {
+      decades: new Set(
+        [...relatedEvents, ...resolveIds(media, place.mediaIds)].flatMap(
+          ({ time }) => evidenceDecade(time),
+        ),
+      ),
+      place,
+      terms: [
+        place.name,
+        ...place.aliases,
+        ...place.historicalNames.map(({ name }) => name),
+        ...relatedEvents
+          .filter(({ verificationStatus }) => verificationStatus === "verified")
+          .map(({ title }) => title),
+      ].map(normalize),
+    };
+  });
 
   const decades = [
     ...new Set(searchIndex.flatMap((entry) => [...entry.decades])),

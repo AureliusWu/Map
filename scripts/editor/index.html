@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>内容编辑台 · 时光地图</title>
+    <link rel="stylesheet" href="/editor.css" />
+    <script type="module" src="/editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p>时光地图</p>
+        <h1>内容编辑台</h1>
+      </div>
+      <a href="/api/export" download>下载内容 JSON</a>
+    </header>
+    <main>
+      <section aria-labelledby="records-heading">
+        <h2 id="records-heading">档案记录</h2>
+        <label
+          >记录类型
+          <select id="kind">
+            <option value="places">地点</option>
+            <option value="events">事件</option>
+            <option value="sources">来源</option>
+            <option value="media">影像</option>
+          </select></label
+        >
+        <label
+          >选择记录
+          <select id="record"></select
+        ></label>
+        <form id="form">
+          <div id="fields"></div>
+          <button type="submit">保存到本地</button>
+        </form>
+        <p id="status" role="status"></p>
+      </section>
+      <section aria-labelledby="audit-heading">
+        <h2 id="audit-heading">影像许可审计</h2>
+        <p>按保存的许可声明检查，点击来源可回查授权信息。</p>
+        <ul id="audit"></ul>
+      </section>
+    </main>
+  </body>
+</html>

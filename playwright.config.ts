@@ -16,6 +16,13 @@ export default defineConfig({
   },
   webServer: [
     {
+      command: "npm run editor",
+      url: "http://127.0.0.1:4175",
+      env: { CHRONOMAP_EDITOR_DB: ":memory:" },
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+    {
       command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
       url: "http://127.0.0.1:4173",
       reuseExistingServer: false,

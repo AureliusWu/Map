@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉老汉口的城市历史档案。当前版本收录 15 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称或旧称搜索。可按档案年代和地点类别筛选。高德地图可选，基础浏览无需账号或地图凭据。
+武汉老汉口的城市历史档案。当前版本收录 15 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称、旧称或已核验事件的标题搜索。可按档案年代和地点类别筛选。高德地图可选，基础浏览无需账号或地图凭据。
 
 ## 本地运行
 
@@ -33,6 +33,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 
 ## 增补资料
+
+运行 `npm run editor`，打开 <http://127.0.0.1:4175> 新增或编辑本地草稿、核对影像许可与导出内容。详见 [档案采编流程](docs/CONTENT_WORKFLOW.md)。
 
 1. 先在 `content/sources/` 加来源 JSON，记录题名、机构、原文链接、访问日期及支撑的事实。
 2. 在 `content/places/` 加地点，在 `content/events/` 加事件 JSON。每个文件写一个对象，ID 全库唯一，地点 slug 唯一。通过 `sourceIds`、`eventIds` 和 `placeId` 建立引用。

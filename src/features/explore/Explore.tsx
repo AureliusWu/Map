@@ -178,8 +178,8 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
             <input
               ref={searchInput}
               type="search"
-              aria-label="搜索地点或旧称"
-              placeholder="搜索地点或旧称，例如「江汉关」"
+              aria-label="搜索地点、旧称或事件"
+              placeholder="例如「江汉关」或「博物馆开放」"
               value={query}
               onChange={(event) => updateParam("q", event.target.value)}
             />

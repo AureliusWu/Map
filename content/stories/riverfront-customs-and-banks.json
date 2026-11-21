@@ -1,0 +1,26 @@
+{
+  "id": "story-riverfront-customs-and-banks",
+  "slug": "riverfront-customs-and-banks",
+  "title": "江岸上的海关与银行",
+  "summary": "把江汉关与青岛路口两栋银行旧楼放在同一条时间线上，读一段汉口沿江建筑史。",
+  "steps": [
+    {
+      "placeId": "jianghan-customs-museum",
+      "eventIds": ["customs-house-completed", "customs-museum-opened"],
+      "prompt": "先看大楼落成与博物馆开放的两个时间点，区分建筑和机构的历史。"
+    },
+    {
+      "placeId": "hankou-hsbc-building",
+      "eventIds": ["hankou-hsbc-building-construction"],
+      "prompt": "沿江看另一份工程记录，读档案如何记下开工与分期完成的时间。"
+    },
+    {
+      "placeId": "hankou-citibank-building",
+      "eventIds": [
+        "hankou-citibank-building-construction",
+        "hankou-citibank-building-protection"
+      ],
+      "prompt": "再把施工档案与文保记录对照，看看同一栋楼在两类材料里如何出现。"
+    }
+  ]
+}

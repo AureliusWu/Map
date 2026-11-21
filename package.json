@@ -1,6 +1,6 @@
 {
   "name": "chronomap",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0-alpha.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,7 +17,7 @@
     "validate:content": "node scripts/validate-content.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run validate:content",
     "test": "vitest run",
-    "build": "npm run validate:content && vite build",
+    "build": "npm run validate:content && vite build && node scripts/build-route-pages.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

@@ -156,6 +156,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           读一座城<span>。</span>
         </h1>
         <p>从江岸到老汉口街巷，循着地点的时间线，查阅武汉的城市档案。</p>
+        <Link className="text-link explore-stories" to="/stories">
+          从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
       </section>
       <div className="explore-grid">
         <section className="directory" aria-labelledby="directory-title">

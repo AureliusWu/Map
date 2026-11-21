@@ -36,7 +36,9 @@ export default function PlaceDetail({
   repository: PlaceRepository;
 }) {
   const { slug } = useParams();
-  const { state }: { state: { exploreSearch?: unknown } | null } =
+  const {
+    state,
+  }: { state: { exploreSearch?: unknown; storySlug?: string } | null } =
     useLocation();
   const exploreSearch =
     typeof state?.exploreSearch === "string" ? state.exploreSearch : "";
@@ -47,6 +49,9 @@ export default function PlaceDetail({
     place.location && place.location.accuracy !== "unknown"
       ? place.location
       : (place.amapReference ?? place.location);
+  const story = state?.storySlug
+    ? repository.findStoryBySlug(state.storySlug)
+    : undefined;
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
   const images = media.filter((entry) => entry.reuseAllowed && entry.localPath);
@@ -69,9 +74,14 @@ export default function PlaceDetail({
       />
       <Link
         className="back-link text-link"
-        to={{ pathname: "/", search: exploreSearch }}
+        to={
+          story
+            ? `/stories/${story.slug}`
+            : { pathname: "/", search: exploreSearch }
+        }
       >
-        <ArrowLeft size={17} aria-hidden="true" /> 返回地点档案
+        <ArrowLeft size={17} aria-hidden="true" />{" "}
+        {story ? "返回专题" : "返回地点档案"}
       </Link>
       <section className="detail-hero" aria-labelledby="place-title">
         <p className="section-kicker">{categoryLabels[place.category]}</p>

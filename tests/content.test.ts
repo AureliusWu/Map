@@ -24,6 +24,7 @@ const raw: RawContent = {
   sources: [waterSource, waterMapSource],
   events: [],
   media: [],
+  stories: [],
 };
 
 describe("档案校验", () => {

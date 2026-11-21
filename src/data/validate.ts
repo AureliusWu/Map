@@ -4,9 +4,16 @@ import {
   mediaSchema,
   placeSchema,
   sourceSchema,
+  storySchema,
 } from "../domain/schema.ts";
 
-export const collections = ["places", "events", "media", "sources"] as const;
+export const collections = [
+  "places",
+  "events",
+  "media",
+  "sources",
+  "stories",
+] as const;
 export type CollectionName = (typeof collections)[number];
 export type RawContent = Record<CollectionName, unknown[]>;
 
@@ -15,6 +22,7 @@ const contentSchema = z.strictObject({
   events: z.array(eventSchema),
   media: z.array(mediaSchema),
   sources: z.array(sourceSchema),
+  stories: z.array(storySchema),
 });
 
 export type Content = z.infer<typeof contentSchema>;
@@ -88,6 +96,25 @@ export function validateContent(raw: RawContent): Content {
     checkRefs(media.id, media.sourceIds, sources);
     if (!places.get(media.placeId)?.mediaIds.includes(media.id)) {
       problems.push(`${media.id} 缺少对应地点的媒体引用: ${media.placeId}`);
+    }
+  }
+
+  const storySlugs = new Set<string>();
+  for (const story of content.stories) {
+    register(storySlugs, story.slug, "专题 slug");
+    checkRefs(
+      story.id,
+      story.steps.map(({ placeId }) => placeId),
+      new Set(places.keys()),
+    );
+    for (const step of story.steps) {
+      const place = places.get(step.placeId);
+      if (place)
+        checkRefs(
+          `${story.id} / ${place.name}`,
+          step.eventIds,
+          new Set(place.eventIds),
+        );
     }
   }
 

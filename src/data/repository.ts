@@ -28,9 +28,11 @@ export function createRepository(content: Content) {
   const places = [...content.places].sort((a, b) =>
     a.slug.localeCompare(b.slug),
   );
+  const placesById = indexById(places);
   const slugs = new Map(places.map((place) => [place.slug, place]));
   const sources = indexById(content.sources);
   const events = indexById(content.events);
+  const stories = new Map(content.stories.map((story) => [story.slug, story]));
   const media = indexById(content.media);
   const searchIndex = places.map((place) => ({
     decades: new Set(
@@ -55,6 +57,12 @@ export function createRepository(content: Content) {
   );
 
   return {
+    listStories: () => [...stories.values()],
+    findStoryBySlug: (slug: string) => stories.get(slug),
+    readStoryStep: (step: Content["stories"][number]["steps"][number]) => ({
+      place: resolveIds(placesById, [step.placeId])[0]!,
+      events: resolveIds(events, step.eventIds),
+    }),
     listDecades: (): readonly number[] => decades,
     hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,

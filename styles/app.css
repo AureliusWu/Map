@@ -852,3 +852,42 @@ button {
     display: inline-flex;
   }
 }
+
+.explore-stories {
+  margin-top: 0.9rem;
+}
+
+.story-page .story-list {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.story-page .story-list h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+
+.story-page .story-list h2 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.story-page .story-list p {
+  color: var(--muted);
+}
+
+.story-evidence > li {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 420px) {
+  .site-header nav {
+    gap: 0.65rem;
+  }
+}

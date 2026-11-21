@@ -1,0 +1,14 @@
+{
+  "id": "lihuangpi-renamed",
+  "placeId": "lihuangpi-road",
+  "title": "定名黎黄陂路",
+  "description": "曾称夷玛街的道路在 1946 年定名为黎黄陂路。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1946
+  },
+  "category": "renaming",
+  "sourceIds": ["hubei-culture-lihuangpi", "wuhan-lihuangpi-protection"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

@@ -1,0 +1,33 @@
+import { Link } from "react-router";
+import { PageMeta } from "../shared/PageMeta";
+
+export default function About() {
+  return (
+    <div className="container prose-page">
+      <PageMeta
+        title="关于与资料政策 · 时光地图"
+        description="了解时光地图的资料来源、年代与媒体政策。"
+      />
+      <p className="section-kicker">武汉城市档案</p>
+      <h1>关于时光地图</h1>
+      <p className="intro-copy">
+        时光地图把地点作为城市历史的入口。从武汉老汉口出发，按时间梳理建筑、街道与公共设施的变化。
+      </p>
+      <h2>资料与核验</h2>
+      <p>
+        档案优先采用政府机构、博物馆和原始档案发布的资料，必要时引用有明确出处的媒体报道。每条事件都附出处，详情页标出机构、核阅日期与原文链接。欢迎通过项目仓库的议题功能提交有依据的更正。
+      </p>
+      <h2>年代与位置</h2>
+      <p>
+        时间线按资料能够支持的精度标记年份、约略年代或日期范围，资料不足时标为「年代待核实」。本轮以列表浏览为主，地图需配置高德服务并完成接入后才会显示。
+      </p>
+      <h2>图片许可</h2>
+      <p>
+        只有确认重用许可、作者、权利归属与署名要求的图片才会收录展示。出处链接可用于查阅原始页面，其中的图像许可须单独核对。
+      </p>
+      <Link className="text-link" to="/">
+        返回探索
+      </Link>
+    </div>
+  );
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lihuangpi-built",
+  "placeId": "lihuangpi-road",
+  "title": "街道始建",
+  "description": "湖北日报的街区介绍将黎黄陂路的始建年份记为 1900 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1900
+  },
+  "category": "construction",
+  "sourceIds": ["hubei-culture-lihuangpi"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

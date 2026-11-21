@@ -1,0 +1,20 @@
+{
+  "id": "jianghan-customs-museum",
+  "slug": "jianghan-customs-museum",
+  "name": "江汉关博物馆",
+  "aliases": ["江汉关", "江汉关大楼"],
+  "summary": "由江汉关旧址改设的专题博物馆，沿着海关史看武汉近现代城市变迁。",
+  "description": "博物馆设在沿江大道的江汉关大楼。这里曾是海关办公场所，今天通过文献、文物、海关业务复原陈列和钟楼模型呈现武汉近现代城市发展。",
+  "category": "museum",
+  "existence": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "historicalNames": [],
+  "eventIds": ["customs-house-completed", "customs-museum-opened"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-culture-jhgm", "chinanews-customs-house"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20",
+  "address": "武汉市汉口沿江大道 129 号"
+}

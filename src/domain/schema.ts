@@ -1,0 +1,184 @@
+import { z } from "zod";
+
+const text = z.string().trim().min(1);
+const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const ids = z.array(id);
+const sourceIds = ids.min(1);
+const year = z.number().int().min(1).max(9999);
+const date = z.iso.date();
+const webUrl = z
+  .url({ protocol: /^https?$/, hostname: z.regexes.domain })
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  }, "URL 不可包含凭据");
+const status = z.enum(["draft", "verified", "disputed"]);
+const review = { verificationStatus: status, lastVerifiedAt: date.nullable() };
+
+function validateReview(
+  value: { verificationStatus: string; lastVerifiedAt: string | null },
+  ctx: z.RefinementCtx,
+) {
+  if (value.verificationStatus !== "draft" && !value.lastVerifiedAt) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["lastVerifiedAt"],
+      message: "已核验或有争议的条目须记录核验日期",
+    });
+  }
+}
+
+export const timeRangeSchema = z
+  .discriminatedUnion("precision", [
+    z.strictObject({ precision: z.literal("unknown") }),
+    z.strictObject({
+      precision: z.literal("exact"),
+      startYear: year,
+      endYear: year.optional(),
+    }),
+    z.strictObject({
+      precision: z.literal("approximate"),
+      startYear: year,
+      endYear: year.optional(),
+    }),
+    z.strictObject({
+      precision: z.literal("range"),
+      startYear: year,
+      endYear: year,
+    }),
+  ])
+  .superRefine((value, ctx) => {
+    if (
+      value.precision !== "unknown" &&
+      value.endYear !== undefined &&
+      (value.endYear < value.startYear ||
+        (value.precision === "range" && value.endYear === value.startYear))
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endYear"],
+        message: "结束年份必须符合时间精度与先后顺序",
+      });
+    }
+  });
+
+export const locationSchema = z.strictObject({
+  lng: z.number().min(-180).max(180),
+  lat: z.number().min(-90).max(90),
+  crs: z.literal("GCJ02"),
+  accuracy: z.enum(["exact", "approximate", "unknown"]),
+  sourceIds,
+  notes: text,
+});
+
+export const placeSchema = z
+  .strictObject({
+    id,
+    slug: id,
+    name: text,
+    aliases: z.array(text),
+    summary: text,
+    description: text,
+    category: z.enum(["museum", "infrastructure", "district"]),
+    address: text.optional(),
+    location: locationSchema.optional(),
+    existence: timeRangeSchema,
+    historicalNames: z.array(
+      z.strictObject({ name: text, time: timeRangeSchema, sourceIds }),
+    ),
+    eventIds: ids,
+    mediaIds: ids,
+    sourceIds,
+    ...review,
+  })
+  .superRefine(validateReview);
+
+export const eventSchema = z
+  .strictObject({
+    id,
+    placeId: id,
+    title: text,
+    description: text,
+    time: timeRangeSchema,
+    category: z.enum([
+      "construction",
+      "opening",
+      "renaming",
+      "protection",
+      "renewal",
+    ]),
+    sourceIds,
+    ...review,
+  })
+  .superRefine(validateReview);
+
+export const mediaSchema = z
+  .strictObject({
+    id,
+    placeId: id,
+    type: z.literal("image"),
+    title: text,
+    time: timeRangeSchema,
+    originalUrl: webUrl,
+    referenceUrl: webUrl,
+    author: text.nullable(),
+    rightsHolder: text.nullable(),
+    license: text.nullable(),
+    attribution: text.nullable(),
+    reuseAllowed: z.boolean(),
+    viewMatch: z.enum(["matched", "approximate", "unknown"]),
+    localPath: z
+      .string()
+      .regex(
+        /^\/media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:avif|webp|png|jpe?g)$/,
+      )
+      .optional(),
+    sourceIds,
+  })
+  .superRefine((value, ctx) => {
+    if (value.localPath && !value.reuseAllowed) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["localPath"],
+        message: "未许可媒体不得入库",
+      });
+    }
+    if (value.reuseAllowed) {
+      for (const key of [
+        "author",
+        "rightsHolder",
+        "license",
+        "attribution",
+      ] as const) {
+        if (!value[key] || /^(?:unknown|未知|待核验)$/i.test(value[key])) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "可重用媒体须记录可核验的权利信息",
+          });
+        }
+      }
+    }
+  });
+
+export const sourceSchema = z.strictObject({
+  id,
+  title: text,
+  institution: text,
+  url: webUrl,
+  accessedAt: date,
+  type: z.enum(["primary", "institutional", "press", "other"]),
+  archiveId: text.optional(),
+  notes: text.optional(),
+});
+
+export type TimeRange = z.infer<typeof timeRangeSchema>;
+export type Location = z.infer<typeof locationSchema>;
+export type Place = z.infer<typeof placeSchema>;
+export type Event = z.infer<typeof eventSchema>;
+export type Media = z.infer<typeof mediaSchema>;
+export type Source = z.infer<typeof sourceSchema>;

@@ -1,0 +1,24 @@
+{
+  "id": "hankou-water-tower",
+  "slug": "hankou-water-tower",
+  "name": "汉口水塔",
+  "aliases": ["水塔"],
+  "summary": "近代汉口供水系统的一环，曾为居民和消防提供用水。",
+  "description": "水塔位于中山大道与前进五路交会处。塔内的高位水柜利用重力调节供水，曾与宗关水厂共同服务汉口华界。2025 年，水塔在保护性修缮后以数字空间体验馆的形式试运营。",
+  "category": "infrastructure",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1909
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "water-tower-completed",
+    "water-tower-in-service",
+    "water-tower-reopened"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-water-1909", "changjiang-daily-water-tower"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20",
+  "address": "武汉市汉口中山大道与前进五路交会处"
+}

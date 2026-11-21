@@ -1,0 +1,14 @@
+{
+  "id": "customs-house-completed",
+  "placeId": "jianghan-customs-museum",
+  "title": "江汉关大楼落成",
+  "description": "沿江大道江汉路口的江汉关大楼建成，后来成为博物馆的馆舍。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1924
+  },
+  "category": "construction",
+  "sourceIds": ["chinanews-customs-house", "wuhan-culture-jhgm"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

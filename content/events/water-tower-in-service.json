@@ -1,0 +1,14 @@
+{
+  "id": "water-tower-in-service",
+  "placeId": "hankou-water-tower",
+  "title": "供水系统投入运行",
+  "description": "水塔与宗关水厂开始向汉口华界供水，也为消防提供用水。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1909
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-water-1909"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

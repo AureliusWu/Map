@@ -1,0 +1,24 @@
+{
+  "id": "shunfeng-tea-warehouse",
+  "slug": "shunfeng-tea-warehouse",
+  "name": "顺丰茶栈旧址",
+  "aliases": ["顺丰茶栈", "俄商汉口顺丰茶栈"],
+  "summary": "洞庭街的旧茶栈，文保名录记录其年代为 1901–1902 年。",
+  "description": "现有档案以洞庭街 62–64 号的顺丰茶栈旧址为对象。江岸区文保名录注明建筑年代及省级保护时间。",
+  "category": "architecture",
+  "address": "武汉市江岸区洞庭街 62–64 号",
+  "existence": {
+    "precision": "range",
+    "startYear": 1901,
+    "endYear": 1902
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "shunfeng-tea-warehouse-built",
+    "shunfeng-tea-warehouse-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

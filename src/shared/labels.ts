@@ -4,6 +4,7 @@ export const categoryLabels: Record<Place["category"], string> = {
   museum: "博物馆",
   infrastructure: "工业遗产",
   district: "历史街区",
+  architecture: "历史建筑",
 };
 
 export const statusLabels: Record<Place["verificationStatus"], string> = {

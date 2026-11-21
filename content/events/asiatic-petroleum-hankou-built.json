@@ -1,0 +1,14 @@
+{
+  "id": "asiatic-petroleum-hankou-built",
+  "placeId": "asiatic-petroleum-hankou",
+  "title": "旧楼建筑年代",
+  "description": "名录记载这处旧址的建筑年代为 1924 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1924
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

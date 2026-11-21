@@ -1,0 +1,14 @@
+{
+  "id": "dazhimen-station-protection",
+  "placeId": "dazhimen-station",
+  "title": "列入全国重点文物保护单位",
+  "description": "旧站以「大智门火车站」名称列入第五批。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2001
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

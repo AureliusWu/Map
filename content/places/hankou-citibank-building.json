@@ -1,0 +1,27 @@
+{
+  "id": "hankou-citibank-building",
+  "slug": "hankou-citibank-building",
+  "name": "汉口花旗银行大楼旧址",
+  "aliases": ["花旗银行旧址", "汉口花旗银行大楼"],
+  "summary": "青岛路 1 号的花旗银行第二代办公楼。",
+  "description": "沿江大道青岛路口的现存楼房是该行汉口分行第二代建筑。武汉市档案馆记载新楼 1913 年开工、1921 年完工；省级名录记录了 2019 年并入汉口近代建筑群。",
+  "category": "architecture",
+  "address": "武汉市江岸区青岛路 1 号（沿江大道 142 号）",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1921
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hankou-citibank-building-construction",
+    "hankou-citibank-building-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-archives-citibank",
+    "jiangan-heritage-register",
+    "hubei-national-heritage-register"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

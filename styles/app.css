@@ -834,3 +834,21 @@ button {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+.category-architecture {
+  background: #efebe0;
+  color: #655844;
+}
+
+.mobile-map-jump {
+  display: none;
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 730px) {
+  .mobile-map-jump {
+    display: inline-flex;
+  }
+}

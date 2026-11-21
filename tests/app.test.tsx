@@ -14,12 +14,12 @@ function go(path: string) {
 }
 
 describe("档案页面", () => {
-  it("无地图服务时提供三个可访问的档案链接", async () => {
+  it("无地图服务时提供全部地点档案链接", async () => {
     go("/");
     expect(
       await screen.findByText("地图需配置高德 Key，当前展示地点列表。"),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getAllByRole("article")).toHaveLength(15);
     for (const name of ["江汉关博物馆", "汉口水塔", "黎黄陂路街区"]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute(
         "href",
@@ -42,7 +42,7 @@ describe("档案页面", () => {
     await user.type(input, "missing");
     expect(screen.getByText("没有找到匹配的地点")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "清空搜索" }));
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getAllByRole("article")).toHaveLength(15);
     expect(input).toHaveFocus();
   });
 
@@ -56,9 +56,15 @@ describe("档案页面", () => {
     expect(
       within(timeline).getByRole("heading", { name: "定名黎黄陂路" }),
     ).toBeVisible();
-    expect(screen.getByText("资料图片待补充")).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: "2011 年的黎黄陂路街景" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "CC BY-SA 3.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    );
     const sources = screen.getByRole("region", { name: "资料来源" });
-    expect(within(sources).getAllByRole("link")).toHaveLength(4);
+    expect(within(sources).getAllByRole("link")).toHaveLength(5);
     expect(screen.getByText("参考点 ·")).toBeVisible();
   });
 

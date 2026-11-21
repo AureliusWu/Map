@@ -1,0 +1,23 @@
+{
+  "id": "dazhimen-station",
+  "slug": "dazhimen-station",
+  "name": "大智门火车站",
+  "aliases": ["大智门站", "大智门火车站候车厅"],
+  "summary": "京汉街的铁路旧站，候车厅存留至今。",
+  "description": "现存候车厅在江岸区京汉街。省文旅厅名录标注其年代为 1903 年，并记录 2001 年以大智门火车站的名称列入全国重点文物保护单位。",
+  "category": "architecture",
+  "address": "武汉市江岸区京汉街",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1903
+  },
+  "historicalNames": [],
+  "eventIds": ["dazhimen-station-waiting-hall", "dazhimen-station-protection"],
+  "mediaIds": ["dazhimen-station-2008"],
+  "sourceIds": [
+    "jiangan-heritage-register",
+    "hubei-national-heritage-register"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

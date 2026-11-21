@@ -1,0 +1,20 @@
+{
+  "id": "banov-mansion",
+  "slug": "banov-mansion",
+  "name": "巴公房子",
+  "aliases": ["巴公邸"],
+  "summary": "由俄国茶商巴诺夫兄弟修建的公寓。",
+  "description": "巴公房子占据三条街交会的一角。它最初为银行及洋行从业者提供公寓，后来列入湖北省级文物保护单位。",
+  "category": "architecture",
+  "address": "武汉市江岸区鄱阳街、洞庭街与兰陵路交会处",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1910
+  },
+  "historicalNames": [],
+  "eventIds": ["banov-mansion-built", "banov-mansion-protection"],
+  "mediaIds": ["banov-mansion-2024"],
+  "sourceIds": ["jiangan-heritage-register", "wuhan-lihuangpi-protection"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

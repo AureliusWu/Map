@@ -1,0 +1,14 @@
+{
+  "id": "lihuangpi-protected",
+  "placeId": "lihuangpi-road",
+  "title": "纳入历史保护范围",
+  "description": "据江岸区文旅局工作人员介绍，黎黄陂路在这一年进入历史保护范围。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1997
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-lihuangpi-protection"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

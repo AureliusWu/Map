@@ -1,0 +1,146 @@
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+const cases = [
+  { name: "江汉关博物馆", slug: "jianghan-customs-museum", events: 2 },
+  { name: "汉口水塔", slug: "hankou-water-tower", events: 3 },
+  { name: "黎黄陂路街区", slug: "lihuangpi-road", events: 4 },
+];
+
+async function expectNoHorizontalOverflow(page: Page) {
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+}
+
+test("在无地图配置时浏览全部档案及其史料", async ({ page }) => {
+  const errors: string[] = [];
+  const externalRequests: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => {
+    if (!request.url().startsWith("http://127.0.0.1:4173/"))
+      externalRequests.push(request.url());
+  });
+  await page.goto("/");
+  await expect(
+    page.getByText("地图需配置高德 Key，当前展示地点列表。"),
+  ).toBeVisible();
+  await expect(page.getByRole("article")).toHaveCount(3);
+  for (const { name, slug, events } of cases) {
+    await page.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(`/place/${slug}`);
+    await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+    const timeline = page.getByRole("region", { name: "历史时间轴" });
+    await expect(timeline.getByRole("heading", { level: 3 })).toHaveCount(
+      events,
+    );
+    await expect(page.getByText("资料图片待补充")).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "资料来源" }).getByRole("link").first(),
+    ).toHaveAttribute("href", /^https:\/\//);
+    await page.getByRole("link", { name: "返回地点档案" }).click();
+  }
+  expect(errors).toEqual([]);
+  expect(externalRequests).toEqual([]);
+});
+
+test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "搜索地点或旧称" });
+  await search.fill("夷玛街");
+  await expect(page).toHaveURL(/\?q=/);
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await page.reload();
+  await expect(search).toHaveValue("夷玛街");
+  await expect(page.getByRole("link", { name: "黎黄陂路街区" })).toBeVisible();
+  await search.fill("没有这个地方");
+  await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
+  await page.getByRole("button", { name: "清空搜索" }).click();
+  await expect(search).toBeFocused();
+  await expect(page.getByRole("article")).toHaveCount(3);
+});
+
+test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
+  const response = await page.goto("/place/hankou-water-tower");
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle("汉口水塔 · 时光地图");
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "汉口水塔", level: 1 }),
+  ).toBeVisible();
+  await page
+    .getByRole("region", { name: "历史时间轴" })
+    .getByRole("link", { name: "武汉市水务局" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/#source-wuhan-water-1909$/);
+  await expect(page.locator(":target")).toContainText("水脉传薪");
+});
+
+test("关于及两种未找到状态都可返回探索", async ({ page }) => {
+  await page.goto("/about");
+  await expect(
+    page.getByRole("heading", { name: "关于时光地图" }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle("关于与资料政策 · 时光地图");
+  await page.goto("/place/not-listed");
+  await expect(
+    page.getByRole("heading", { name: "这处地点尚未收录" }),
+  ).toBeVisible();
+  await page.goto("/not-a-page");
+  await expect(
+    page.getByRole("heading", { name: "找不到这个页面" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "返回探索" }).click();
+  await expect(page).toHaveURL("/");
+});
+
+test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "跳到正文" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.keyboard.press("Tab");
+  const search = page.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  await search.fill("江汉关");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "清空搜索" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "江汉关博物馆", level: 1, exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("main")).toBeFocused();
+});
+
+for (const width of [360, 768, 1440]) {
+  test(`${width}px 的探索和详情无横向溢出`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "地点档案" })).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    if (process.env.CHRONOMAP_CAPTURE_QA === "1") {
+      await page.screenshot({
+        path: testInfo.outputPath(`explore-${width}.png`),
+        fullPage: true,
+      });
+    }
+    await page.getByRole("link", { name: "黎黄陂路街区" }).click();
+    await expect(
+      page.getByRole("heading", { name: "历史时间轴" }),
+    ).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    if (process.env.CHRONOMAP_CAPTURE_QA === "1") {
+      await page.screenshot({
+        path: testInfo.outputPath(`detail-${width}.png`),
+        fullPage: true,
+      });
+    }
+  });
+}

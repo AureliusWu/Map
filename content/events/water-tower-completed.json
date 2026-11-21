@@ -1,0 +1,14 @@
+{
+  "id": "water-tower-completed",
+  "placeId": "hankou-water-tower",
+  "title": "汉口水塔竣工",
+  "description": "水塔建成，塔内水柜依靠高度差调节供水。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1909
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-water-1909"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

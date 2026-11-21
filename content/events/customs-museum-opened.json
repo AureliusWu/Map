@@ -1,0 +1,14 @@
+{
+  "id": "customs-museum-opened",
+  "placeId": "jianghan-customs-museum",
+  "title": "江汉关博物馆正式开放",
+  "description": "以江汉关大楼为馆舍的专题博物馆正式对外开放。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-culture-jhgm"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

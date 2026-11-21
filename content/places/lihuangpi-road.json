@@ -1,0 +1,37 @@
+{
+  "id": "lihuangpi-road",
+  "slug": "lihuangpi-road",
+  "name": "黎黄陂路街区",
+  "aliases": ["黎黄陂路", "街头博物馆", "黎黄陂路历史文化街区"],
+  "summary": "老汉口的街头博物馆，沿街保留着昔日的银行、洋行和民居。",
+  "description": "黎黄陂路位于武汉市江岸区，早期曾称夷玛街。沿街遗存记录了街区从近代商住区到历史保护街区的变迁。2023 年，黎黄陂路历史文化街区入选第二批国家级旅游休闲街区。",
+  "category": "district",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1900
+  },
+  "historicalNames": [
+    {
+      "name": "夷玛街",
+      "time": {
+        "precision": "unknown"
+      },
+      "sourceIds": ["wuhan-lihuangpi-protection"]
+    }
+  ],
+  "eventIds": [
+    "lihuangpi-built",
+    "lihuangpi-renamed",
+    "lihuangpi-protected",
+    "lihuangpi-listed"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "hubei-culture-lihuangpi",
+    "wuhan-lihuangpi-protection",
+    "wuhan-lihuangpi-listing"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20",
+  "address": "武汉市江岸区黎黄陂路"
+}

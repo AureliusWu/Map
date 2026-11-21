@@ -1,0 +1,211 @@
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+  Clock3,
+  ImageOff,
+  MapPin,
+} from "lucide-react";
+import { Link, useParams } from "react-router";
+import type { PlaceRepository } from "../../data/repository";
+import type { Source } from "../../domain/schema";
+import { formatTime } from "../../domain/time";
+import {
+  categoryLabels,
+  sourceLabels,
+  statusLabels,
+} from "../../shared/labels";
+import { NotFound } from "../../shared/NotFound";
+import { PageMeta } from "../../shared/PageMeta";
+
+function EvidenceLinks({ sources }: { sources: Source[] }) {
+  return (
+    <ul className="event-sources" aria-label="事件出处">
+      {sources.map((source) => (
+        <li key={source.id}>
+          <a href={`#source-${source.id}`}>{source.institution}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function PlaceDetail({
+  repository,
+}: {
+  repository: PlaceRepository;
+}) {
+  const { slug } = useParams();
+  const place = slug ? repository.findPlaceBySlug(slug) : undefined;
+  if (!place) return <NotFound place />;
+
+  const events = repository.listEvents(place);
+  const media = repository.listMedia(place);
+  const images = media.filter((entry) => entry.reuseAllowed && entry.localPath);
+  const sources = repository.listSources([
+    ...new Set([
+      ...place.sourceIds,
+      ...place.historicalNames.flatMap((name) => name.sourceIds),
+      ...(place.location?.sourceIds ?? []),
+      ...events.flatMap((event) => event.sourceIds),
+      ...media.flatMap((entry) => entry.sourceIds),
+    ]),
+  ]);
+
+  return (
+    <div className="container detail-page">
+      <PageMeta
+        title={`${place.name} · 时光地图`}
+        description={place.summary}
+      />
+      <Link className="back-link text-link" to="/">
+        <ArrowLeft size={17} aria-hidden="true" /> 返回地点档案
+      </Link>
+      <section className="detail-hero" aria-labelledby="place-title">
+        <p className="section-kicker">{categoryLabels[place.category]}</p>
+        <h1 id="place-title">{place.name}</h1>
+        <p className="detail-summary">{place.summary}</p>
+        <div className="detail-meta">
+          {place.address && (
+            <span>
+              <MapPin size={16} aria-hidden="true" />
+              {place.address}
+            </span>
+          )}
+          <span className="verification">
+            <span
+              className={`dot dot-${place.verificationStatus}`}
+              aria-hidden="true"
+            />
+            {statusLabels[place.verificationStatus]}
+          </span>
+          {place.lastVerifiedAt && (
+            <span>
+              核阅日期{" "}
+              <time dateTime={place.lastVerifiedAt}>
+                {place.lastVerifiedAt}
+              </time>
+            </span>
+          )}
+        </div>
+      </section>
+      <div className="detail-grid">
+        <div className="detail-main">
+          <section
+            className="place-overview"
+            aria-labelledby="overview-heading"
+          >
+            <h2 id="overview-heading">地点概况</h2>
+            <p>{place.description}</p>
+            {place.historicalNames.length > 0 && (
+              <dl className="historical-names">
+                {place.historicalNames.map((name) => (
+                  <div key={name.name}>
+                    <dt>旧称 · {name.name}</dt>
+                    <dd>
+                      {formatTime(name.time)}
+                      <EvidenceLinks
+                        sources={repository.listSources(name.sourceIds)}
+                      />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+          <section aria-labelledby="timeline-heading">
+            <h2 className="detail-section-title" id="timeline-heading">
+              <Clock3 size={22} aria-hidden="true" /> 历史时间轴
+            </h2>
+            {events.length ? (
+              <ol className="timeline">
+                {events.map((event) => (
+                  <li key={event.id}>
+                    <p className="timeline-date">{formatTime(event.time)}</p>
+                    <h3>{event.title}</h3>
+                    {event.verificationStatus !== "verified" && (
+                      <span className="verification">
+                        {statusLabels[event.verificationStatus]}
+                      </span>
+                    )}
+                    <p className="event-description">{event.description}</p>
+                    <EvidenceLinks
+                      sources={repository.listSources(event.sourceIds)}
+                    />
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p>暂无已收录的历史事件。</p>
+            )}
+          </section>
+        </div>
+        <aside className="detail-aside" aria-label="影像与来源">
+          <section className="paper-panel" aria-labelledby="media-heading">
+            <h2 id="media-heading">资料影像</h2>
+            {images.length ? (
+              <div className="media-grid">
+                {images.map((image) => (
+                  <figure key={image.id}>
+                    <img
+                      src={image.localPath}
+                      alt={image.title}
+                      loading="lazy"
+                    />
+                    <figcaption>
+                      {formatTime(image.time)} · {image.attribution} ·{" "}
+                      {image.license}
+                      <a
+                        className="text-link"
+                        href={image.referenceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        查看授权出处
+                      </a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div className="media-empty">
+                <ImageOff size={23} strokeWidth={1.5} aria-hidden="true" />
+                资料图片待补充
+              </div>
+            )}
+          </section>
+          <section className="paper-panel" aria-labelledby="sources-heading">
+            <h2 className="detail-section-title" id="sources-heading">
+              <BookOpen size={20} aria-hidden="true" /> 资料来源
+            </h2>
+            <ol className="source-list">
+              {sources.map((source) => (
+                <li id={`source-${source.id}`} key={source.id} tabIndex={-1}>
+                  <span className="source-type">
+                    {sourceLabels[source.type]}
+                  </span>
+                  <h3>
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.title}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </h3>
+                  <p>{source.institution}</p>
+                  <p>
+                    访问日期{" "}
+                    <time dateTime={source.accessedAt}>
+                      {source.accessedAt}
+                    </time>
+                  </p>
+                  {source.notes && (
+                    <p className="source-notes">{source.notes}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </div>
+  );
+}

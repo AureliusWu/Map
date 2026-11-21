@@ -1,0 +1,14 @@
+{
+  "id": "water-tower-reopened",
+  "placeId": "hankou-water-tower",
+  "title": "数字空间体验馆试运营",
+  "description": "经过保护性修缮，汉口水塔一楼改造的数字空间体验馆开始试运营。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "renewal",
+  "sourceIds": ["changjiang-daily-water-tower"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-20"
+}

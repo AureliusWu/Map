@@ -1,6 +1,6 @@
 {
   "name": "chronomap",
-  "version": "0.1.0-r2",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "check:release": "node scripts/validate-content.ts --candidate",
     "validate:content": "node scripts/validate-content.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run validate:content",
     "test": "vitest run",

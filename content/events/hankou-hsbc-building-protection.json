@@ -1,0 +1,17 @@
+{
+  "id": "hankou-hsbc-building-protection",
+  "placeId": "hankou-hsbc-building",
+  "title": "并入汉口近代建筑群保护",
+  "description": "江岸区名录将旧楼的全国重点文保年份标在 2006 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "category": "protection",
+  "sourceIds": [
+    "jiangan-heritage-register",
+    "hubei-national-heritage-register"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

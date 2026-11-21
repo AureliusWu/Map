@@ -1,0 +1,15 @@
+{
+  "id": "hankou-orthodox-church-built",
+  "placeId": "hankou-orthodox-church",
+  "title": "教堂的建筑年代",
+  "description": "名录把现存教堂的建筑年代标为 1892–1895 年。",
+  "time": {
+    "precision": "range",
+    "startYear": 1892,
+    "endYear": 1895
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

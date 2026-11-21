@@ -1,0 +1,14 @@
+{
+  "id": "yuantai-trading-house-built",
+  "placeId": "yuantai-trading-house",
+  "title": "旧址的建筑年代",
+  "description": "江岸区名录标注其建筑年代为 1902 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1902
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

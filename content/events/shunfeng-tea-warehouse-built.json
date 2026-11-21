@@ -1,0 +1,15 @@
+{
+  "id": "shunfeng-tea-warehouse-built",
+  "placeId": "shunfeng-tea-warehouse",
+  "title": "茶栈的建筑年代",
+  "description": "按江岸区名录，建筑年代为 1901–1902 年。",
+  "time": {
+    "precision": "range",
+    "startYear": 1901,
+    "endYear": 1902
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

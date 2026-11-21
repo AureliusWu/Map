@@ -1,0 +1,20 @@
+{
+  "id": "jianghan-road",
+  "slug": "jianghan-road",
+  "name": "江汉路步行街",
+  "aliases": ["江汉路"],
+  "summary": "以老商业街为基础改建的步行街，南接沿江大道。",
+  "description": "市司法局评估报告记载，武汉在 2000 年改造沿江大道至江汉四路的一段江汉路，原有商业街随后以步行街形式开街。",
+  "category": "district",
+  "address": "沿江大道至江汉四路",
+  "existence": {
+    "precision": "exact",
+    "startYear": 2000
+  },
+  "historicalNames": [],
+  "eventIds": ["jianghan-road-opening"],
+  "mediaIds": ["jianghan-road-2008"],
+  "sourceIds": ["wuhan-jianghan-road-assessment"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

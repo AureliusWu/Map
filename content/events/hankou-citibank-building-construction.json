@@ -1,0 +1,15 @@
+{
+  "id": "hankou-citibank-building-construction",
+  "placeId": "hankou-citibank-building",
+  "title": "第二代银行大楼施工",
+  "description": "分行在现址新建钢筋混凝土办公楼，1913 年开工，1921 年完工。",
+  "time": {
+    "precision": "range",
+    "startYear": 1913,
+    "endYear": 1921
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-archives-citibank"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

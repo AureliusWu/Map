@@ -1,0 +1,24 @@
+{
+  "id": "dazhimen-station-2008",
+  "placeId": "dazhimen-station",
+  "type": "image",
+  "title": "2008 年的大智门火车站候车厅",
+  "time": {
+    "precision": "exact",
+    "startYear": 2008
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Hankou-Dazhimen-Station-0242.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Hankou-Dazhimen-Station-0242.jpg",
+  "author": "Vmenkov",
+  "rightsHolder": "Vmenkov",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "attribution": "Vmenkov",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/dazhimen-station-2008.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1152,
+  "height": 864,
+  "sourceIds": ["commons-dazhimen-station-2008"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "shanghai-road-cathedral-built",
+  "placeId": "shanghai-road-cathedral",
+  "title": "教堂的建筑年代",
+  "description": "江岸区文保名录将教堂的年代标为 1876 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1876
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

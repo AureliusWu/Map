@@ -1,0 +1,14 @@
+{
+  "id": "pinghe-packing-factory-award",
+  "placeId": "pinghe-packing-factory",
+  "title": "保护与再利用工程获奖",
+  "description": "旧厂再利用工程获联合国教科文组织亚太地区文化遗产保护荣誉奖。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-pinghe-renewal"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

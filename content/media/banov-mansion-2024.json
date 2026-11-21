@@ -1,0 +1,24 @@
+{
+  "id": "banov-mansion-2024",
+  "placeId": "banov-mansion",
+  "type": "image",
+  "title": "2024 年的巴公房子",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/20240622_Banov_Mansion_01.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_Banov_Mansion_01.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/banov-mansion-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1152,
+  "height": 768,
+  "sourceIds": ["commons-banov-mansion-2024"]
+}

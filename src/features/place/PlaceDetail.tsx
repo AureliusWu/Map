@@ -179,17 +179,38 @@ export default function PlaceDetail({
                       src={image.localPath}
                       alt={image.title}
                       loading="lazy"
+                      width={image.width}
+                      height={image.height}
+                      decoding="async"
                     />
                     <figcaption>
-                      {formatTime(image.time)} · {image.attribution} ·{" "}
-                      {image.license}
+                      <strong>{image.title}</strong>
+                      <span>拍摄年代 · {formatTime(image.time)}</span>
+                      <span>
+                        {image.attribution} ·{" "}
+                        {image.licenseUrl ? (
+                          <a
+                            className="text-link"
+                            href={image.licenseUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {image.license}
+                          </a>
+                        ) : (
+                          image.license
+                        )}
+                      </span>
+                      {image.modifications && (
+                        <span>{image.modifications}</span>
+                      )}
                       <a
                         className="text-link"
                         href={image.referenceUrl}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        查看授权出处
+                        查看原图与许可
                       </a>
                     </figcaption>
                   </figure>

@@ -27,7 +27,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(15);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -36,7 +36,13 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
     await expect(timeline.getByRole("heading", { level: 3 })).toHaveCount(
       events,
     );
-    await expect(page.getByText("资料图片待补充")).toBeVisible();
+    if (slug === "jianghan-customs-museum") {
+      await expect(page.getByText("资料图片待补充")).toBeVisible();
+    } else {
+      await expect(
+        page.getByRole("region", { name: "资料影像" }).getByRole("img"),
+      ).toBeVisible();
+    }
     await expect(
       page.getByRole("region", { name: "资料来源" }).getByRole("link").first(),
     ).toHaveAttribute("href", /^https:\/\//);
@@ -59,7 +65,7 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(15);
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -128,7 +134,7 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   const decade = page.getByLabel("档案年代");
   const category = page.getByLabel("地点类别");
   await decade.selectOption("1920");
-  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByRole("article")).toHaveCount(4);
   await expect(page).toHaveURL(/decade=1920/);
   await category.selectOption("infrastructure");
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
@@ -167,3 +173,37 @@ for (const width of [360, 768, 1440]) {
     }
   });
 }
+
+test("六张授权影像实际加载，署名和许可可回查", async ({ page }) => {
+  for (const slug of [
+    "lihuangpi-road",
+    "dazhimen-station",
+    "hankou-orthodox-church",
+    "banov-mansion",
+    "hankou-water-tower",
+    "jianghan-road",
+  ]) {
+    await page.goto(`/place/${slug}`);
+    const gallery = page.getByRole("region", { name: "资料影像" });
+    const photo = gallery.getByRole("img");
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+    await expect
+      .poll(() =>
+        photo.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+    await expect(
+      gallery.getByRole("link", { name: /CC BY-SA/ }),
+    ).toHaveAttribute(
+      "href",
+      /^https:\/\/creativecommons\.org\/licenses\/by-sa\//,
+    );
+    await expect(
+      gallery.getByRole("link", { name: "查看原图与许可" }),
+    ).toHaveAttribute(
+      "href",
+      /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+    );
+  }
+});

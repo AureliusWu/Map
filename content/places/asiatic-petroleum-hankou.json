@@ -1,0 +1,23 @@
+{
+  "id": "asiatic-petroleum-hankou",
+  "slug": "asiatic-petroleum-hankou",
+  "name": "亚细亚火油公司汉口分公司旧址",
+  "aliases": ["亚细亚火油公司旧址", "亚细亚火油公司"],
+  "summary": "天津路与沿江大道一带的石油公司旧办公楼。",
+  "description": "江岸区文物保护单位名录记录了这处前亚细亚火油公司汉口分公司的办公地点，建筑年代为 1924 年，保护等级为省级。",
+  "category": "architecture",
+  "address": "武汉市江岸区天津路 1 号（沿江大道 148 号）",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1924
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "asiatic-petroleum-hankou-built",
+    "asiatic-petroleum-hankou-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pinghe-packing-factory-built",
+  "placeId": "pinghe-packing-factory",
+  "title": "打包厂建筑年代",
+  "description": "江岸区文保名录将旧厂建筑年代标为 1905 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1905
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

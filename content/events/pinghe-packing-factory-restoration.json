@@ -1,0 +1,14 @@
+{
+  "id": "pinghe-packing-factory-restoration",
+  "placeId": "pinghe-packing-factory",
+  "title": "完成厂房保护性修缮",
+  "description": "平和坊一期工程包括旧打包厂建筑的保护性修缮，2018 年 6 月完工。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2018
+  },
+  "category": "renewal",
+  "sourceIds": ["wuhan-pinghe-renewal"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

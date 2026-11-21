@@ -1,0 +1,24 @@
+{
+  "id": "hankou-water-tower-2024",
+  "placeId": "hankou-water-tower",
+  "type": "image",
+  "title": "2024 年的汉口水塔",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/20240622_Hankou_Water_Tower_01.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_Hankou_Water_Tower_01.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-water-tower-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 600,
+  "height": 900,
+  "sourceIds": ["commons-hankou-water-tower-2024"]
+}

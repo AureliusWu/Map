@@ -1,0 +1,14 @@
+{
+  "id": "hankou-citibank-building-protection",
+  "placeId": "hankou-citibank-building",
+  "title": "并入汉口近代建筑群保护",
+  "description": "该建筑在第八批全国重点文物保护单位公布时并入既有建筑群。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

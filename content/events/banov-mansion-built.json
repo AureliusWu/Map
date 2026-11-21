@@ -1,0 +1,14 @@
+{
+  "id": "banov-mansion-built",
+  "placeId": "banov-mansion",
+  "title": "巴诺夫兄弟建造公寓",
+  "description": "俄国商人巴诺夫兄弟在汉口修建此楼，用于居住。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1910
+  },
+  "category": "construction",
+  "sourceIds": ["jiangan-heritage-register", "wuhan-lihuangpi-protection"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

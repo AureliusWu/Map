@@ -13,7 +13,12 @@ import { loadRepository } from "../src/data/content";
 import { validateContent } from "../src/data/validate";
 import type { RawContent } from "../src/data/validate";
 
-const place = { ...waterTower, sourceIds: [waterSource.id], eventIds: [] };
+const place = {
+  ...waterTower,
+  sourceIds: [waterSource.id],
+  eventIds: [],
+  mediaIds: [],
+};
 const raw: RawContent = {
   places: [place],
   sources: [waterSource, waterMapSource],
@@ -177,7 +182,7 @@ describe("时间语义", () => {
 describe("地点 Repository", () => {
   const repo = loadRepository();
   it("支持全量、名称或旧名查询和无匹配结果", () => {
-    expect(repo.searchPlaces("")).toHaveLength(3);
+    expect(repo.searchPlaces("")).toHaveLength(15);
     expect(repo.searchPlaces("  ")).toEqual(repo.listPlaces());
     expect(repo.searchPlaces("江汉关").map(({ name }) => name)).toEqual([
       "江汉关博物馆",
@@ -189,16 +194,21 @@ describe("地点 Repository", () => {
   });
 
   it("年代使用资料实际记录的时间，支持和类别、关键词叠加", () => {
-    expect(repo.searchPlaces("", { decade: 1920 }).map(({ id }) => id)).toEqual(
-      ["jianghan-customs-museum"],
-    );
+    expect(
+      repo
+        .searchPlaces("", { decade: 1920, category: "museum" })
+        .map(({ id }) => id),
+    ).toEqual(["jianghan-customs-museum"]);
     expect(
       repo
         .searchPlaces("黄陂", { category: "district", decade: 2020 })
         .map(({ id }) => id),
     ).toEqual(["lihuangpi-road"]);
     expect(
-      repo.searchPlaces("", { decade: 2010, category: "infrastructure" }),
+      repo.searchPlaces("汉口水塔", {
+        decade: 2010,
+        category: "infrastructure",
+      }),
     ).toEqual([]);
   });
 

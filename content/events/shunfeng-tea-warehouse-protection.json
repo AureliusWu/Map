@@ -1,0 +1,14 @@
+{
+  "id": "shunfeng-tea-warehouse-protection",
+  "placeId": "shunfeng-tea-warehouse",
+  "title": "列为省级文物保护单位",
+  "description": "江岸区名录记载其省级保护年份为 2021 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "category": "protection",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

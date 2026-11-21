@@ -1,0 +1,23 @@
+{
+  "id": "yuantai-trading-house",
+  "slug": "yuantai-trading-house",
+  "name": "源泰洋行旧址",
+  "aliases": ["源泰洋行", "原俄国巡捕房", "俄国巡捕房"],
+  "summary": "黎黄陂路 8 号，文保名录同时记载了原俄国巡捕房这一名称。",
+  "description": "江岸区名录在同一条目里注明源泰洋行旧址和原俄国巡捕房。档案保留两个名称，以便沿不同史料称谓查找。",
+  "category": "architecture",
+  "address": "武汉市江岸区黎黄陂路 8 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1902
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "yuantai-trading-house-built",
+    "yuantai-trading-house-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

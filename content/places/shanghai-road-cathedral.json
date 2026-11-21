@@ -1,0 +1,23 @@
+{
+  "id": "shanghai-road-cathedral",
+  "slug": "shanghai-road-cathedral",
+  "name": "汉口上海路天主堂",
+  "aliases": ["上海路天主堂"],
+  "summary": "上海路 1 号的天主堂，江岸区文保名录登记为省级。",
+  "description": "江岸区文物保护名录记录教堂的建筑年代、保护年份和上海路 1 号的地址。",
+  "category": "architecture",
+  "address": "武汉市江岸区上海路 1 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1876
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "shanghai-road-cathedral-built",
+    "shanghai-road-cathedral-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

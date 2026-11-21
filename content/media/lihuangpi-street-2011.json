@@ -1,0 +1,24 @@
+{
+  "id": "lihuangpi-street-2011",
+  "placeId": "lihuangpi-road",
+  "type": "image",
+  "title": "2011 年的黎黄陂路街景",
+  "time": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/LiHuangPi_Road%EF%BC%8CWuhan%EF%BC%8CChina.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:LiHuangPi_Road%EF%BC%8CWuhan%EF%BC%8CChina.jpg",
+  "author": "Zhangmoon618",
+  "rightsHolder": "Zhangmoon618",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Zhangmoon618",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/lihuangpi-street-2011.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 600,
+  "height": 900,
+  "sourceIds": ["commons-lihuangpi-street-2011"]
+}

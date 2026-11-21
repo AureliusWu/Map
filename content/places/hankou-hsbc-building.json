@@ -1,0 +1,27 @@
+{
+  "id": "hankou-hsbc-building",
+  "slug": "hankou-hsbc-building",
+  "name": "汉口汇丰银行旧址",
+  "aliases": ["汇丰银行", "汉口汇丰银行大楼"],
+  "summary": "青岛路口的旧银行建筑，隔路与花旗银行旧址相望。",
+  "description": "档案馆记载，汉口汇丰银行在 1913 年开始兴建现址主楼，1920 年完成第一、二期工程。江岸区文保名录将其列入汉口近代建筑群。",
+  "category": "architecture",
+  "address": "武汉市江岸区沿江大道 143 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1920
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hankou-hsbc-building-construction",
+    "hankou-hsbc-building-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "jiangan-heritage-register",
+    "wuhan-archives-hsbc",
+    "wuhan-archives-citibank"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

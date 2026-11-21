@@ -1,0 +1,15 @@
+{
+  "id": "hankou-hsbc-building-construction",
+  "placeId": "hankou-hsbc-building",
+  "title": "新址一期、二期工程",
+  "description": "档案馆把现址主楼开工记在 1913 年，两期工程于 1920 年完成。",
+  "time": {
+    "precision": "range",
+    "startYear": 1913,
+    "endYear": 1920
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-archives-hsbc"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

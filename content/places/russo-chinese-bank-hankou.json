@@ -1,0 +1,26 @@
+{
+  "id": "russo-chinese-bank-hankou",
+  "slug": "russo-chinese-bank-hankou",
+  "name": "汉口华俄道胜银行旧址",
+  "aliases": ["华俄道胜银行", "宋庆龄汉口旧居"],
+  "summary": "沿江大道 162 号的旧银行建筑，亦见于宋庆龄汉口旧居的文保记录。",
+  "description": "省文旅厅将该楼编入汉口近代建筑群，名录所列建筑年代为 1896 年。江岸区名录在同一门牌注明原宋庆龄汉口旧居，并列出 1927 年的相关年代。",
+  "category": "architecture",
+  "address": "武汉市江岸区沿江大道 162 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1896
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "russo-chinese-bank-hankou-built",
+    "russo-chinese-bank-hankou-protection"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "hubei-national-heritage-register",
+    "jiangan-heritage-register"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

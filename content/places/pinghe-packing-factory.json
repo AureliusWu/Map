@@ -1,0 +1,24 @@
+{
+  "id": "pinghe-packing-factory",
+  "slug": "pinghe-packing-factory",
+  "name": "平和打包厂旧址",
+  "aliases": ["平和打包厂", "平和坊"],
+  "summary": "从早期打包厂到文创园，保留了汉口的工业建筑。",
+  "description": "旧厂在青岛路与鄱阳街路口，是保护性修缮后利用的工业建筑。厂房修缮于 2018 年完工，次年开始运营并获亚太地区文化遗产保护荣誉奖。",
+  "category": "infrastructure",
+  "address": "武汉市江岸区青岛路 10–12 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1905
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "pinghe-packing-factory-built",
+    "pinghe-packing-factory-restoration",
+    "pinghe-packing-factory-award"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["jiangan-heritage-register", "wuhan-pinghe-renewal"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

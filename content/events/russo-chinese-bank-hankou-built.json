@@ -1,0 +1,14 @@
+{
+  "id": "russo-chinese-bank-hankou-built",
+  "placeId": "russo-chinese-bank-hankou",
+  "title": "旧楼的建筑年代",
+  "description": "按湖北省全国重点文物保护单位名录，旧楼的建筑年代记为 1896 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1896
+  },
+  "category": "construction",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

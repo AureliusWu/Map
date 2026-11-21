@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉老汉口的城市历史档案。R1 收录 3 处地点和逐条带出处的历史时间轴，可直接按名称或旧称搜索。可按档案年代和地点类别筛选。高德地图可选，基础浏览无需账号或地图凭据。
+武汉老汉口的城市历史档案。当前版本收录 15 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称或旧称搜索。可按档案年代和地点类别筛选。高德地图可选，基础浏览无需账号或地图凭据。
 
 ## 本地运行
 
@@ -29,6 +29,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 ```
 
 静态站点宿主须把应用路由（例如 `/place/jianghan-customs-museum`）回退至 `index.html`。静态文件直接按原路径提供。Vite 的 `preview` 只用于本地预览。
+
+发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 
 ## 增补资料
 

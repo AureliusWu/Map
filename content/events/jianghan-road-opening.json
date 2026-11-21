@@ -1,0 +1,14 @@
+{
+  "id": "jianghan-road-opening",
+  "placeId": "jianghan-road",
+  "title": "江汉路步行街开街",
+  "description": "改造后，步行街于当年 9 月正式开街。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2000
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-jianghan-road-assessment"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dazhimen-station-waiting-hall",
+  "placeId": "dazhimen-station",
+  "title": "候车厅的建造年代",
+  "description": "省文旅厅名录将现存候车厅标在 1903 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1903
+  },
+  "category": "construction",
+  "sourceIds": [
+    "jiangan-heritage-register",
+    "hubei-national-heritage-register"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

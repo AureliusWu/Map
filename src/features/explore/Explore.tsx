@@ -4,6 +4,7 @@ import {
   Droplets,
   Landmark,
   MapPin,
+  House,
   Search,
   X,
 } from "lucide-react";
@@ -21,6 +22,7 @@ const icons = {
   museum: Landmark,
   infrastructure: Droplets,
   district: Building2,
+  architecture: House,
 };
 
 function PlaceCard({
@@ -159,6 +161,11 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         <section className="directory" aria-labelledby="directory-title">
           <div className="directory-header flex items-end justify-between gap-3">
             <h2 id="directory-title">地点档案</h2>
+            {mapAdapter.mode === "map" && (
+              <a className="text-link mobile-map-jump" href="#explore-map">
+                查看地图
+              </a>
+            )}
             <span role="status" className="result-count">
               {places.length} 个地点
             </span>

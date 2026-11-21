@@ -1,0 +1,24 @@
+{
+  "id": "hankou-orthodox-church",
+  "slug": "hankou-orthodox-church",
+  "name": "汉口东正教堂",
+  "aliases": ["俄国东正教堂", "汉口俄国东正教堂"],
+  "summary": "鄱阳街上的旧教堂，文保名录给出 1892–1895 年的建筑年代。",
+  "description": "江岸区名录以「汉口东正教堂（俄）」登记这处建筑，载明地址为鄱阳街 38 号，保护等级为省级。",
+  "category": "architecture",
+  "address": "武汉市江岸区鄱阳街 38 号",
+  "existence": {
+    "precision": "range",
+    "startYear": 1892,
+    "endYear": 1895
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hankou-orthodox-church-built",
+    "hankou-orthodox-church-protection"
+  ],
+  "mediaIds": ["hankou-orthodox-church-2008"],
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

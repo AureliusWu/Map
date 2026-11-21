@@ -1,0 +1,14 @@
+{
+  "id": "hankou-orthodox-church-protection",
+  "placeId": "hankou-orthodox-church",
+  "title": "列为省级文物保护单位",
+  "description": "江岸区名录记载其省级保护年份为 2014 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2014
+  },
+  "category": "protection",
+  "sourceIds": ["jiangan-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

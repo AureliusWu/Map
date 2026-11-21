@@ -90,7 +90,7 @@ export const placeSchema = z
     aliases: z.array(text),
     summary: text,
     description: text,
-    category: z.enum(["museum", "infrastructure", "district"]),
+    category: z.enum(["museum", "infrastructure", "district", "architecture"]),
     address: text.optional(),
     location: locationSchema.optional(),
     amapReference: amapReferenceSchema.optional(),
@@ -136,6 +136,10 @@ export const mediaSchema = z
     author: text.nullable(),
     rightsHolder: text.nullable(),
     license: text.nullable(),
+    licenseUrl: webUrl.optional(),
+    modifications: text.optional(),
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
     attribution: text.nullable(),
     reuseAllowed: z.boolean(),
     viewMatch: z.enum(["matched", "approximate", "unknown"]),
@@ -148,6 +152,13 @@ export const mediaSchema = z
     sourceIds,
   })
   .superRefine((value, ctx) => {
+    if ((value.width === undefined) !== (value.height === undefined)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["height"],
+        message: "影像尺寸须同时填写宽度和高度",
+      });
+    }
     if (value.localPath && !value.reuseAllowed) {
       ctx.addIssue({
         code: "custom",

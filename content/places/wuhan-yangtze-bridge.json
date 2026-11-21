@@ -1,0 +1,28 @@
+{
+  "id": "wuhan-yangtze-bridge",
+  "slug": "wuhan-yangtze-bridge",
+  "name": "武汉长江大桥",
+  "aliases": [],
+  "summary": "武昌区、汉阳区的设施或工业遗产，名录记载年代为1957年。",
+  "description": "大桥跨长江连接武昌蛇山与汉阳龟山。档案分别记录 1957 年通车和 2013 年列入全国重点文物保护单位。",
+  "category": "infrastructure",
+  "districts": ["武昌区", "汉阳区"],
+  "recordedPeriod": "1957年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1957
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "wuhan-yangtze-bridge-opened",
+    "wuhan-yangtze-bridge-designation"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "hubei-national-heritage-register",
+    "wuhan-yellow-crane-park-office",
+    "wuhan-yangtze-bridge-anniversary"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

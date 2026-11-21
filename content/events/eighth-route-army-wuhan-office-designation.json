@@ -1,0 +1,14 @@
+{
+  "id": "eighth-route-army-wuhan-office-designation",
+  "placeId": "eighth-route-army-wuhan-office",
+  "title": "列入全国重点文物保护单位",
+  "description": "2013 年 3 月 5 日，列入第七批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2013
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

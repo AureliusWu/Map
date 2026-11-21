@@ -1,0 +1,20 @@
+{
+  "id": "huaishan-revetment",
+  "slug": "huaishan-revetment",
+  "name": "槐山矶驳岸",
+  "aliases": [],
+  "summary": "江夏区的设施或工业遗产，名录记载年代为明。",
+  "description": "公布资料记载的年代为明。可在省级汇编按公布名称查找。",
+  "category": "infrastructure",
+  "districts": ["江夏区"],
+  "recordedPeriod": "明",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["huaishan-revetment-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "jinghan-railway-union-site",
+  "slug": "jinghan-railway-union-site",
+  "name": "京汉铁路总工会旧址",
+  "aliases": [],
+  "summary": "江岸区的历史建筑，名录记载年代为1923。",
+  "description": "公布资料记载的年代为1923。可在省级汇编按公布名称查找。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1923",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1923
+  },
+  "historicalNames": [],
+  "eventIds": ["jinghan-railway-union-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

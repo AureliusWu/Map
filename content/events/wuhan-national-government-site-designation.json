@@ -1,0 +1,14 @@
+{
+  "id": "wuhan-national-government-site-designation",
+  "placeId": "wuhan-national-government-site",
+  "title": "列入全国重点文物保护单位",
+  "description": "1996 年 11 月 20 日，列入第四批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1996
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

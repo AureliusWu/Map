@@ -1,0 +1,21 @@
+{
+  "id": "soviet-volunteer-pilots-memorial",
+  "slug": "soviet-volunteer-pilots-memorial",
+  "name": "苏联空军志愿队烈士墓",
+  "aliases": [],
+  "summary": "江岸区的遗址或纪念地，名录记载年代为1956年。",
+  "description": "公布资料记载的年代为1956年。可在省级汇编按公布名称查找。",
+  "category": "site",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1956年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "historicalNames": [],
+  "eventIds": ["soviet-volunteer-pilots-memorial-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

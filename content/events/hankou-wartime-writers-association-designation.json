@@ -1,0 +1,14 @@
+{
+  "id": "hankou-wartime-writers-association-designation",
+  "placeId": "hankou-wartime-writers-association",
+  "title": "列入全国重点文物保护单位",
+  "description": "2019 年 10 月 7 日，列入第八批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

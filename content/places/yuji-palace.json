@@ -1,0 +1,25 @@
+{
+  "id": "yuji-palace",
+  "slug": "yuji-palace",
+  "name": "禹稷行宫",
+  "aliases": [],
+  "summary": "汉阳区的历史建筑，名录记载年代为清。",
+  "description": "禹稷行宫在晴川阁建筑群内。汉阳区文物资料记载其始建年代及 1984 年重建，省文旅厅名录另有全国重点文物保护单位记录。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "recordedPeriod": "清",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["yuji-palace-designation"],
+  "mediaIds": [],
+  "sourceIds": [
+    "hubei-national-heritage-register",
+    "hanyang-heritage-survey",
+    "hanyang-cultural-landmarks"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21",
+  "address": "武汉市汉阳区洗马长街86号"
+}

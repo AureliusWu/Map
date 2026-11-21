@@ -27,7 +27,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(45);
+  await expect(page.getByRole("article")).toHaveCount(72);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -65,7 +65,7 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(45);
+  await expect(page.getByRole("article")).toHaveCount(72);
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -331,4 +331,26 @@ test("所在区和名录年代可联合筛选，返回后保留条件", async ({
   await page.getByRole("link", { name: "返回地点档案" }).click();
   await expect(district).toHaveValue("武昌区");
   await expect(page.getByLabel("档案年代")).toHaveValue("1910");
+});
+
+test("武汉长江大桥可从两个区筛出，专题可跳到通车出处", async ({ page }) => {
+  await page.goto("/?q=武汉长江大桥");
+  const district = page.getByLabel("所在区");
+  await district.selectOption("汉阳区");
+  await expect(
+    page.getByRole("link", { name: "武汉长江大桥", exact: true }),
+  ).toBeVisible();
+  await district.selectOption("武昌区");
+  await expect(
+    page.getByRole("link", { name: "武汉长江大桥", exact: true }),
+  ).toBeVisible();
+  await page.goto("/stories/wuhan-river-crossing-landmarks");
+  await expect(
+    page.getByRole("heading", { name: "龟蛇两山的桥与楼" }),
+  ).toBeVisible();
+  await expect(page.getByRole("list", { name: "史料出处" })).toHaveCount(4);
+  await page.getByRole("link", { name: "武汉长江大桥", exact: true }).click();
+  await expect(page.getByRole("region", { name: "历史时间轴" })).toContainText(
+    "1957 年 10 月 15 日",
+  );
 });

@@ -1,0 +1,28 @@
+{
+  "id": "wuhan-river-crossing-landmarks",
+  "slug": "wuhan-river-crossing-landmarks",
+  "title": "龟蛇两山的桥与楼",
+  "summary": "从汉阳到武昌，依档案对读长江大桥通车和两岸景观复建的时间。",
+  "steps": [
+    {
+      "placeId": "qingchuan-pavilion",
+      "eventIds": ["qingchuan-pavilion-renewal"],
+      "prompt": "先看龟山东麓建筑群的复建范围和年代。"
+    },
+    {
+      "placeId": "yuji-palace",
+      "eventIds": ["yuji-palace-designation"],
+      "prompt": "对照建筑群中的独立文保条目。"
+    },
+    {
+      "placeId": "wuhan-yangtze-bridge",
+      "eventIds": ["wuhan-yangtze-bridge-opened"],
+      "prompt": "核对桥梁通车日期，再看后来的文保记录。"
+    },
+    {
+      "placeId": "yellow-crane-tower-park",
+      "eventIds": ["yellow-crane-tower-park-opening"],
+      "prompt": "以管理处记载的公园重建开放日期收束。"
+    }
+  ]
+}

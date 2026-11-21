@@ -1,0 +1,14 @@
+{
+  "id": "guqin-terrace-renewal",
+  "placeId": "guqin-terrace",
+  "title": "名录记载古琴台重修",
+  "description": "汉阳区文物资料记载古琴台于 1882 年重修。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1882
+  },
+  "category": "renewal",
+  "sourceIds": ["hanyang-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

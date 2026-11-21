@@ -1,0 +1,14 @@
+{
+  "id": "yellow-crane-tower-park-opening",
+  "placeId": "yellow-crane-tower-park",
+  "title": "黄鹤楼公园重建开放",
+  "description": "管理处简介记载，公园于 1985 年 6 月重建开放。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1985
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-yellow-crane-park-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

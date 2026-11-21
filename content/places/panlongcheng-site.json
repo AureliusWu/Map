@@ -1,0 +1,20 @@
+{
+  "id": "panlongcheng-site",
+  "slug": "panlongcheng-site",
+  "name": "盘龙城遗址",
+  "aliases": [],
+  "summary": "黄陂区的遗址或纪念地，名录记载年代为商。",
+  "description": "公布资料记载的年代为商。可在省级汇编按公布名称查找。",
+  "category": "site",
+  "districts": ["黄陂区"],
+  "recordedPeriod": "商",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["panlongcheng-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

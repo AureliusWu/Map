@@ -1,0 +1,20 @@
+{
+  "id": "wuhan-university-early-buildings",
+  "slug": "wuhan-university-early-buildings",
+  "name": "武汉大学早期建筑",
+  "aliases": [],
+  "summary": "武昌区、洪山区的历史建筑，名录记载年代为近代。",
+  "description": "公布资料记载的年代为近代。可在省级汇编按公布名称查找。",
+  "category": "architecture",
+  "districts": ["武昌区", "洪山区"],
+  "recordedPeriod": "近代",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-university-early-buildings-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

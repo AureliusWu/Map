@@ -1,0 +1,14 @@
+{
+  "id": "hankou-british-electric-company-designation",
+  "placeId": "hankou-british-electric-company",
+  "title": "并入汉口近代建筑群",
+  "description": "2019 年 10 月 7 日公布的第八批名单将此项并入第六批的汉口近代建筑群。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

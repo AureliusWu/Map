@@ -1,0 +1,21 @@
+{
+  "id": "hankou-british-electric-company",
+  "slug": "hankou-british-electric-company",
+  "name": "汉口英商电灯公司旧址",
+  "aliases": [],
+  "summary": "江岸区的设施或工业遗产，名录记载年代为1905年。",
+  "description": "公布资料记载的年代为1905年。可在省级汇编按公布名称查找。",
+  "category": "infrastructure",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1905年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1905
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-british-electric-company-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

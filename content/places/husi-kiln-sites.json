@@ -1,0 +1,20 @@
+{
+  "id": "husi-kiln-sites",
+  "slug": "husi-kiln-sites",
+  "name": "湖泗瓷窑址群",
+  "aliases": [],
+  "summary": "江夏区、东湖高新区的遗址或纪念地，名录记载年代为五代—明。",
+  "description": "公布资料记载的年代为五代—明。可在省级汇编按公布名称查找。",
+  "category": "site",
+  "districts": ["江夏区", "东湖高新区"],
+  "recordedPeriod": "五代—明",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["husi-kiln-sites-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

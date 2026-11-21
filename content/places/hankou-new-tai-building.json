@@ -1,0 +1,21 @@
+{
+  "id": "hankou-new-tai-building",
+  "slug": "hankou-new-tai-building",
+  "name": "汉口新泰大楼旧址",
+  "aliases": [],
+  "summary": "江岸区的历史建筑，名录记载年代为1924年。",
+  "description": "公布资料记载的年代为1924年。可在省级汇编按公布名称查找。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1924年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1924
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-new-tai-building-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

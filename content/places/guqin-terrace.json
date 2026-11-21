@@ -1,0 +1,20 @@
+{
+  "id": "guqin-terrace",
+  "slug": "guqin-terrace",
+  "name": "古琴台",
+  "aliases": [],
+  "summary": "琴台大道上的音乐文化古迹。",
+  "description": "汉阳区文物资料把古琴台的始建时间记为北宋，另记录清代重修。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区琴台大道10号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["guqin-terrace-renewal"],
+  "mediaIds": [],
+  "sourceIds": ["hanyang-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -75,6 +75,13 @@ export const locationSchema = z.strictObject({
   notes: text,
 });
 
+export const amapReferenceSchema = z.strictObject({
+  poiId: z.string().regex(/^[A-Z0-9]{10}$/),
+  accuracy: z.enum(["exact", "approximate"]),
+  sourceIds,
+  notes: text,
+});
+
 export const placeSchema = z
   .strictObject({
     id,
@@ -86,6 +93,7 @@ export const placeSchema = z
     category: z.enum(["museum", "infrastructure", "district"]),
     address: text.optional(),
     location: locationSchema.optional(),
+    amapReference: amapReferenceSchema.optional(),
     existence: timeRangeSchema,
     historicalNames: z.array(
       z.strictObject({ name: text, time: timeRangeSchema, sourceIds }),
@@ -179,6 +187,7 @@ export const sourceSchema = z.strictObject({
 export type TimeRange = z.infer<typeof timeRangeSchema>;
 export type Location = z.infer<typeof locationSchema>;
 export type Place = z.infer<typeof placeSchema>;
+export type AmapReference = z.infer<typeof amapReferenceSchema>;
 export type Event = z.infer<typeof eventSchema>;
 export type Media = z.infer<typeof mediaSchema>;
 export type Source = z.infer<typeof sourceSchema>;

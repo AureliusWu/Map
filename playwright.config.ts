@@ -14,10 +14,23 @@ export default defineConfig({
     trace: "retain-on-failure",
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
-  webServer: {
-    command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
-    url: "http://127.0.0.1:4173",
-    reuseExistingServer: false,
-    timeout: 30_000,
-  },
+  webServer: [
+    {
+      command: "npm run preview -- --host 127.0.0.1 --port 4173 --strictPort",
+      url: "http://127.0.0.1:4173",
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+    {
+      command: "npm run dev -- --host 127.0.0.1 --port 4174 --strictPort",
+      url: "http://127.0.0.1:4174",
+      env: {
+        VITE_AMAP_WEB_KEY: "chronomap-e2e",
+        VITE_AMAP_SERVICE_HOST: "/_AMapService",
+        AMAP_JS_SECURITY_CODE: "",
+      },
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+  ],
 });

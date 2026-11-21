@@ -1,6 +1,6 @@
 {
   "name": "chronomap",
-  "version": "0.1.0-r1",
+  "version": "0.1.0-r2",
   "private": true,
   "type": "module",
   "engines": {

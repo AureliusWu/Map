@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import waterTower from "../content/places/hankou-water-tower.json";
+import waterMapSource from "../content/sources/amap-hankou-water-tower.json";
 import waterSource from "../content/sources/wuhan-water-1909.json";
 import {
   mediaSchema,
@@ -7,7 +8,7 @@ import {
   sourceSchema,
   timeRangeSchema,
 } from "../src/domain/schema";
-import { formatTime } from "../src/domain/time";
+import { evidenceDecade, formatTime } from "../src/domain/time";
 import { loadRepository } from "../src/data/content";
 import { validateContent } from "../src/data/validate";
 import type { RawContent } from "../src/data/validate";
@@ -15,7 +16,7 @@ import type { RawContent } from "../src/data/validate";
 const place = { ...waterTower, sourceIds: [waterSource.id], eventIds: [] };
 const raw: RawContent = {
   places: [place],
-  sources: [waterSource],
+  sources: [waterSource, waterMapSource],
   events: [],
   media: [],
 };
@@ -65,6 +66,12 @@ describe("档案校验", () => {
         places: [{ ...place, eventIds: ["not-found"] }],
       }),
     ).toThrow("not-found");
+  });
+
+  it("高德点位必须引用有效的来源 ID", () => {
+    expect(() => validateContent({ ...raw, sources: [waterSource] })).toThrow(
+      waterMapSource.id,
+    );
   });
 
   it("拒绝归属其他地点的事件及 WGS84 坐标", () => {
@@ -135,6 +142,16 @@ describe("档案校验", () => {
 });
 
 describe("时间语义", () => {
+  it("覆盖事件范围所跨年代，近似年沿用标注年代，未知时间不匹配具体年代", () => {
+    expect(
+      evidenceDecade({ precision: "range", startYear: 1919, endYear: 1920 }),
+    ).toEqual([1910, 1920]);
+    expect(
+      evidenceDecade({ precision: "approximate", startYear: 1901 }),
+    ).toEqual([1900]);
+    expect(evidenceDecade({ precision: "unknown" })).toEqual([]);
+  });
+
   it("以资料提供的时间精度显示未知、约略年份与范围", () => {
     expect(formatTime({ precision: "unknown" })).toBe("年代待核实");
     expect(formatTime({ precision: "approximate", startYear: 1930 })).toBe(
@@ -169,6 +186,20 @@ describe("地点 Repository", () => {
       "黎黄陂路街区",
     ]);
     expect(repo.searchPlaces("黄鹤楼")).toEqual([]);
+  });
+
+  it("年代使用资料实际记录的时间，支持和类别、关键词叠加", () => {
+    expect(repo.searchPlaces("", { decade: 1920 }).map(({ id }) => id)).toEqual(
+      ["jianghan-customs-museum"],
+    );
+    expect(
+      repo
+        .searchPlaces("黄陂", { category: "district", decade: 2020 })
+        .map(({ id }) => id),
+    ).toEqual(["lihuangpi-road"]);
+    expect(
+      repo.searchPlaces("", { decade: 2010, category: "infrastructure" }),
+    ).toEqual([]);
   });
 
   it("按 slug 查询并按年代排列事件", () => {

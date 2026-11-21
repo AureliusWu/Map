@@ -7,11 +7,11 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import type { PlaceRepository } from "../../data/repository";
+import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
-import { formatTime } from "../../domain/time";
+import { formatDecade, formatTime } from "../../domain/time";
 import { mapAdapter } from "../../map/adapter";
 import { MapPanel } from "../../map/MapPanel";
 import { categoryLabels, statusLabels } from "../../shared/labels";
@@ -26,9 +26,15 @@ const icons = {
 function PlaceCard({
   place,
   repository,
+  exploreSearch,
+  selected,
+  locate,
 }: {
   place: Place;
   repository: PlaceRepository;
+  exploreSearch: string;
+  selected: boolean;
+  locate: (() => void) | null;
 }) {
   const Icon = icons[place.category];
   const firstDatedEvent = repository
@@ -38,7 +44,7 @@ function PlaceCard({
 
   return (
     <li>
-      <article className="place-card">
+      <article className="place-card" data-selected={selected || undefined}>
         <div className={`category-icon category-${place.category}`}>
           <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
         </div>
@@ -49,7 +55,9 @@ function PlaceCard({
             <span>{firstRecord}</span>
           </div>
           <h3>
-            <Link to={`/place/${place.slug}`}>{place.name}</Link>
+            <Link to={`/place/${place.slug}`} state={{ exploreSearch }}>
+              {place.name}
+            </Link>
           </h3>
           <p>{place.summary}</p>
           <span className="verification">
@@ -59,6 +67,17 @@ function PlaceCard({
             />
             {statusLabels[place.verificationStatus]}
           </span>
+          {locate && (
+            <button
+              className="locate-place"
+              type="button"
+              aria-label={`在地图查看${place.name}`}
+              aria-pressed={selected}
+              onClick={locate}
+            >
+              <MapPin size={15} aria-hidden="true" /> 在地图查看
+            </button>
+          )}
         </div>
         <ArrowUpRight
           className="card-arrow"
@@ -74,19 +93,48 @@ function PlaceCard({
 export function Explore({ repository }: { repository: PlaceRepository }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
-  const places = repository.searchPlaces(query);
   const searchInput = useRef<HTMLInputElement>(null);
+  const [markerIds, setMarkerIds] = useState<string[]>([]);
+  const categories = Object.keys(categoryLabels) as Place["category"][];
+  const category = categories.find((value) => value === params.get("category"));
+  const availableDecades = repository.listDecades();
+  const rawDecade = params.get("decade");
+  const decade: DecadeFilter | undefined =
+    rawDecade === "undated" && repository.hasUndatedPlaces
+      ? "undated"
+      : availableDecades.find((year) => String(year) === rawDecade);
+  const places = repository.searchPlaces(query, {
+    ...(category ? { category } : {}),
+    ...(decade === undefined ? {} : { decade }),
+  });
+  const pin = params.get("pin");
+  const selected = places.find((place) => place.id === pin);
+  const hasFilters = Boolean(query.trim() || category || decade !== undefined);
+  const exploreSearch = params.toString();
 
-  function updateQuery(value: string) {
+  function updateParam(
+    name: "q" | "decade" | "category" | "pin",
+    value: string,
+  ) {
     const next = new URLSearchParams(params);
-    if (value) next.set("q", value);
-    else next.delete("q");
+    if (value) next.set(name, value);
+    else next.delete(name);
+    if (name !== "pin") next.delete("pin");
     setParams(next, { replace: true });
   }
 
   function clearSearch() {
-    updateQuery("");
+    updateParam("q", "");
     searchInput.current?.focus();
+  }
+
+  function locate(place: Place) {
+    updateParam("pin", place.id);
+    if (window.matchMedia("(max-width: 730px)").matches) {
+      document
+        .getElementById("explore-map")
+        ?.scrollIntoView({ block: "start" });
+    }
   }
 
   return (
@@ -123,13 +171,48 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               aria-label="搜索地点或旧称"
               placeholder="搜索地点或旧称，例如「江汉关」"
               value={query}
-              onChange={(event) => updateQuery(event.target.value)}
+              onChange={(event) => updateParam("q", event.target.value)}
             />
             {query && (
               <button type="button" onClick={clearSearch} aria-label="清空搜索">
                 <X size={18} aria-hidden="true" />
               </button>
             )}
+          </div>
+          <div className="directory-filters" aria-label="档案筛选">
+            <label>
+              档案年代
+              <select
+                value={decade ?? ""}
+                onChange={(event) => updateParam("decade", event.target.value)}
+              >
+                <option value="">全部年代</option>
+                {availableDecades.map((year) => (
+                  <option key={year} value={year}>
+                    {formatDecade(year)}
+                  </option>
+                ))}
+                {repository.hasUndatedPlaces && (
+                  <option value="undated">年代待核实</option>
+                )}
+              </select>
+            </label>
+            <label>
+              地点类别
+              <select
+                value={category ?? ""}
+                onChange={(event) =>
+                  updateParam("category", event.target.value)
+                }
+              >
+                <option value="">全部类别</option>
+                {categories.map((item) => (
+                  <option key={item} value={item}>
+                    {categoryLabels[item]}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           {places.length > 0 ? (
             <ul className="place-list">
@@ -138,19 +221,29 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                   key={place.id}
                   place={place}
                   repository={repository}
+                  exploreSearch={exploreSearch}
+                  selected={
+                    selected?.id === place.id && markerIds.includes(place.id)
+                  }
+                  locate={
+                    markerIds.includes(place.id) ? () => locate(place) : null
+                  }
                 />
               ))}
             </ul>
           ) : (
             <div className="empty-results">
-              <h3>{query.trim() ? "没有找到匹配的地点" : "暂无地点档案"}</h3>
-              {query.trim() && (
+              <h3>{hasFilters ? "没有找到匹配的地点" : "暂无地点档案"}</h3>
+              {hasFilters && (
                 <p>
-                  试试地点简称或旧称，或
+                  更换关键词或筛选条件，或
                   <button
                     type="button"
                     className="text-link"
-                    onClick={clearSearch}
+                    onClick={() => {
+                      setParams({}, { replace: true });
+                      searchInput.current?.focus();
+                    }}
                   >
                     查看全部地点
                   </button>
@@ -160,7 +253,13 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
             </div>
           )}
         </section>
-        {mapAdapter.mode === "list-only" && <MapPanel adapter={mapAdapter} />}
+        <MapPanel
+          adapter={mapAdapter}
+          places={places}
+          selected={selected}
+          onSelect={(id) => updateParam("pin", id ?? "")}
+          onMarkers={setMarkerIds}
+        />
       </div>
     </div>
   );

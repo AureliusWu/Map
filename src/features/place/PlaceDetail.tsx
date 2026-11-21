@@ -6,7 +6,7 @@ import {
   ImageOff,
   MapPin,
 } from "lucide-react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import type { PlaceRepository } from "../../data/repository";
 import type { Source } from "../../domain/schema";
 import { formatTime } from "../../domain/time";
@@ -36,9 +36,17 @@ export default function PlaceDetail({
   repository: PlaceRepository;
 }) {
   const { slug } = useParams();
+  const { state }: { state: { exploreSearch?: unknown } | null } =
+    useLocation();
+  const exploreSearch =
+    typeof state?.exploreSearch === "string" ? state.exploreSearch : "";
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
   if (!place) return <NotFound place />;
 
+  const mapPosition =
+    place.location && place.location.accuracy !== "unknown"
+      ? place.location
+      : (place.amapReference ?? place.location);
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
   const images = media.filter((entry) => entry.reuseAllowed && entry.localPath);
@@ -47,6 +55,7 @@ export default function PlaceDetail({
       ...place.sourceIds,
       ...place.historicalNames.flatMap((name) => name.sourceIds),
       ...(place.location?.sourceIds ?? []),
+      ...(place.amapReference?.sourceIds ?? []),
       ...events.flatMap((event) => event.sourceIds),
       ...media.flatMap((entry) => entry.sourceIds),
     ]),
@@ -58,7 +67,10 @@ export default function PlaceDetail({
         title={`${place.name} · 时光地图`}
         description={place.summary}
       />
-      <Link className="back-link text-link" to="/">
+      <Link
+        className="back-link text-link"
+        to={{ pathname: "/", search: exploreSearch }}
+      >
         <ArrowLeft size={17} aria-hidden="true" /> 返回地点档案
       </Link>
       <section className="detail-hero" aria-labelledby="place-title">
@@ -110,6 +122,22 @@ export default function PlaceDetail({
                     </dd>
                   </div>
                 ))}
+              </dl>
+            )}
+            {mapPosition && (
+              <dl className="historical-names">
+                <div>
+                  <dt>地图位置</dt>
+                  <dd>
+                    {mapPosition.accuracy === "approximate" && (
+                      <strong>参考点 · </strong>
+                    )}
+                    {mapPosition.notes}
+                    <EvidenceLinks
+                      sources={repository.listSources(mapPosition.sourceIds)}
+                    />
+                  </dd>
+                </div>
               </dl>
             )}
           </section>

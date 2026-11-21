@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+import { openInbox } from "./inbox.ts";
 import { validateContent, type RawContent } from "../../src/data/validate.ts";
 
 export function openCatalog(path: string, seed: () => RawContent) {
@@ -19,6 +20,7 @@ export function openCatalog(path: string, seed: () => RawContent) {
   }
 
   return {
+    inbox: openInbox(db),
     read() {
       const row = db
         .prepare("SELECT revision, content FROM catalog WHERE id = 1")

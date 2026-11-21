@@ -7,6 +7,7 @@
     <title>内容编辑台 · 时光地图</title>
     <link rel="stylesheet" href="/editor.css" />
     <script type="module" src="/editor.js"></script>
+    <script type="module" src="/review.js"></script>
   </head>
   <body>
     <header>
@@ -42,6 +43,18 @@
         <h2 id="audit-heading">影像许可审计</h2>
         <p>按保存的许可声明检查，点击来源可回查授权信息。</p>
         <ul id="audit"></ul>
+      </section>
+      <section class="review" aria-labelledby="review-heading">
+        <h2 id="review-heading">投稿审核</h2>
+        <form id="import-form">
+          <label
+            >选择投稿 JSON
+            <input type="file" accept=".json,application/json" required
+          /></label>
+          <button type="submit">导入待审</button>
+        </form>
+        <p id="review-status" role="status"></p>
+        <ul id="review-list"></ul>
       </section>
     </main>
   </body>

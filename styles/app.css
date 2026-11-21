@@ -950,3 +950,40 @@ button {
 .timeline > li[id] {
   scroll-margin-top: 6rem;
 }
+
+.contribution-panel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.contribution-panel label {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.contribution-panel input,
+.contribution-panel select,
+.contribution-panel textarea {
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: white;
+}
+
+.contribution-panel textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.contribution-panel button {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.4rem;
+  color: white;
+  background: var(--forest);
+}
+
+.contribution-panel p:empty {
+  display: none;
+}

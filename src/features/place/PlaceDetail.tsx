@@ -19,6 +19,7 @@ import {
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
 import { PhotoComparisons } from "./PhotoComparisons";
+import { ContributionForm } from "./ContributionForm";
 
 function EvidenceLinks({ sources }: { sources: Source[] }) {
   return (
@@ -299,6 +300,7 @@ export default function PlaceDetail({
               ))}
             </ol>
           </section>
+          <ContributionForm key={place.id} placeId={place.id} />
         </aside>
       </div>
     </div>

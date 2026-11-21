@@ -1,0 +1,21 @@
+{
+  "id": "chen-qingxian-residence",
+  "slug": "chen-qingxian-residence",
+  "name": "陈庆先故居",
+  "aliases": [],
+  "summary": "黄陂区的历史建筑，名录记载年代为清末民初。",
+  "description": "公布资料记载的年代为清末民初。见市政府公报名单序号 7。",
+  "category": "architecture",
+  "districts": ["黄陂区"],
+  "recordedPeriod": "清末民初",
+  "address": "黄陂区长轩岭街道",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["chen-qingxian-residence-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

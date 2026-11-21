@@ -987,3 +987,22 @@ button {
 .contribution-panel p:empty {
   display: none;
 }
+
+.story-route-nav {
+  margin-block: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  padding: 0.7rem 1rem;
+}
+
+.story-route-nav p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.2rem;
+}
+
+.story-route-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}

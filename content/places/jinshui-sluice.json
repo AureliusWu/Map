@@ -1,0 +1,22 @@
+{
+  "id": "jinshui-sluice",
+  "slug": "jinshui-sluice",
+  "name": "金水闸",
+  "aliases": [],
+  "summary": "江夏区的设施或工业遗产，名录记载年代为1935年。",
+  "description": "公布资料记载的年代为1935年。见市政府公报名单序号 22。",
+  "category": "infrastructure",
+  "districts": ["江夏区"],
+  "recordedPeriod": "1935年",
+  "address": "江夏区金口街道金河村",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1935
+  },
+  "historicalNames": [],
+  "eventIds": ["jinshui-sluice-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

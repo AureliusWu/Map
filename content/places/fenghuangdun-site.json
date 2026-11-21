@@ -1,0 +1,20 @@
+{
+  "id": "fenghuangdun-site",
+  "slug": "fenghuangdun-site",
+  "name": "凤凰墩遗址",
+  "aliases": [],
+  "summary": "新洲区的遗址或纪念地，名录记载年代为商、西周。",
+  "description": "公布资料记载的年代为商、西周。见市政府公报名单序号 35。",
+  "category": "site",
+  "districts": ["新洲区"],
+  "recordedPeriod": "商、西周",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["fenghuangdun-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

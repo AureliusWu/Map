@@ -1,0 +1,22 @@
+{
+  "id": "matoutan-fortification",
+  "slug": "matoutan-fortification",
+  "name": "马投潭碉堡",
+  "aliases": [],
+  "summary": "东西湖区的遗址或纪念地，名录记载年代为1947年。",
+  "description": "公布资料记载的年代为1947年。见市政府公报名单序号 23。",
+  "category": "site",
+  "districts": ["东西湖区"],
+  "recordedPeriod": "1947年",
+  "address": "东西湖区码头潭文化遗址公园",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1947
+  },
+  "historicalNames": [],
+  "eventIds": ["matoutan-fortification-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

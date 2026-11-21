@@ -27,7 +27,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(72);
+  await expect(page.getByRole("article")).toHaveCount(100);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -65,7 +65,7 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(72);
+  await expect(page.getByRole("article")).toHaveCount(100);
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -116,8 +116,10 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   const search = page.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("江汉关");
+  const clear = page.getByRole("button", { name: "清空搜索" });
+  await expect(clear).toBeVisible();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "清空搜索" })).toBeFocused();
+  await expect(clear).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("档案年代")).toBeFocused();
   await page.keyboard.press("Tab");
@@ -353,4 +355,45 @@ test("武汉长江大桥可从两个区筛出，专题可跳到通车出处", as
   await expect(page.getByRole("region", { name: "历史时间轴" })).toContainText(
     "1957 年 10 月 15 日",
   );
+});
+
+test("公报档案展示原文出处，异说不被当作确定年份", async ({ page }) => {
+  await page.goto("/?district=%E6%96%B0%E6%B4%B2%E5%8C%BA");
+  await expect(page.getByRole("status")).toHaveText("3 个地点");
+  await page.getByRole("link", { name: "凤凰墩遗址", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "凤凰墩遗址",
+  );
+  await expect(page.getByRole("region", { name: "地点概况" })).toContainText(
+    "商、西周",
+  );
+  const sources = page.getByRole("region", { name: "资料来源" });
+  await expect(sources.getByRole("link").first()).toHaveAttribute(
+    "href",
+    /P020240206393050683320\.pdf#page=5$/,
+  );
+  await expect(sources).toContainText("武政〔2023〕16号");
+
+  await page.goto("/stories/hankou-streets-and-public-life");
+  await page.getByRole("link", { name: "咸安坊", exact: true }).click();
+  const overview = page.getByRole("region", { name: "地点概况" });
+  await expect(overview).toContainText("1915 年");
+  await expect(overview).toContainText("1933 年");
+  await expect(overview).toContainText("建成年份待查");
+});
+
+test("从专题进入地点后可逐站往返", async ({ page }) => {
+  await page.goto("/stories/wuchang-uprising-memorials");
+  await page.getByRole("link", { name: "起义门", exact: true }).click();
+  const route = page.getByRole("navigation", { name: "专题路线" });
+  await expect(route).toContainText("第 1 / 4 站");
+  await route.getByRole("link", { name: /下一站/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "黄兴拜将台遗址",
+  );
+  await expect(route).toContainText("第 2 / 4 站");
+  await route.getByRole("link", { name: /上一站/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("起义门");
+  await page.getByRole("link", { name: "返回专题", exact: true }).click();
+  await expect(page).toHaveURL(/stories\/wuchang-uprising-memorials$/);
 });

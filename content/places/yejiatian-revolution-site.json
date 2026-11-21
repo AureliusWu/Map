@@ -1,0 +1,21 @@
+{
+  "id": "yejiatian-revolution-site",
+  "slug": "yejiatian-revolution-site",
+  "name": "叶家田革命旧址",
+  "aliases": [],
+  "summary": "黄陂区的遗址或纪念地，名录记载年代为近现代。",
+  "description": "公布资料记载的年代为近现代。见市政府公报名单序号 8。",
+  "category": "site",
+  "districts": ["黄陂区"],
+  "recordedPeriod": "近现代",
+  "address": "黄陂区木兰乡富家寨村",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["yejiatian-revolution-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

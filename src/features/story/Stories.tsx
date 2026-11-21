@@ -57,7 +57,7 @@ export default function Stories({
               <h2>
                 <Link
                   to={`/place/${place.slug}`}
-                  state={{ storySlug: story.slug, storyTitle: story.title }}
+                  state={{ storySlug: story.slug }}
                 >
                   {place.name} <ArrowUpRight size={17} aria-hidden="true" />
                 </Link>

@@ -1,0 +1,21 @@
+{
+  "id": "huaishan-fortifications",
+  "slug": "huaishan-fortifications",
+  "name": "淮山碉堡群",
+  "aliases": [],
+  "summary": "江夏区的遗址或纪念地，名录记载年代为民国时期。",
+  "description": "公布资料记载的年代为民国时期。见市政府公报名单序号 6。",
+  "category": "site",
+  "districts": ["江夏区"],
+  "recordedPeriod": "民国时期",
+  "address": "江夏区金口街道淮山村",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["huaishan-fortifications-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "sigudunzhou-site",
+  "slug": "sigudunzhou-site",
+  "name": "寺古墩周遗址",
+  "aliases": [],
+  "summary": "黄陂区的遗址或纪念地，名录记载年代为新石器时代、汉代。",
+  "description": "公布资料记载的年代为新石器时代、汉代。见市政府公报名单序号 31。",
+  "category": "site",
+  "districts": ["黄陂区"],
+  "recordedPeriod": "新石器时代、汉代",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["sigudunzhou-site-designation"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

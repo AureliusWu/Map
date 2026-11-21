@@ -1,0 +1,28 @@
+{
+  "id": "hankou-streets-and-public-life",
+  "slug": "hankou-streets-and-public-life",
+  "title": "从里分到民众乐园",
+  "summary": "从汉口的住宅、银行和公共娱乐场所查阅名录、档案与新闻报道。",
+  "steps": [
+    {
+      "placeId": "xianan-lane",
+      "eventIds": ["xianan-lane-designation"],
+      "prompt": "在地点档案中对读名录和报道，了解咸安坊年代为何待查。"
+    },
+    {
+      "placeId": "hankou-kincheng-bank",
+      "eventIds": ["hankou-kincheng-bank-designation"],
+      "prompt": "查阅保华街银行旧址在市政府公报中的条目。"
+    },
+    {
+      "placeId": "hankou-new-market",
+      "eventIds": ["hankou-new-market-built"],
+      "prompt": "从档案馆的记载追溯民众乐园的原名。"
+    },
+    {
+      "placeId": "wuhan-national-government-site",
+      "eventIds": ["wuhan-national-government-site-designation"],
+      "prompt": "对照同在中山大道的南洋大楼档案。"
+    }
+  ]
+}

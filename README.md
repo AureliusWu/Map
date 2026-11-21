@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉的城市历史档案。当前版本收录 72 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称、旧称或已核验事件的标题搜索。可按档案年代、地点类别及所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。
+武汉的城市历史档案。v1.0.0 收录 100 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称、旧称或已核验事件的标题搜索。可按档案年代、地点类别及所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。
 
 ## 本地运行
 
@@ -28,7 +28,7 @@ npm run preview
 PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 ```
 
-静态站点宿主须把应用路由（例如 `/place/jianghan-customs-museum`）回退至 `index.html`。静态文件直接按原路径提供。Vite 的 `preview` 只用于本地预览。
+静态站点优先提供地点和专题各自的 HTML，再将其余应用路由回退至 `index.html`。静态文件直接按原路径提供。Vite 的 `preview` 只用于本地预览。
 
 发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 

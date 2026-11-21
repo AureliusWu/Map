@@ -1,0 +1,14 @@
+{
+  "id": "august-seven-conference-held",
+  "placeId": "august-seven-conference",
+  "title": "八七会议在汉口召开",
+  "description": "1927 年 8 月 7 日，中共中央在三教街 41 号召开紧急会议，史称八七会议。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "category": "meeting",
+  "sourceIds": ["wuhan-culture-august-seven"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

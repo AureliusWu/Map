@@ -1,0 +1,14 @@
+{
+  "id": "august-seven-museum-opened",
+  "placeId": "august-seven-conference",
+  "title": "八七会议会址纪念馆开放",
+  "description": "会址恢复原貌后，于 1978 年 8 月 7 日作为纪念馆对外开放。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1978
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-culture-august-seven"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

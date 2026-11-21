@@ -1,0 +1,24 @@
+{
+  "id": "fifth-congress-hankou-sessions",
+  "placeId": "fifth-congress-hankou",
+  "title": "中共五大在汉口继续举行",
+  "description": "江汉区政府的资料记载，1927 年 4 月 29 日至 5 月 9 日，大会在济生三马路的汉口黄陂会馆继续举行。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "category": "meeting",
+  "sourceIds": [
+    "jianghan-fifth-congress-exhibition",
+    "changjiang-daily-fifth-congress-sites"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21",
+  "relatedEvents": [
+    {
+      "eventId": "fifth-congress-wuchang-opening",
+      "note": "会址往来可对照江汉区材料中大会开幕及转场的记载。",
+      "sourceIds": ["jianghan-fifth-congress-exhibition"]
+    }
+  ]
+}

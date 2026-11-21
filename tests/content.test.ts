@@ -183,7 +183,7 @@ describe("时间语义", () => {
 describe("地点 Repository", () => {
   const repo = loadRepository();
   it("支持全量、名称或旧名查询和无匹配结果", () => {
-    expect(repo.searchPlaces("")).toHaveLength(15);
+    expect(repo.searchPlaces("")).toHaveLength(19);
     expect(repo.searchPlaces("  ")).toEqual(repo.listPlaces());
     expect(repo.searchPlaces("江汉关").map(({ name }) => name)).toEqual([
       "江汉关博物馆",
@@ -199,7 +199,12 @@ describe("地点 Repository", () => {
       repo
         .searchPlaces("", { decade: 1920, category: "museum" })
         .map(({ id }) => id),
-    ).toEqual(["jianghan-customs-museum"]);
+    ).toEqual([
+      "august-seven-conference",
+      "fifth-congress-wuchang",
+      "jianghan-customs-museum",
+      "wuhan-cpc-central-office",
+    ]);
     expect(
       repo
         .searchPlaces("黄陂", { category: "district", decade: 2020 })

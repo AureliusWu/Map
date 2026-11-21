@@ -1,0 +1,24 @@
+{
+  "id": "fifth-congress-hankou",
+  "slug": "fifth-congress-hankou",
+  "name": "中共五大汉口会址（原黄陂会馆）",
+  "aliases": ["汉口黄陂会馆", "中共五大汉口会址"],
+  "summary": "济生三马路旧址，档案记载中共五大从武昌转至此处继续举行。",
+  "description": "历史会址为汉口黄陂会馆。根据武汉市政府转载的报道，原会址面貌已不存，武汉市第七十五中学校园内设有该会址的历史陈列。",
+  "category": "architecture",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "fifth-congress-hankou-sessions",
+    "fifth-congress-hankou-exhibition-opened"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "jianghan-fifth-congress-exhibition",
+    "changjiang-daily-fifth-congress-sites"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

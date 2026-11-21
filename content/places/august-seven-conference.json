@@ -1,0 +1,19 @@
+{
+  "id": "august-seven-conference",
+  "slug": "august-seven-conference",
+  "name": "八七会议会址纪念馆",
+  "aliases": ["八七会议会址", "三教街41号"],
+  "summary": "鄱阳街的会议旧址，1978 年建立纪念馆并开放。",
+  "description": "会址在今鄱阳街 139 号，旧门牌为三教街 41 号。1927 年 8 月 7 日，中共中央在这里召开紧急会议。现有纪念馆依托该会址设立。",
+  "category": "museum",
+  "address": "武汉市江岸区鄱阳街139号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["august-seven-conference-held", "august-seven-museum-opened"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-culture-august-seven"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

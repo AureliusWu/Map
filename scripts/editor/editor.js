@@ -67,6 +67,8 @@ const definitions = {
     field("description", "事件正文", "textarea"),
     select("category", "事件类别", {
       construction: "建设",
+      meeting: "会议",
+      relocation: "迁移",
       opening: "开放",
       renaming: "更名",
       protection: "保护",

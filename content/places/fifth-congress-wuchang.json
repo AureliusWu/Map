@@ -1,0 +1,25 @@
+{
+  "id": "fifth-congress-wuchang",
+  "slug": "fifth-congress-wuchang",
+  "name": "中共五大会址纪念馆（武昌）",
+  "aliases": ["中共五大武昌会址", "国立武昌第一小学"],
+  "summary": "都府堤街的旧校址，记录了 1927 年中共五大的开幕。",
+  "description": "武昌会址是当年的国立武昌第一小学。武汉市文化和旅游局资料记载，2007 年中共五大会址纪念馆建成开放；江汉区政府的展陈材料另载明开幕后的会议转至汉口举行。",
+  "category": "museum",
+  "address": "武汉市武昌区都府堤街20号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "fifth-congress-wuchang-opening",
+    "fifth-congress-wuchang-museum-opened"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-culture-revolution-museum",
+    "jianghan-fifth-congress-exhibition"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

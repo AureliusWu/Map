@@ -15,11 +15,11 @@ export default function Stories({
     return (
       <div className="container prose-page story-page">
         <PageMeta
-          title="汉口专题 · 时光地图"
-          description="沿主题阅读汉口的建筑、街道与可追溯史料。"
+          title="武汉专题 · 时光地图"
+          description="沿主题阅读武汉的建筑、街道与史料。"
         />
-        <h1>汉口专题</h1>
-        <p>沿几处地点和它们的时间线，读懂一段老汉口。</p>
+        <h1>武汉专题</h1>
+        <p>沿几处地点和它们的时间线，阅读武汉的城市档案。</p>
         <ul className="story-list">
           {repository.listStories().map((story) => (
             <li className="paper-panel" key={story.id}>

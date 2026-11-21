@@ -18,8 +18,8 @@ const routes = [
   },
   {
     path: "stories",
-    title: "汉口专题",
-    description: "沿主题阅读汉口的建筑、街道与可追溯史料。",
+    title: "武汉专题",
+    description: "沿主题阅读武汉的建筑、街道与史料。",
   },
   ...places.map((place) => ({
     path: `place/${place.slug}`,

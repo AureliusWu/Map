@@ -1,0 +1,14 @@
+{
+  "id": "fifth-congress-wuchang-museum-opened",
+  "placeId": "fifth-congress-wuchang",
+  "title": "武昌会址纪念馆对外开放",
+  "description": "中共五大会址纪念馆于 2007 年 11 月建成并对外开放。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2007
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-culture-revolution-museum"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,4 +1,4 @@
-import type { Place } from "../domain/schema";
+import type { Event, Place } from "../domain/schema";
 import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
 
@@ -10,15 +10,17 @@ function indexById<T extends { id: string }>(entries: T[]) {
   return new Map(entries.map((entry) => [entry.id, entry]));
 }
 
+function resolveId<T>(index: ReadonlyMap<string, T>, id: string): T {
+  const entry = index.get(id);
+  if (!entry) throw new Error(`档案索引缺少 ${id}`);
+  return entry;
+}
+
 function resolveIds<T>(
   index: ReadonlyMap<string, T>,
   ids: readonly string[],
 ): T[] {
-  return ids.map((id) => {
-    const entry = index.get(id);
-    if (!entry) throw new Error(`档案索引缺少 ${id}`);
-    return entry;
-  });
+  return ids.map((id) => resolveId(index, id));
 }
 
 export type DecadeFilter = number | "undated";
@@ -65,7 +67,7 @@ export function createRepository(content: Content) {
     listStories: () => [...stories.values()],
     findStoryBySlug: (slug: string) => stories.get(slug),
     readStoryStep: (step: Content["stories"][number]["steps"][number]) => ({
-      place: resolveIds(placesById, [step.placeId])[0]!,
+      place: resolveId(placesById, step.placeId),
       events: resolveIds(events, step.eventIds),
     }),
     listDecades: (): readonly number[] => decades,
@@ -98,6 +100,21 @@ export function createRepository(content: Content) {
       resolveIds(events, place.eventIds).sort((a, b) =>
         compareTime(a.time, b.time),
       ),
+    readComparisons: (place: Place) =>
+      (place.comparisons ?? []).map((pair) => ({
+        ...pair,
+        older: resolveId(media, pair.olderMediaId),
+        newer: resolveId(media, pair.newerMediaId),
+      })),
+    listEventRelations: (event: Event) =>
+      (event.relatedEvents ?? []).map((relation) => {
+        const target = resolveId(events, relation.eventId);
+        return {
+          ...relation,
+          event: target,
+          place: resolveId(placesById, target.placeId),
+        };
+      }),
     listMedia: (place: Place) =>
       resolveIds(media, place.mediaIds).sort((a, b) =>
         compareTime(a.time, b.time),

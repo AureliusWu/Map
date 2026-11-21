@@ -176,7 +176,8 @@ for (const width of [360, 768, 1440]) {
   });
 }
 
-test("六张授权影像实际加载，署名和许可可回查", async ({ page }) => {
+test("八张授权影像实际加载，署名和许可可回查", async ({ page }) => {
+  let total = 0;
   for (const slug of [
     "lihuangpi-road",
     "dazhimen-station",
@@ -187,27 +188,33 @@ test("六张授权影像实际加载，署名和许可可回查", async ({ page 
   ]) {
     await page.goto(`/place/${slug}`);
     const gallery = page.getByRole("region", { name: "资料影像" });
-    const photo = gallery.getByRole("img");
-    await photo.scrollIntoViewIfNeeded();
-    await expect(photo).toHaveAttribute("src", /^\/media\/.+\.webp$/);
-    await expect
-      .poll(() =>
-        photo.evaluate((image: HTMLImageElement) => image.naturalWidth),
-      )
-      .toBeGreaterThan(0);
-    await expect(
-      gallery.getByRole("link", { name: /CC BY-SA/ }),
-    ).toHaveAttribute(
-      "href",
-      /^https:\/\/creativecommons\.org\/licenses\/by-sa\//,
-    );
-    await expect(
-      gallery.getByRole("link", { name: "查看原图与许可" }),
-    ).toHaveAttribute(
-      "href",
-      /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-    );
+    const photos = gallery.getByRole("img");
+    await expect(photos.first()).toBeVisible();
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect(photo).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+      await expect
+        .poll(() =>
+          photo.evaluate((image: HTMLImageElement) => image.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      const caption = photo.locator("..");
+      await expect(
+        caption.getByRole("link", { name: /CC BY-SA/ }),
+      ).toHaveAttribute(
+        "href",
+        /^https:\/\/creativecommons\.org\/licenses\/by-sa\//,
+      );
+      await expect(
+        caption.getByRole("link", { name: "查看原图与许可" }),
+      ).toHaveAttribute(
+        "href",
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+      );
+      total += 1;
+    }
   }
+  expect(total).toBe(8);
 });
 
 test("专题可回查史料，地点详情能返回专题", async ({ page, request }) => {
@@ -242,4 +249,28 @@ test("已核验事件标题可搜索到关联地点", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "汉口水塔", exact: true }),
   ).toBeVisible();
+});
+
+test("大智门今昔对照可查原图，关联事件直达时间轴", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/place/dazhimen-station");
+  const comparison = page.getByRole("region", { name: "今昔对照" });
+  await expect(
+    comparison.getByRole("heading", { name: "并排对照" }),
+  ).toBeVisible();
+  await expect(comparison.getByRole("img", { name: /2008 年/ })).toBeVisible();
+  await expect(comparison.getByRole("img", { name: /2024 年/ })).toBeVisible();
+  await expect(
+    comparison.getByRole("link", { name: "原图与许可" }),
+  ).toHaveCount(2);
+  await expect(comparison.getByRole("slider")).toHaveCount(0);
+  await expect(
+    page.locator("body").evaluate((body) => body.scrollWidth),
+  ).resolves.toBeLessThanOrEqual(390);
+  await page.getByRole("link", { name: "候车厅的建造年代" }).click();
+  await expect(page).toHaveURL(/#event-dazhimen-station-waiting-hall$/);
+  const event = page.locator("#event-dazhimen-station-waiting-hall");
+  await expect(event).toBeFocused();
+  await page.reload();
+  await expect(event).toBeFocused();
 });

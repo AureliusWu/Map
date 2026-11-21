@@ -82,6 +82,14 @@ export const amapReferenceSchema = z.strictObject({
   notes: text,
 });
 
+const comparisonSchema = z.strictObject({
+  olderMediaId: id,
+  newerMediaId: id,
+  mode: z.enum(["side-by-side", "aligned"]),
+  note: text,
+  reviewedAt: date,
+});
+
 export const placeSchema = z
   .strictObject({
     id,
@@ -100,6 +108,7 @@ export const placeSchema = z
     ),
     eventIds: ids,
     mediaIds: ids,
+    comparisons: z.array(comparisonSchema).optional(),
     sourceIds,
     ...review,
   })
@@ -120,6 +129,9 @@ export const eventSchema = z
       "renewal",
     ]),
     sourceIds,
+    relatedEvents: z
+      .array(z.strictObject({ eventId: id, note: text, sourceIds }))
+      .optional(),
     ...review,
   })
   .superRefine(validateReview);

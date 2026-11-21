@@ -6,6 +6,7 @@ import {
   ImageOff,
   MapPin,
 } from "lucide-react";
+import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import type { PlaceRepository } from "../../data/repository";
 import type { Source } from "../../domain/schema";
@@ -17,6 +18,7 @@ import {
 } from "../../shared/labels";
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
+import { PhotoComparisons } from "./PhotoComparisons";
 
 function EvidenceLinks({ sources }: { sources: Source[] }) {
   return (
@@ -38,11 +40,23 @@ export default function PlaceDetail({
   const { slug } = useParams();
   const {
     state,
-  }: { state: { exploreSearch?: unknown; storySlug?: string } | null } =
-    useLocation();
+    hash,
+  }: {
+    hash: string;
+    state: { exploreSearch?: unknown; storySlug?: string } | null;
+  } = useLocation();
   const exploreSearch =
     typeof state?.exploreSearch === "string" ? state.exploreSearch : "";
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
+  useEffect(() => {
+    if (!place || !hash.startsWith("#event-")) return;
+    const frame = requestAnimationFrame(() => {
+      const event = document.getElementById(hash.slice(1));
+      event?.focus({ preventScroll: true });
+      event?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, place]);
   if (!place) return <NotFound place />;
 
   const mapPosition =
@@ -61,7 +75,10 @@ export default function PlaceDetail({
       ...place.historicalNames.flatMap((name) => name.sourceIds),
       ...(place.location?.sourceIds ?? []),
       ...(place.amapReference?.sourceIds ?? []),
-      ...events.flatMap((event) => event.sourceIds),
+      ...events.flatMap((event) => [
+        ...event.sourceIds,
+        ...(event.relatedEvents ?? []).flatMap(({ sourceIds }) => sourceIds),
+      ]),
       ...media.flatMap((entry) => entry.sourceIds),
     ]),
   ]);
@@ -151,6 +168,7 @@ export default function PlaceDetail({
               </dl>
             )}
           </section>
+          <PhotoComparisons comparisons={repository.readComparisons(place)} />
           <section aria-labelledby="timeline-heading">
             <h2 className="detail-section-title" id="timeline-heading">
               <Clock3 size={22} aria-hidden="true" /> 历史时间轴
@@ -158,7 +176,7 @@ export default function PlaceDetail({
             {events.length ? (
               <ol className="timeline">
                 {events.map((event) => (
-                  <li key={event.id}>
+                  <li key={event.id} id={`event-${event.id}`} tabIndex={-1}>
                     <p className="timeline-date">{formatTime(event.time)}</p>
                     <h3>{event.title}</h3>
                     {event.verificationStatus !== "verified" && (
@@ -170,6 +188,24 @@ export default function PlaceDetail({
                     <EvidenceLinks
                       sources={repository.listSources(event.sourceIds)}
                     />
+                    {repository.listEventRelations(event).map((relation) => (
+                      <div className="event-relation" key={relation.eventId}>
+                        <p>
+                          关联事件 ·{" "}
+                          <Link
+                            className="text-link"
+                            to={`/place/${relation.place.slug}#event-${relation.eventId}`}
+                            state={state}
+                          >
+                            {relation.event.title}
+                          </Link>
+                        </p>
+                        <p>{relation.note}</p>
+                        <EvidenceLinks
+                          sources={repository.listSources(relation.sourceIds)}
+                        />
+                      </div>
+                    ))}
                   </li>
                 ))}
               </ol>

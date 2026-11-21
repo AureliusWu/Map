@@ -10,5 +10,12 @@
   "category": "protection",
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "relatedEvents": [
+    {
+      "eventId": "dazhimen-station-waiting-hall",
+      "note": "省文旅厅名录在大智门火车站的同一条目中列出建筑年代和公布批次。",
+      "sourceIds": ["hubei-national-heritage-register"]
+    }
+  ]
 }

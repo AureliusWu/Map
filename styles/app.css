@@ -891,3 +891,62 @@ button {
     gap: 0.65rem;
   }
 }
+
+.comparison-panel {
+  margin-block: 1.5rem;
+}
+
+.comparison-panel h3 {
+  margin: 0.8rem 0 0.3rem;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.comparison-grid figure {
+  margin: 0;
+}
+
+.comparison-grid img,
+.aligned-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.35rem;
+}
+
+.comparison-grid figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.45rem;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+
+.aligned-pair {
+  position: relative;
+}
+
+.aligned-pair > div {
+  position: absolute;
+  inset: 0;
+}
+
+.comparison-range {
+  display: grid;
+  margin-block: 0.6rem;
+}
+
+.event-relation {
+  border-top: 1px solid var(--line);
+  margin-top: 0.8rem;
+  padding-top: 0.5rem;
+}
+
+.timeline > li[id] {
+  scroll-margin-top: 6rem;
+}

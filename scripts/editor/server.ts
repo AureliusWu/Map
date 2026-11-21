@@ -3,6 +3,10 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import {
+  contributionSchema,
+  decisionSchema,
+} from "../../src/domain/contribution.ts";
 import { readContentFromDisk } from "../content-io.ts";
 import { openCatalog } from "./store.ts";
 import type { RawContent } from "../../src/data/validate.ts";
@@ -25,6 +29,7 @@ const assets = {
   "/": ["index.html", "text/html"],
   "/editor.js": ["editor.js", "text/javascript"],
   "/editor.css": ["editor.css", "text/css"],
+  "/review.js": ["review.js", "text/javascript"],
 } as const;
 const snapshotInput = z.strictObject({
   revision: z.number().int().nonnegative(),
@@ -48,6 +53,7 @@ const server = createServer(async (req, res) => {
   const path = req.url ?? "";
   if (req.method === "GET") {
     if (path === "/api/catalog") return json(200, catalog.read());
+    if (path === "/api/contributions") return json(200, catalog.inbox.list());
     if (path === "/api/export") {
       res.setHeader(
         "Content-Disposition",
@@ -61,7 +67,13 @@ const server = createServer(async (req, res) => {
       return res.end(readFileSync(new URL(file, import.meta.url)));
     }
   }
-  if (req.method !== "PUT" || path !== "/api/catalog") {
+  const isSave = req.method === "PUT" && path === "/api/catalog";
+  const isImport = req.method === "POST" && path === "/api/contributions";
+  const review =
+    req.method === "PUT"
+      ? /^\/api\/contributions\/([a-f0-9-]+)$/.exec(path)
+      : null;
+  if (!isSave && !isImport && !review) {
     return json(404, { error: "找不到请求的页面" });
   }
   if (
@@ -82,9 +94,29 @@ const server = createServer(async (req, res) => {
       }
       chunks.push(chunk);
     }
-    const { revision, content } = snapshotInput.parse(
-      JSON.parse(Buffer.concat(chunks).toString("utf8")),
-    );
+    const payload: unknown = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    if (isImport) {
+      const contribution = contributionSchema.parse(payload);
+      if (
+        !catalog
+          .read()
+          .content.places.some(({ id }) => id === contribution.placeId)
+      ) {
+        return json(400, { error: "当前档案中找不到对应地点" });
+      }
+      return catalog.inbox.add(contribution)
+        ? json(201, { id: contribution.id })
+        : json(409, { error: "这份投稿已经导入" });
+    }
+    if (review) {
+      const id = z.uuidv4().parse(review[1]);
+      const result = catalog.inbox.decide(id, decisionSchema.parse(payload));
+      if (result === "missing") return json(404, { error: "找不到投稿" });
+      if (result === "conflict")
+        return json(409, { error: "投稿状态已变化，请重新加载后核对" });
+      return json(200, { id });
+    }
+    const { revision, content } = snapshotInput.parse(payload);
     const next = catalog.save(revision, content as RawContent);
     if (next === null)
       return json(409, {

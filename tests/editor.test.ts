@@ -42,3 +42,57 @@ it("keeps a validated SQLite draft across restarts and rejects stale updates", (
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+it("records moderation history and rejects duplicate or stale decisions", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const catalog = openCatalog(":memory:", () => readContentFromDisk(root));
+  const packet = {
+    version: 1,
+    id: "e3758ec6-cd01-4bd4-8bea-479ddc8c541e",
+    placeId: "dazhimen-station",
+    kind: "correction",
+    message: "测试投稿",
+    sourceUrl: "https://example.org/archive",
+  } as const;
+  try {
+    const { inbox } = catalog;
+    expect(inbox.add(packet)).toBe(true);
+    expect(inbox.add(packet)).toBe(false);
+    expect(
+      inbox.decide(packet.id, {
+        revision: 0,
+        decision: "accepted",
+        note: "核对通过",
+      }),
+    ).toBe("ok");
+    expect(
+      inbox.decide(packet.id, {
+        revision: 0,
+        decision: "declined",
+        note: "旧窗口的决定",
+      }),
+    ).toBe("conflict");
+    expect(
+      inbox.decide(packet.id, {
+        revision: 1,
+        decision: "withdrawn",
+        note: "撤回申请",
+      }),
+    ).toBe("ok");
+    expect(
+      inbox.decide(packet.id, {
+        revision: 2,
+        decision: "accepted",
+        note: "重复审核",
+      }),
+    ).toBe("conflict");
+    expect(inbox.list()[0]).toMatchObject({
+      contribution: packet,
+      status: "withdrawn",
+      revision: 2,
+      reviews: [{ decision: "accepted" }, { decision: "withdrawn" }],
+    });
+  } finally {
+    catalog.close();
+  }
+});

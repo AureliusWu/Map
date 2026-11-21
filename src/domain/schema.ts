@@ -6,7 +6,7 @@ const ids = z.array(id);
 const sourceIds = ids.min(1);
 const year = z.number().int().min(1).max(9999);
 const date = z.iso.date();
-const webUrl = z
+export const webUrl = z
   .url({ protocol: /^https?$/, hostname: z.regexes.domain })
   .refine((value) => {
     try {

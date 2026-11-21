@@ -107,3 +107,26 @@ a {
 label[hidden] {
   display: none;
 }
+
+.review {
+  grid-column: 1 / -1;
+}
+#review-list {
+  list-style: none;
+  padding: 0;
+}
+#review-list > li {
+  border-top: 1px solid #d6d9cb;
+  padding: 0.7rem 0;
+  overflow-wrap: anywhere;
+}
+#review-list h3,
+#review-list p {
+  margin: 0.35rem 0;
+}
+#review-list p {
+  white-space: pre-wrap;
+}
+#review-list button {
+  margin: 0.15rem 0.35rem 0.15rem 0;
+}

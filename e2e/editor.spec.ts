@@ -8,6 +8,7 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
   request,
 }) => {
   await page.goto(editor);
+  const records = page.getByRole("region", { name: "档案记录" });
   await expect(page.getByRole("heading", { name: "内容编辑台" })).toBeVisible();
   await expect(page.getByRole("link", { name: "查看来源与许可" })).toHaveCount(
     8,
@@ -20,7 +21,7 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
   await page.getByLabel("史料链接").fill("https://example.com/");
   await page.getByLabel("访问日期").fill("2026-01-01");
   await page.getByRole("button", { name: "保存到本地" }).click();
-  await expect(page.getByRole("status")).toHaveText("已保存到本地");
+  await expect(records.getByRole("status")).toHaveText("已保存到本地");
 
   await page.getByLabel("记录类型").selectOption("events");
   await page.getByLabel("记录 ID").fill("editor-test-event");
@@ -29,7 +30,7 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
   await page.getByLabel("事件正文").fill("用于测试草稿与档案关联。");
   await page.getByLabel("史料来源").selectOption("editor-test-source");
   await page.getByRole("button", { name: "保存到本地" }).click();
-  await expect(page.getByRole("status")).toHaveText("已保存到本地");
+  await expect(records.getByRole("status")).toHaveText("已保存到本地");
   await page.reload();
   await page.getByLabel("记录类型").selectOption("events");
   await page.getByLabel("选择记录").selectOption("editor-test-event");
@@ -55,4 +56,48 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
     data: { revision: 2, content },
   });
   expect(rejected.status()).toBe(403);
+});
+
+test("投稿文件可以离线交给编辑，人工通过和撤回后保留历史", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/place/dazhimen-station");
+  await page.getByText("提交纠错或补充", { exact: true }).click();
+  await page.getByLabel("说明", { exact: true }).fill("测试用纠错说明");
+  await page.getByLabel("公开资料链接").fill("https://example.org/archive");
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载投稿文件" }).click();
+  const file = await (await downloaded).path();
+
+  await page.goto(editor);
+  const review = page.getByRole("region", { name: "投稿审核" });
+  const upload = review.getByLabel("选择投稿 JSON");
+  await upload.setInputFiles(file);
+  await review.getByRole("button", { name: "导入待审" }).click();
+  await expect(
+    review.getByRole("heading", { name: "待审核 · 纠错" }),
+  ).toBeVisible();
+  await upload.setInputFiles(file);
+  await review.getByRole("button", { name: "导入待审" }).click();
+  await expect(review.getByRole("status")).toHaveText("这份投稿已经导入");
+
+  await review.getByLabel("审核意见").fill("编辑复核完成");
+  await review.getByRole("button", { name: "通过", exact: true }).click();
+  await expect(
+    review.getByRole("heading", { name: "审核通过 · 纠错" }),
+  ).toBeVisible();
+  await review.getByLabel("审核意见").fill("测试撤回");
+  await review.getByRole("button", { name: "撤回", exact: true }).click();
+  await expect(
+    review.getByRole("heading", { name: "已撤回 · 纠错" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    review.getByRole("heading", { name: "已撤回 · 纠错" }),
+  ).toBeVisible();
+  await expect(review.getByText(/编辑复核完成/)).toBeVisible();
+  await expect(review.getByText(/测试撤回/)).toBeVisible();
+  const response = await request.get(`${editor}/api/export`);
+  expect(await response.text()).not.toContain("测试用纠错说明");
 });

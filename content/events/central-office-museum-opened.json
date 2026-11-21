@@ -1,0 +1,14 @@
+{
+  "id": "central-office-museum-opened",
+  "placeId": "wuhan-cpc-central-office",
+  "title": "机关旧址纪念馆正式开放",
+  "description": "纪念馆于 2016 年 9 月正式开放。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2016
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-culture-central-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

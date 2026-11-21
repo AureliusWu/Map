@@ -123,6 +123,8 @@ export const eventSchema = z
     time: timeRangeSchema,
     category: z.enum([
       "construction",
+      "meeting",
+      "relocation",
       "opening",
       "renaming",
       "protection",

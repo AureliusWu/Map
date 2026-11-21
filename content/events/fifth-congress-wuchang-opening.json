@@ -1,0 +1,24 @@
+{
+  "id": "fifth-congress-wuchang-opening",
+  "placeId": "fifth-congress-wuchang",
+  "title": "中共五大在武昌开幕",
+  "description": "1927 年 4 月 27 日，大会在武昌都府堤街原国立武昌第一小学开幕。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "category": "meeting",
+  "sourceIds": [
+    "jianghan-fifth-congress-exhibition",
+    "changjiang-daily-fifth-congress-sites"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21",
+  "relatedEvents": [
+    {
+      "eventId": "fifth-congress-hankou-sessions",
+      "note": "江汉区的展陈说明分别记载了武昌开幕及随后在汉口举行会议的时段。",
+      "sourceIds": ["jianghan-fifth-congress-exhibition"]
+    }
+  ]
+}

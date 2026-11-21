@@ -1,0 +1,22 @@
+{
+  "id": "wuhan-cpc-central-office",
+  "slug": "wuhan-cpc-central-office",
+  "name": "武汉中共中央机关旧址纪念馆",
+  "aliases": ["武汉中共中央机关旧址", "四民街61号"],
+  "summary": "位于胜利街，记载中共中央机关在武汉办公的历史。",
+  "description": "纪念馆在胜利街，由原中共中央机关办公地、唐生智公馆和怡和洋行公寓三处旧址组成。文旅局资料记载，1927 年中共中央机关迁至武汉后，其办公地包括原汉口四民街 61、62 号。",
+  "category": "museum",
+  "address": "武汉市江岸区胜利街163—171号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "central-office-moves-to-hankou",
+    "central-office-museum-opened"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-culture-central-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

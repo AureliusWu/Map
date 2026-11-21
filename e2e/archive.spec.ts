@@ -27,7 +27,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(15);
+  await expect(page.getByRole("article")).toHaveCount(19);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -65,7 +65,7 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(15);
+  await expect(page.getByRole("article")).toHaveCount(19);
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -136,7 +136,7 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   const decade = page.getByLabel("档案年代");
   const category = page.getByLabel("地点类别");
   await decade.selectOption("1920");
-  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("article")).toHaveCount(8);
   await expect(page).toHaveURL(/decade=1920/);
   await category.selectOption("infrastructure");
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
@@ -147,7 +147,7 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   await page.getByRole("link", { name: "返回地点档案" }).click();
   await expect(decade).toHaveValue("1920");
   await expect(category).toHaveValue("museum");
-  await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(page.getByRole("article")).toHaveCount(4);
 });
 
 for (const width of [360, 768, 1440]) {
@@ -273,4 +273,38 @@ test("大智门今昔对照可查原图，关联事件直达时间轴", async ({
   await expect(event).toBeFocused();
   await page.reload();
   await expect(event).toBeFocused();
+});
+
+test("1927 专题区分两岸会址，每站均可回查史料", async ({ page }) => {
+  await page.goto("/stories/wuhan-1927-across-the-river");
+  await expect(
+    page.getByRole("heading", { name: "1927，从汉口到武昌" }),
+  ).toBeVisible();
+  const sources = page.getByRole("list", { name: "史料出处" });
+  await expect(sources).toHaveCount(4);
+  for (const links of await sources.all()) {
+    await expect(links.getByRole("link").first()).toHaveAttribute(
+      "href",
+      /^https:\/\//,
+    );
+  }
+
+  await page
+    .getByRole("link", { name: "中共五大会址纪念馆（武昌）", exact: true })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "中共五大会址纪念馆（武昌）",
+  );
+  await page
+    .getByRole("link", { name: "中共五大在汉口继续举行", exact: true })
+    .click();
+  await expect(page).toHaveURL(
+    /fifth-congress-hankou#event-fifth-congress-hankou-sessions$/,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "中共五大汉口会址（原黄陂会馆）",
+  );
+  const target = page.locator("#event-fifth-congress-hankou-sessions");
+  await expect(target).toBeFocused();
+  await expect(target).toContainText("4 月 29 日至 5 月 9 日");
 });

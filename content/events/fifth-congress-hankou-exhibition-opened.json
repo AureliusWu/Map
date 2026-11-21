@@ -1,0 +1,17 @@
+{
+  "id": "fifth-congress-hankou-exhibition-opened",
+  "placeId": "fifth-congress-hankou",
+  "title": "汉口会址历史陈列开展",
+  "description": "《长江日报》报道，历史陈列于 2025 年 6 月 30 日在武汉市第七十五中学校园内开展。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "opening",
+  "sourceIds": [
+    "changjiang-daily-fifth-congress-sites",
+    "jianghan-fifth-congress-exhibition"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

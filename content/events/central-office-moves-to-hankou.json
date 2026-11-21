@@ -1,0 +1,14 @@
+{
+  "id": "central-office-moves-to-hankou",
+  "placeId": "wuhan-cpc-central-office",
+  "title": "中共中央机关迁至武汉",
+  "description": "1927 年 4 月，中共中央机关由上海迁至武汉，在原汉口四民街 61、62 号办公。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "category": "relocation",
+  "sourceIds": ["wuhan-culture-central-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

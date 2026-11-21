@@ -19,7 +19,7 @@ describe("档案页面", () => {
     expect(
       await screen.findByText("地图需配置高德 Key，当前展示地点列表。"),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(15);
+    expect(screen.getAllByRole("article")).toHaveLength(19);
     for (const name of ["江汉关博物馆", "汉口水塔", "黎黄陂路街区"]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute(
         "href",
@@ -42,7 +42,7 @@ describe("档案页面", () => {
     await user.type(input, "missing");
     expect(screen.getByText("没有找到匹配的地点")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "清空搜索" }));
-    expect(screen.getAllByRole("article")).toHaveLength(15);
+    expect(screen.getAllByRole("article")).toHaveLength(19);
     expect(input).toHaveFocus();
   });
 

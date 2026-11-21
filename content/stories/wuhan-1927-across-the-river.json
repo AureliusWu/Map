@@ -1,0 +1,28 @@
+{
+  "id": "wuhan-1927-across-the-river",
+  "slug": "wuhan-1927-across-the-river",
+  "title": "1927，从汉口到武昌",
+  "summary": "沿办公旧址与两岸会址，读一组有日期和出处的武汉档案。",
+  "steps": [
+    {
+      "placeId": "wuhan-cpc-central-office",
+      "eventIds": ["central-office-moves-to-hankou"],
+      "prompt": "从今天的胜利街门牌回看当年的四民街。"
+    },
+    {
+      "placeId": "fifth-congress-wuchang",
+      "eventIds": ["fifth-congress-wuchang-opening"],
+      "prompt": "查看开幕日期，并对读下一站的会期。"
+    },
+    {
+      "placeId": "fifth-congress-hankou",
+      "eventIds": ["fifth-congress-hankou-sessions"],
+      "prompt": "在档案里区分历史会址和今天设置的陈列。"
+    },
+    {
+      "placeId": "august-seven-conference",
+      "eventIds": ["august-seven-conference-held"],
+      "prompt": "循今昔门牌核对会址及会议日期。"
+    }
+  ]
+}

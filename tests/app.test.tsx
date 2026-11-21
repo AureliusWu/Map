@@ -32,7 +32,7 @@ describe("档案页面", () => {
     const user = userEvent.setup();
     go("/?q=夷玛街");
     const input = await screen.findByRole("searchbox", {
-      name: "搜索地点或旧称",
+      name: "搜索地点、旧称或事件",
     });
     expect(screen.getAllByRole("article")).toHaveLength(1);
     expect(

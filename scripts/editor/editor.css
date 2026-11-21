@@ -1,0 +1,109 @@
+:root {
+  color: #203b35;
+  background: #f6f4e9;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 78rem;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #b3b8a6;
+}
+header p,
+h1,
+h2 {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: Georgia, "Songti SC", serif;
+}
+main {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin-top: 1.5rem;
+}
+section {
+  padding: 1.25rem;
+  background: #fffdf7;
+  border: 1px solid #d6d9cb;
+  border-radius: 0.75rem;
+}
+label {
+  display: block;
+  margin: 0.7rem 0;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #829086;
+  color: inherit;
+  background: white;
+  border-radius: 0.35rem;
+  padding: 0.4rem 0.6rem;
+}
+textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+button {
+  color: white;
+  background: #1c5849;
+  border: 0;
+  border-radius: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+a {
+  color: #195847;
+}
+#audit {
+  list-style: none;
+  padding: 0;
+}
+#audit li {
+  border-top: 1px solid #d6d9cb;
+  padding: 0.65rem 0;
+  overflow-wrap: anywhere;
+}
+#audit p {
+  margin: 0.25rem 0;
+}
+#status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+label[hidden] {
+  display: none;
+}

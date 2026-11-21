@@ -54,7 +54,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
 
 test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }) => {
   await page.goto("/");
-  const search = page.getByRole("searchbox", { name: "搜索地点或旧称" });
+  const search = page.getByRole("searchbox", { name: "搜索地点、旧称或事件" });
   await search.fill("夷玛街");
   await expect(page).toHaveURL(/\?q=/);
   await expect(page.getByRole("article")).toHaveCount(1);
@@ -232,5 +232,14 @@ test("专题可回查史料，地点详情能返回专题", async ({ page, reque
   await page.getByRole("link", { name: "返回专题" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "江岸上的海关与银行" }),
+  ).toBeVisible();
+});
+
+test("已核验事件标题可搜索到关联地点", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("searchbox").fill("数字空间体验馆试运营");
+  await expect(page.getByRole("status")).toHaveText("1 个地点");
+  await expect(
+    page.getByRole("link", { name: "汉口水塔", exact: true }),
   ).toBeVisible();
 });

@@ -1,0 +1,20 @@
+{
+  "id": "guiyuan-temple",
+  "slug": "guiyuan-temple",
+  "name": "归元禅寺",
+  "aliases": ["归元寺"],
+  "summary": "归元寺路上的清代寺院。",
+  "description": "汉阳区政府资料记载归元禅寺始建于清顺治年间，并经过后续修建。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区归元寺路",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["guiyuan-temple-construction"],
+  "mediaIds": [],
+  "sourceIds": ["hanyang-cultural-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

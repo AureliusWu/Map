@@ -1,0 +1,21 @@
+{
+  "id": "heshengqiao-northern-expedition-cemetery",
+  "slug": "heshengqiao-northern-expedition-cemetery",
+  "name": "贺胜桥北伐阵亡将士陵园",
+  "aliases": [],
+  "summary": "江夏区的遗址或纪念地，名录记载年代为1929年。",
+  "description": "公布资料记载的年代为1929年。可在省级汇编按公布名称查找。",
+  "category": "site",
+  "districts": ["江夏区"],
+  "recordedPeriod": "1929年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1929
+  },
+  "historicalNames": [],
+  "eventIds": ["heshengqiao-northern-expedition-cemetery-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

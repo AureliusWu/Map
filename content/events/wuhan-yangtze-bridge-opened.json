@@ -1,0 +1,14 @@
+{
+  "id": "wuhan-yangtze-bridge-opened",
+  "placeId": "wuhan-yangtze-bridge",
+  "title": "武汉长江大桥通车",
+  "description": "武汉市政府门户网站刊载的资料记载，大桥在 1957 年 10 月 15 日通车。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1957
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-yangtze-bridge-anniversary"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hankou-all-china-federation-of-trade-unions-designation",
+  "placeId": "hankou-all-china-federation-of-trade-unions",
+  "title": "列入全国重点文物保护单位",
+  "description": "2006 年 5 月 25 日，列入第六批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

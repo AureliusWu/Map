@@ -1,0 +1,21 @@
+{
+  "id": "hankou-wartime-writers-association",
+  "slug": "hankou-wartime-writers-association",
+  "name": "汉口中华全国文艺界抗敌协会旧址",
+  "aliases": [],
+  "summary": "江汉区的历史建筑，名录记载年代为1938年。",
+  "description": "公布资料记载的年代为1938年。可在省级汇编按公布名称查找。",
+  "category": "architecture",
+  "districts": ["江汉区"],
+  "recordedPeriod": "1938年",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1938
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-wartime-writers-association-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

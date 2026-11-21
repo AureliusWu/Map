@@ -1,0 +1,20 @@
+{
+  "id": "ming-chu-princes-tombs",
+  "slug": "ming-chu-princes-tombs",
+  "name": "明楚王墓",
+  "aliases": [],
+  "summary": "江夏区的遗址或纪念地，名录记载年代为明。",
+  "description": "公布资料记载的年代为明。可在省级汇编按公布名称查找。",
+  "category": "site",
+  "districts": ["江夏区"],
+  "recordedPeriod": "明",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["ming-chu-princes-tombs-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

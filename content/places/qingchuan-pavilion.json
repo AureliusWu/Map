@@ -1,0 +1,19 @@
+{
+  "id": "qingchuan-pavilion",
+  "slug": "qingchuan-pavilion",
+  "name": "晴川阁",
+  "aliases": [],
+  "summary": "龟山东麓的临江建筑群。",
+  "description": "汉阳区政府资料区分明初的始建记载和现存建筑群的复建。禹稷行宫在建筑群内，另有全国重点文物保护单位条目。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["qingchuan-pavilion-renewal"],
+  "mediaIds": [],
+  "sourceIds": ["hanyang-cultural-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

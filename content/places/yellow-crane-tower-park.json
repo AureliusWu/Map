@@ -1,0 +1,19 @@
+{
+  "id": "yellow-crane-tower-park",
+  "slug": "yellow-crane-tower-park",
+  "name": "黄鹤楼公园",
+  "aliases": ["黄鹤楼"],
+  "summary": "武昌蛇山上的公园，园内包含黄鹤楼等景观。",
+  "description": "市园林和林业局的公园管理处简介记载了历史上的黄鹤楼，并另列现公园重建开放的日期。",
+  "category": "district",
+  "districts": ["武昌区"],
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["yellow-crane-tower-park-opening"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-yellow-crane-park-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

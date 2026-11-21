@@ -1,0 +1,21 @@
+{
+  "id": "hankou-cpc-publicity-department",
+  "slug": "hankou-cpc-publicity-department",
+  "name": "汉口中共中央宣传部旧址",
+  "aliases": [],
+  "summary": "江岸区的历史建筑，名录记载年代为1927。",
+  "description": "公布资料记载的年代为1927。可在省级汇编按公布名称查找。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "recordedPeriod": "1927",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1927
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-cpc-publicity-department-designation"],
+  "mediaIds": [],
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

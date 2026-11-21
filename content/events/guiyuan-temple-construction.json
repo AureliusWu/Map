@@ -1,0 +1,14 @@
+{
+  "id": "guiyuan-temple-construction",
+  "placeId": "guiyuan-temple",
+  "title": "归元禅寺始建",
+  "description": "汉阳区政府资料将始建年代记作清顺治十五年（1658 年）。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1658
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-cultural-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

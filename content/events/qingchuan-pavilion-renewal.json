@@ -1,0 +1,15 @@
+{
+  "id": "qingchuan-pavilion-renewal",
+  "placeId": "qingchuan-pavilion",
+  "title": "晴川阁建筑群复建",
+  "description": "汉阳区政府资料记载，现存建筑群在 1983 至 1991 年间依历史照片和遗址范围复建。",
+  "time": {
+    "precision": "range",
+    "startYear": 1983,
+    "endYear": 1991
+  },
+  "category": "renewal",
+  "sourceIds": ["hanyang-cultural-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

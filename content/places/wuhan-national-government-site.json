@@ -1,0 +1,26 @@
+{
+  "id": "wuhan-national-government-site",
+  "slug": "wuhan-national-government-site",
+  "name": "武汉国民政府旧址",
+  "aliases": ["南洋大楼"],
+  "summary": "江汉区的历史建筑，名录记载年代为1926－1927。",
+  "description": "江汉区档案资料将武汉国民政府旧址指向中山大道的南洋大楼。省文旅厅汇编的区名记为江岸区，本档案依据江汉区资料记录现址。",
+  "category": "architecture",
+  "districts": ["江汉区"],
+  "recordedPeriod": "1926－1927",
+  "existence": {
+    "precision": "range",
+    "startYear": 1926,
+    "endYear": 1927
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-national-government-site-designation"],
+  "mediaIds": [],
+  "sourceIds": [
+    "hubei-national-heritage-register",
+    "jianghan-local-party-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21",
+  "address": "武汉市江汉区中山大道708号"
+}

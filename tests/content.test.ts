@@ -183,7 +183,7 @@ describe("时间语义", () => {
 describe("地点 Repository", () => {
   const repo = loadRepository();
   it("支持全量、名称或旧名查询和无匹配结果", () => {
-    expect(repo.searchPlaces("")).toHaveLength(45);
+    expect(repo.searchPlaces("")).toHaveLength(72);
     expect(repo.searchPlaces("  ")).toEqual(repo.listPlaces());
     expect(repo.searchPlaces("江汉关").map(({ name }) => name)).toEqual([
       "江汉关博物馆",
@@ -191,7 +191,9 @@ describe("地点 Repository", () => {
     expect(repo.searchPlaces(" 夷 玛 街 ").map(({ name }) => name)).toEqual([
       "黎黄陂路街区",
     ]);
-    expect(repo.searchPlaces("黄鹤楼")).toEqual([]);
+    expect(repo.searchPlaces("黄鹤楼").map(({ id }) => id)).toEqual([
+      "yellow-crane-tower-park",
+    ]);
   });
 
   it("年代使用资料实际记录的时间，支持和类别、关键词叠加", () => {

@@ -1,0 +1,14 @@
+{
+  "id": "panlongcheng-site-designation",
+  "placeId": "panlongcheng-site",
+  "title": "列入全国重点文物保护单位",
+  "description": "1988 年 1 月 13 日，列入第三批全国重点文物保护单位。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1988
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-national-heritage-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-11-21"
+}

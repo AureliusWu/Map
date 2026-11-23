@@ -18,6 +18,7 @@ import {
 } from "../../shared/labels";
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
+import { CopyPageLink } from "../../shared/CopyPageLink";
 import { PhotoComparisons } from "./PhotoComparisons";
 import { ContributionForm } from "./ContributionForm";
 
@@ -170,6 +171,7 @@ export default function PlaceDetail({
           )}
         </div>
       </section>
+      <CopyPageLink key={place.slug} path={`/place/${place.slug}`} />
       {story && (
         <StoryRouteNav
           story={story}

@@ -1006,3 +1006,29 @@ button {
   flex-wrap: wrap;
   gap: 0.3rem 1.2rem;
 }
+
+.page-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  margin-block: 0.8rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.page-share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+}
+
+.page-share input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--light-paper);
+}

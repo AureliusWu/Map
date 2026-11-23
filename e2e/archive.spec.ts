@@ -397,3 +397,30 @@ test("从专题进入地点后可逐站往返", async ({ page }) => {
   await page.getByRole("link", { name: "返回专题", exact: true }).click();
   await expect(page).toHaveURL(/stories\/wuchang-uprising-memorials$/);
 });
+
+test("地点和专题可复制当前站点的链接", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  for (const path of [
+    "/place/jianghan-customs-museum",
+    "/stories/wuhan-1927-across-the-river",
+  ]) {
+    await page.goto(path);
+    await page.getByRole("button", { name: "复制页面链接" }).click();
+    await expect(page.getByRole("status")).toHaveText("链接已复制");
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    expect(clipboard).toBe(page.url());
+  }
+});
+
+test("浏览器无剪贴板权限时可手动复制", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/place/jianghan-customs-museum");
+  await page.getByRole("button", { name: "复制页面链接" }).click();
+  await expect(page.getByRole("status")).toHaveText("请手动复制链接");
+  const link = page.getByRole("textbox", { name: "页面链接" });
+  await expect(link).toHaveValue(page.url());
+  await expectNoHorizontalOverflow(page);
+});

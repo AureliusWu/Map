@@ -4,6 +4,7 @@ import type { PlaceRepository } from "../../data/repository";
 import { formatTime } from "../../domain/time";
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
+import { CopyPageLink } from "../../shared/CopyPageLink";
 
 export default function Stories({
   repository,
@@ -49,6 +50,7 @@ export default function Stories({
       </Link>
       <h1>{story.title}</h1>
       <p className="intro-copy">{story.summary}</p>
+      <CopyPageLink key={story.slug} path={`/stories/${story.slug}`} />
       <ol className="story-list story-steps">
         {story.steps.map((step) => {
           const { place, events } = repository.readStoryStep(step);

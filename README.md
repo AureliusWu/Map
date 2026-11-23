@@ -32,6 +32,10 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 
 发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 
+## 网站部署
+
+Release 的 `-pages.zip` 可直接上传至 Cloudflare Pages，使用平台分配的 `.pages.dev` 网址。详见[部署说明](docs/DEPLOYMENT.md)。
+
 ## 增补资料
 
 运行 `npm run editor`，打开 <http://127.0.0.1:4175> 新增或编辑本地草稿、核对影像许可与导出内容。详见 [档案采编流程](docs/CONTENT_WORKFLOW.md)。

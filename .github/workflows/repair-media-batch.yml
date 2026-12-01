@@ -1,0 +1,37 @@
+name: Repair media batch formatting
+on:
+  push:
+    branches: [content/media-batch-20261201]
+    paths: [.github/workflows/repair-media-batch.yml]
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm exec -- prettier --write e2e/archive.spec.ts
+      - run: npm exec -- prettier --check .
+      - name: Commit actual formatter output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/archive.spec.ts
+          git diff --cached --quiet || git commit -m "fix: apply locked Prettier to gallery regression test"
+          git push origin HEAD:content/media-batch-20261201
+      - run: npm run check
+      - run: npm run check:release
+      - run: npm run test
+      - run: npm run build
+      - run: bash scripts/package-release.sh "$RUNNER_TEMP"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Record dependency audit
+        if: always()
+        run: npm audit --json || true

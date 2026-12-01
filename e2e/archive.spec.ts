@@ -41,7 +41,8 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
       events,
     );
     const images = content.media.filter(
-      (entry) => entry.placeId === slug && entry.reuseAllowed && entry.localPath,
+      (entry) =>
+        entry.placeId === slug && entry.reuseAllowed && entry.localPath,
     );
     const gallery = page.getByRole("region", { name: "资料影像" });
     await expect(gallery.getByRole("img")).toHaveCount(images.length);

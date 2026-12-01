@@ -112,20 +112,22 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
       : availableDecades.find((year) => String(year) === rawDecade);
   const districts = repository.listDistricts();
   const district = districts.find((value) => value === params.get("district"));
+  const withImages = params.get("images") === "1";
   const places = repository.searchPlaces(query, {
     ...(district ? { district } : {}),
     ...(category ? { category } : {}),
     ...(decade === undefined ? {} : { decade }),
+    withImages,
   });
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(
-    query.trim() || category || district || decade !== undefined,
+    query.trim() || category || district || decade !== undefined || withImages,
   );
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "district" | "pin",
+    name: "q" | "decade" | "category" | "district" | "images" | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -250,6 +252,16 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               </select>
             </label>
           </div>
+          <label className="directory-image-filter">
+            <input
+              type="checkbox"
+              checked={withImages}
+              onChange={(event) =>
+                updateParam("images", event.target.checked ? "1" : "")
+              }
+            />
+            只看有影像的地点
+          </label>
           {places.length > 0 ? (
             <ul className="place-list">
               {places.map((place) => (

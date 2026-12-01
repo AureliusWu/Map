@@ -91,6 +91,34 @@ test("生产构建支持深链、刷新和事件到来源跳转", async ({ page 
   await expect(page.locator(":target")).toContainText("水脉传薪");
 });
 
+test("影像筛选可与关键词合用并随地点详情返回", async ({ page }) => {
+  const picturedPlaces = new Set(
+    content.media
+      .filter((entry) => entry.reuseAllowed && entry.localPath)
+      .map((entry) => entry.placeId),
+  );
+  await page.goto("/");
+  const filter = page.getByRole("checkbox", { name: "只看有影像的地点" });
+  await filter.click();
+  await expect(filter).toBeChecked();
+  await expect(page).toHaveURL(/\?images=1$/);
+  await expect(page.getByRole("article")).toHaveCount(picturedPlaces.size);
+  const search = page.getByRole("searchbox");
+  await search.fill("江汉关");
+  await page.reload();
+  await expect(filter).toBeChecked();
+  await expect(search).toHaveValue("江汉关");
+  await page.getByRole("link", { name: "江汉关博物馆" }).click();
+  const gallery = page.getByRole("region", { name: "资料影像" });
+  await expect(gallery.getByRole("img").first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /1931 年洪水中的江汉关/ }),
+  ).toHaveAttribute("href", "https://hpcbristol.net/visual/Ep01-243");
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+  await expect(filter).toBeChecked();
+  await expect(search).toHaveValue("江汉关");
+});
+
 test("关于及两种未找到状态都可返回探索", async ({ page }) => {
   await page.goto("/about");
   await expect(
@@ -132,6 +160,10 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await expect(page.getByLabel("地点类别")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("所在区")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("checkbox", { name: "只看有影像的地点" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
   await page.keyboard.press("Enter");

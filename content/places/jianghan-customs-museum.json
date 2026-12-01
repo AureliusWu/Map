@@ -12,7 +12,7 @@
   },
   "historicalNames": [],
   "eventIds": ["customs-house-completed", "customs-museum-opened"],
-  "mediaIds": [],
+  "mediaIds": ["jianghan-customs-2019"],
   "sourceIds": ["wuhan-culture-jhgm", "chinanews-customs-house"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",

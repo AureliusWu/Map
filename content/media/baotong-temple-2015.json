@@ -1,0 +1,24 @@
+{
+  "id": "baotong-temple-2015",
+  "placeId": "baotong-temple",
+  "type": "image",
+  "title": "2015 年宝通寺",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Wuhan_-_Baotong_Temple_-_DSCF1199.JPG",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_-_Baotong_Temple_-_DSCF1199.JPG",
+  "author": "Vmenkov",
+  "rightsHolder": "Vmenkov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Vmenkov",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/baotong-temple-2015.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-baotong-temple-2015"]
+}

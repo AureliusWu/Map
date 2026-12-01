@@ -1,0 +1,24 @@
+{
+  "id": "changchun-temple-2011",
+  "placeId": "changchun-temple",
+  "type": "image",
+  "title": "2011 年武珞路望长春观",
+  "time": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Wuhan_-_Changchun_Temple_-_seen_from_Wuluo_Lu_-_P1050043.JPG",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_-_Changchun_Temple_-_seen_from_Wuluo_Lu_-_P1050043.JPG",
+  "author": "Vmenkov",
+  "rightsHolder": "Vmenkov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Vmenkov",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/changchun-temple-2011.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-changchun-temple-2011"]
+}

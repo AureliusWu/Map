@@ -1,0 +1,24 @@
+{
+  "id": "qingchuan-pavilion-2019",
+  "placeId": "qingchuan-pavilion",
+  "type": "image",
+  "title": "2019 年晴川阁入口",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Qingchuan_Pavilion%2C_Hubei%2C_China.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Qingchuan_Pavilion%2C_Hubei%2C_China.jpg",
+  "author": "Sherbet",
+  "rightsHolder": "Sherbet",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "attribution": "Sherbet",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/qingchuan-pavilion-2019.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 960,
+  "height": 1280,
+  "sourceIds": ["commons-qingchuan-pavilion-2019"]
+}

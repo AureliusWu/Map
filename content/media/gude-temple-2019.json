@@ -1,0 +1,24 @@
+{
+  "id": "gude-temple-2019",
+  "placeId": "gude-temple",
+  "type": "image",
+  "title": "2019 年古德寺",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Gude_Temple%2C_Wuhan%2C_Hubei%2C_China1.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Gude_Temple%2C_Wuhan%2C_Hubei%2C_China1.jpg",
+  "author": "Sherbet",
+  "rightsHolder": "Sherbet",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "attribution": "Sherbet",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/gude-temple-2019.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-gude-temple-2019"]
+}

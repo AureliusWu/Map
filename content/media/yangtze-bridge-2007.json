@@ -1,0 +1,24 @@
+{
+  "id": "yangtze-bridge-2007",
+  "placeId": "wuhan-yangtze-bridge",
+  "type": "image",
+  "title": "2007 年武汉长江大桥",
+  "time": {
+    "precision": "exact",
+    "startYear": 2007
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Wuhan_Yangtze_River_Bridge.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_Yangtze_River_Bridge.jpg",
+  "author": "KongFu Wang",
+  "rightsHolder": "KongFu Wang",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "attribution": "KongFu Wang",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yangtze-bridge-2007.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 850,
+  "sourceIds": ["commons-yangtze-bridge-2007"]
+}

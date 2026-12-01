@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { readContentFromDisk } from "../scripts/content-io";
+import { validateContent } from "../src/data/validate";
+
+const content = validateContent(readContentFromDisk(process.cwd()));
 
 const cases = [
   { name: "江汉关博物馆", slug: "jianghan-customs-museum", events: 2 },
@@ -36,13 +40,13 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
     await expect(timeline.getByRole("heading", { level: 3 })).toHaveCount(
       events,
     );
-    if (slug === "jianghan-customs-museum") {
-      await expect(page.getByText("资料图片待补充")).toBeVisible();
-    } else {
-      await expect(
-        page.getByRole("region", { name: "资料影像" }).getByRole("img"),
-      ).toBeVisible();
-    }
+    const images = content.media.filter(
+      (entry) => entry.placeId === slug && entry.reuseAllowed && entry.localPath,
+    );
+    const gallery = page.getByRole("region", { name: "资料影像" });
+    await expect(gallery.getByRole("img")).toHaveCount(images.length);
+    if (!images.length)
+      await expect(gallery.getByText("资料图片待补充")).toBeVisible();
     await expect(
       page.getByRole("region", { name: "资料来源" }).getByRole("link").first(),
     ).toHaveAttribute("href", /^https:\/\//);
@@ -180,46 +184,39 @@ for (const width of [360, 768, 1440]) {
   });
 }
 
-test("八张授权影像实际加载，署名和许可可回查", async ({ page }) => {
-  let total = 0;
-  for (const slug of [
-    "lihuangpi-road",
-    "dazhimen-station",
-    "hankou-orthodox-church",
-    "banov-mansion",
-    "hankou-water-tower",
-    "jianghan-road",
-  ]) {
-    await page.goto(`/place/${slug}`);
+for (const place of content.places) {
+  const images = content.media.filter(
+    (entry) =>
+      entry.placeId === place.id && entry.reuseAllowed && entry.localPath,
+  );
+  if (!images.length) continue;
+  test(`${place.name}授权影像实际加载，署名和许可可回查`, async ({ page }) => {
+    await page.goto(`/place/${place.slug}`);
     const gallery = page.getByRole("region", { name: "资料影像" });
-    const photos = gallery.getByRole("img");
-    await expect(photos.first()).toBeVisible();
-    for (const photo of await photos.all()) {
+    await expect(gallery.getByRole("img")).toHaveCount(images.length);
+    for (const entry of images) {
+      const photo = gallery.getByRole("img", {
+        name: entry.title,
+        exact: true,
+      });
       await photo.scrollIntoViewIfNeeded();
-      await expect(photo).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+      await expect(photo).toHaveAttribute("src", entry.localPath!);
       await expect
         .poll(() =>
           photo.evaluate((image: HTMLImageElement) => image.naturalWidth),
         )
         .toBeGreaterThan(0);
       const caption = photo.locator("..");
+      await expect(caption).toContainText(entry.attribution!);
       await expect(
-        caption.getByRole("link", { name: /CC BY-SA/ }),
-      ).toHaveAttribute(
-        "href",
-        /^https:\/\/creativecommons\.org\/licenses\/by-sa\//,
-      );
+        caption.getByRole("link", { name: entry.license!, exact: true }),
+      ).toHaveAttribute("href", entry.licenseUrl!);
       await expect(
         caption.getByRole("link", { name: "查看原图与许可" }),
-      ).toHaveAttribute(
-        "href",
-        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-      );
-      total += 1;
+      ).toHaveAttribute("href", entry.referenceUrl);
     }
-  }
-  expect(total).toBe(8);
-});
+  });
+}
 
 test("专题可回查史料，地点详情能返回专题", async ({ page, request }) => {
   const entry = await request.get("/stories/riverfront-customs-and-banks");

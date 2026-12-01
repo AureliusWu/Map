@@ -49,12 +49,10 @@ export function MapPanel({
   }, [adapter]);
 
   const selectedId = selected?.id ?? null;
-  const visibleIds = places.map(({ id }) => id).join(",");
-  const getPlaces = useEffectEvent(() => places);
   useEffect(() => {
     if (!session || session === "failed") return;
     let stale = false;
-    session.showPlaces(getPlaces(), selectedId).then(
+    session.showPlaces(places, selectedId).then(
       (ids) => {
         if (stale) return;
         setMarkers(ids);
@@ -69,7 +67,7 @@ export function MapPanel({
     return () => {
       stale = true;
     };
-  }, [session, visibleIds, selectedId]);
+  }, [session, places, selectedId]);
 
   return (
     <aside className="map-panel" id="explore-map" aria-labelledby="map-title">

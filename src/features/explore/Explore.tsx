@@ -9,7 +9,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
@@ -103,20 +103,29 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const searchInput = useRef<HTMLInputElement>(null);
   const [markerIds, setMarkerIds] = useState<string[]>([]);
   const categories = Object.keys(categoryLabels) as Place["category"][];
-  const category = categories.find((value) => value === params.get("category"));
+  const rawCategory = params.get("category");
   const availableDecades = repository.listDecades();
   const rawDecade = params.get("decade");
-  const decade: DecadeFilter | undefined =
-    rawDecade === "undated" && repository.hasUndatedPlaces
-      ? "undated"
-      : availableDecades.find((year) => String(year) === rawDecade);
   const districts = repository.listDistricts();
-  const district = districts.find((value) => value === params.get("district"));
-  const places = repository.searchPlaces(query, {
-    ...(district ? { district } : {}),
-    ...(category ? { category } : {}),
-    ...(decade === undefined ? {} : { decade }),
-  });
+  const rawDistrict = params.get("district");
+  const { places, category, decade, district } = useMemo(() => {
+    const category = Object.keys(categoryLabels).find(
+      (value): value is Place["category"] => value === rawCategory,
+    );
+    const district = repository
+      .listDistricts()
+      .find((value) => value === rawDistrict);
+    const decade: DecadeFilter | undefined =
+      rawDecade === "undated" && repository.hasUndatedPlaces
+        ? "undated"
+        : repository.listDecades().find((year) => String(year) === rawDecade);
+    const places = repository.searchPlaces(query, {
+      ...(district ? { district } : {}),
+      ...(category ? { category } : {}),
+      ...(decade === undefined ? {} : { decade }),
+    });
+    return { places, category, decade, district };
+  }, [repository, query, rawCategory, rawDistrict, rawDecade]);
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(

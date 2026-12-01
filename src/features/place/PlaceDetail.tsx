@@ -7,7 +7,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { useEffect } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useParams, type To } from "react-router";
 import type { PlaceRepository } from "../../data/repository";
 import type { Source, Story } from "../../domain/schema";
 import { formatTime } from "../../domain/time";
@@ -90,6 +90,7 @@ export default function PlaceDetail({
     state: {
       exploreSearch?: unknown;
       imageSearch?: unknown;
+      researchSearch?: unknown;
       storySlug?: string;
     } | null;
   } = useLocation();
@@ -99,8 +100,7 @@ export default function PlaceDetail({
     typeof state?.imageSearch === "string" ? state.imageSearch : undefined;
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
   useEffect(() => {
-    if (!place || (!hash.startsWith("#event-") && hash !== "#media-heading"))
-      return;
+    if (!place || !/^#(?:event-|media-)/.test(hash)) return;
     const frame = requestAnimationFrame(() => {
       const event = document.getElementById(hash.slice(1));
       event?.focus({ preventScroll: true });
@@ -117,6 +117,27 @@ export default function PlaceDetail({
   const story = state?.storySlug
     ? repository.findStoryBySlug(state.storySlug)
     : undefined;
+  let back: { label: string; to: To } = {
+    label: "返回地点档案",
+    to: { pathname: "/", search: exploreSearch },
+  };
+  if (story) {
+    back = { label: "返回专题", to: `/stories/${story.slug}` };
+  } else if (typeof state?.researchSearch === "string") {
+    back = {
+      label: "返回史料研究",
+      to: {
+        pathname: "/research",
+        search: state.researchSearch,
+        hash: "#research-focus",
+      },
+    };
+  } else if (imageSearch !== undefined) {
+    back = {
+      label: "返回影像馆",
+      to: { pathname: "/images", search: imageSearch },
+    };
+  }
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
   const sources = repository.listSources([
@@ -139,22 +160,8 @@ export default function PlaceDetail({
         title={`${place.name} · 时光地图`}
         description={place.summary}
       />
-      <Link
-        className="back-link text-link"
-        to={
-          story
-            ? `/stories/${story.slug}`
-            : imageSearch !== undefined
-              ? { pathname: "/images", search: imageSearch }
-              : { pathname: "/", search: exploreSearch }
-        }
-      >
-        <ArrowLeft size={17} aria-hidden="true" />{" "}
-        {story
-          ? "返回专题"
-          : imageSearch !== undefined
-            ? "返回影像馆"
-            : "返回地点档案"}
+      <Link className="back-link text-link" to={back.to}>
+        <ArrowLeft size={17} aria-hidden="true" /> {back.label}
       </Link>
       <section className="detail-hero" aria-labelledby="place-title">
         <p className="section-kicker">{categoryLabels[place.category]}</p>
@@ -184,7 +191,14 @@ export default function PlaceDetail({
           )}
         </div>
       </section>
-      <CopyPageLink key={place.slug} path={`/place/${place.slug}`} />
+      <div className="detail-actions">
+        <CopyPageLink key={place.slug} path={`/place/${place.slug}`} />
+        {place.verificationStatus === "verified" && (
+          <Link className="text-link" to={`/research?record=${place.id}`}>
+            查看关联资料 <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+      </div>
       {story && (
         <StoryRouteNav
           story={story}

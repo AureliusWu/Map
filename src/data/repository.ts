@@ -1,6 +1,12 @@
-import { districtSchema, type Event, type Place } from "../domain/schema";
+import {
+  districtSchema,
+  type City,
+  type Event,
+  type Place,
+} from "../domain/schema";
 import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
+import { createResearchData } from "./research";
 
 function normalize(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/\s+/g, "");
@@ -79,6 +85,7 @@ export function createRepository(
   );
 
   return {
+    readResearchData: (city: City) => createResearchData(city, content),
     listStories: () => [...stories.values()],
     findStoryBySlug: (slug: string) => stories.get(slug),
     readStoryStep: (step: Content["stories"][number]["steps"][number]) => ({

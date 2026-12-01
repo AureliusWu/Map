@@ -1,0 +1,34 @@
+name: Update vulnerable development dependency
+on:
+  push:
+    branches: [fix/cross-spawn-security-20261201]
+    paths: [.github/workflows/fix-cross-spawn.yml]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm update cross-spawn --package-lock-only --ignore-scripts
+      - name: Verify fixed version
+        run: |
+          node -e 'const p=require("./package-lock.json").packages["node_modules/cross-spawn"]; if (!/^7\./.test(p.version) || Number(p.version.split(".")[1]) < 1) process.exit(1); console.log(p.version)'
+          npm ci
+          npm audit --audit-level=critical
+          npm run check
+          npm run test
+          npm run build
+      - name: Commit lockfile and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git rm .github/workflows/fix-cross-spawn.yml
+          git commit -m "fix: update cross-spawn for CVE-2026-137199"
+          git push origin HEAD:fix/cross-spawn-security-20261201

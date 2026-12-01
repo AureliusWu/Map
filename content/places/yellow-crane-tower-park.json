@@ -12,7 +12,12 @@
   },
   "historicalNames": [],
   "eventIds": ["yellow-crane-tower-park-opening"],
-  "mediaIds": ["yellow-crane-tower-2006", "yellow-crane-tower-2024"],
+  "mediaIds": [
+    "yellow-crane-tower-2006",
+    "yellow-crane-tower-2024",
+    "yellow-crane-site-1911-archive",
+    "yellow-crane-tower-thomson-1871-1872"
+  ],
   "sourceIds": ["wuhan-yellow-crane-park-office"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

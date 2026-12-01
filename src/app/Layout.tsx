@@ -1,6 +1,7 @@
 import { Clock3 } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { city } from "../data/content";
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -37,6 +38,7 @@ export function Layout() {
             <NavLink to="/" end>
               探索
             </NavLink>
+            <NavLink to="/images">影像馆</NavLink>
             <NavLink to="/stories">专题</NavLink>
             <NavLink to="/about">关于</NavLink>
           </nav>
@@ -47,7 +49,7 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <div className="container flex flex-wrap items-center justify-between gap-3">
-          <span>时光地图 · 武汉城市档案</span>
+          <span>时光地图 · {city.name}城市档案</span>
           <Link to="/about">关于与资料政策</Link>
         </div>
       </footer>

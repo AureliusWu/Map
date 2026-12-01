@@ -1,25 +1,37 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateContent } from "../src/data/validate.ts";
-import { readContentFromDisk } from "./content-io.ts";
+import { readCityPackage } from "./content-io.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const { places, stories } = validateContent(readContentFromDisk(root));
+const {
+  city,
+  content: { places, stories },
+} = readCityPackage(root);
 const index = readFileSync(
   new URL("../dist/index.html", import.meta.url),
   "utf8",
 );
 const routes = [
   {
+    path: "",
+    title: `${city.name}城市档案`,
+    description: `查阅${city.name}的地点档案、历史时间线与来源。`,
+  },
+  {
     path: "about",
     title: "关于与资料政策",
     description: "了解时光地图的资料来源、年代与媒体政策。",
   },
   {
+    path: "images",
+    title: `${city.name}影像馆`,
+    description: `按年代和地点查阅${city.name}的授权照片与馆藏影像。`,
+  },
+  {
     path: "stories",
-    title: "武汉专题",
-    description: "沿主题阅读武汉的建筑、街道与史料。",
+    title: `${city.name}专题`,
+    description: `沿主题阅读${city.name}的建筑、街道与史料。`,
   },
   ...places.map((place) => ({
     path: `place/${place.slug}`,
@@ -42,7 +54,9 @@ function escapeHtml(value: string) {
 }
 
 for (const { path, title, description } of routes) {
-  const pageTitle = escapeHtml(`${title} · 时光地图`);
+  const pageTitle = escapeHtml(
+    path ? `${title} · 时光地图` : `时光地图 · ${title}`,
+  );
   const summary = escapeHtml(description);
   const html = index
     .replace(/<title>[^<]*<\/title>/, () => `<title>${pageTitle}</title>`)
@@ -64,10 +78,10 @@ for (const { path, title, description } of routes) {
         `<div id="root"></div><noscript><main><h1>${escapeHtml(title)}</h1><p>${summary}</p><a href="/">返回地点档案</a></main></noscript>`,
     );
   const output = fileURLToPath(
-    new URL(`../dist/${path}.html`, import.meta.url),
+    new URL(`../dist/${path || "index"}.html`, import.meta.url),
   );
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, html);
 }
 
-console.log(`Generated metadata for ${routes.length} private preview routes.`);
+console.log(`Generated metadata for ${routes.length} archive routes.`);

@@ -6,6 +6,7 @@ import type { MapAdapter, MapSession } from "./adapter";
 
 type Props = {
   adapter: MapAdapter;
+  area: string;
   places: readonly Place[];
   selected: Place | undefined;
   onSelect: (id: string | null) => void;
@@ -14,6 +15,7 @@ type Props = {
 
 export function MapPanel({
   adapter,
+  area,
   places,
   selected,
   onSelect,
@@ -136,7 +138,7 @@ export function MapPanel({
       )}
       <div className="map-panel-footer flex justify-between gap-3">
         <span>当前范围</span>
-        <strong>湖北 · 武汉 · 汉口</strong>
+        <strong>{area}</strong>
       </div>
     </aside>
   );

@@ -98,7 +98,19 @@ export const districtSchema = z.enum([
   "新洲区",
   "东湖高新区",
 ]);
-export type District = z.infer<typeof districtSchema>;
+
+export const citySchema = z.strictObject({
+  id,
+  name: text,
+  region: text,
+  districts: z
+    .array(text)
+    .refine(
+      (values) => new Set(values).size === values.length,
+      "城市行政区不能重复",
+    ),
+});
+export type City = z.infer<typeof citySchema>;
 
 const comparisonSchema = z.strictObject({
   olderMediaId: id,
@@ -123,7 +135,7 @@ export const placeSchema = z
       "architecture",
       "site",
     ]),
-    districts: z.array(districtSchema).min(1).optional(),
+    districts: z.array(text).min(1).optional(),
     recordedPeriod: text.optional(),
     address: text.optional(),
     location: locationSchema.optional(),

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Camera } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router";
 import { city } from "../../data/content";
 import type { PlaceRepository } from "../../data/repository";
@@ -18,6 +19,10 @@ export default function Gallery({
   repository: PlaceRepository;
 }) {
   const [params, setParams] = useSearchParams();
+  const latestFilters = useRef(params);
+  useLayoutEffect(() => {
+    latestFilters.current = params;
+  }, [params]);
   const query = params.get("q") ?? "";
   const district = repository
     .listDistricts()
@@ -43,14 +48,20 @@ export default function Gallery({
     );
   });
 
+  function applyFilters(next: URLSearchParams) {
+    // 导航尚未渲染时，后续筛选也要沿用已经提交的条件。
+    latestFilters.current = next;
+    setParams(next, { replace: true });
+  }
+
   function changeFilter(
     name: "q" | "district" | "decade" | "kind",
     value: string,
   ) {
-    const next = new URLSearchParams(params);
+    const next = new URLSearchParams(latestFilters.current);
     if (value) next.set(name, value);
     else next.delete(name);
-    setParams(next, { replace: true });
+    applyFilters(next);
   }
 
   return (
@@ -153,7 +164,7 @@ export default function Gallery({
               <button
                 className="text-link"
                 type="button"
-                onClick={() => setParams({}, { replace: true })}
+                onClick={() => applyFilters(new URLSearchParams())}
               >
                 清除筛选
               </button>

@@ -61,3 +61,17 @@ test("城市资料包可从站点下载并跨引用校验", async ({ page, reque
     ),
   ).toBe(true);
 });
+
+test("快速切换影像类型和年代会保留两项操作", async ({ page }) => {
+  await page.goto("/images?kind=archives");
+  const archives = page.getByRole("button", { name: "馆藏与史料" });
+  await expect(archives).toHaveAttribute("aria-pressed", "true");
+  const select = page.getByLabel("拍摄年代");
+  await select.evaluate((element: HTMLSelectElement) => {
+    document.querySelector<HTMLButtonElement>(".gallery-kinds button")!.click();
+    element.value = "1870";
+    element.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\?decade=1870$/);
+  await expect(page.getByRole("status")).toHaveText("1 条影像");
+});

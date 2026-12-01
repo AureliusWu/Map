@@ -1,0 +1,132 @@
+[
+  {
+    "placeId": "gude-temple",
+    "id": "gude-temple-2007",
+    "title": "2007 年古德寺",
+    "file": "Gude Temple.jpg",
+    "year": 2007,
+    "author": "Howchou",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "placeId": "gude-temple",
+    "id": "gude-temple-2019",
+    "title": "2019 年古德寺",
+    "file": "Gude Temple, Wuhan, Hubei, China1.jpg",
+    "year": 2019,
+    "author": "Sherbet",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "placeId": "baotong-temple",
+    "id": "baotong-temple-2015",
+    "title": "2015 年宝通寺",
+    "file": "Wuhan - Baotong Temple - DSCF1199.JPG",
+    "year": 2015,
+    "author": "Vmenkov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "placeId": "guiyuan-temple",
+    "id": "guiyuan-temple-2006",
+    "title": "2006 年归元寺",
+    "file": "Guiyuan temple Wuhan1.jpg",
+    "year": 2006,
+    "author": "gugganij",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  {
+    "placeId": "changchun-temple",
+    "id": "changchun-temple-2011",
+    "title": "2011 年武珞路望长春观",
+    "file": "Wuhan - Changchun Temple - seen from Wuluo Lu - P1050043.JPG",
+    "year": 2011,
+    "author": "Vmenkov",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "placeId": "qingchuan-pavilion",
+    "id": "qingchuan-pavilion-2019",
+    "title": "2019 年晴川阁入口",
+    "file": "Qingchuan Pavilion, Hubei, China.jpg",
+    "year": 2019,
+    "author": "Sherbet",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "placeId": "yellow-crane-tower-park",
+    "id": "yellow-crane-tower-2006",
+    "title": "2006 年黄鹤楼",
+    "file": "Kranichpagode.jpg",
+    "year": 2006,
+    "author": "gugganij",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  {
+    "placeId": "yellow-crane-tower-park",
+    "id": "yellow-crane-tower-2024",
+    "title": "2024 年黄鹤楼",
+    "file": "20240621 Yellow Crane Tower.jpg",
+    "year": 2024,
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "placeId": "wuhan-yangtze-bridge",
+    "id": "yangtze-bridge-2007",
+    "title": "2007 年武汉长江大桥",
+    "file": "Wuhan Yangtze River Bridge.jpg",
+    "year": 2007,
+    "author": "KongFu Wang",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "placeId": "wuhan-yangtze-bridge",
+    "id": "yangtze-bridge-2023",
+    "title": "2023 年黄鹤楼远眺武汉长江大桥",
+    "file": "20231125 Wuhan Yangtze River Bridge seen from the Yellow Crane Tower.jpg",
+    "year": 2023,
+    "author": "Yumeto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "placeId": "jianghan-customs-museum",
+    "id": "jianghan-customs-2019",
+    "title": "2019 年江汉关大楼",
+    "file": "武汉江汉关.jpg",
+    "year": 2019,
+    "author": "Candyandychen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "placeId": "wuchang-uprising-gate",
+    "id": "uprising-gate-north-2023",
+    "title": "2023 年起义门北面",
+    "file": "起义门北面2023.4.jpg",
+    "year": 2023,
+    "author": "ScareCriterion12",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "placeId": "wuchang-uprising-gate",
+    "id": "uprising-gate-south-2023",
+    "title": "2023 年起义门南面",
+    "file": "起义门南面2023.4.jpg",
+    "year": 2023,
+    "author": "ScareCriterion12",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

@@ -45,8 +45,9 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
     );
     const gallery = page.getByRole("region", { name: "资料影像" });
     await expect(gallery.getByRole("img")).toHaveCount(images.length);
-    if (!images.length)
+    if (!images.length) {
       await expect(gallery.getByText("资料图片待补充")).toBeVisible();
+    }
     await expect(
       page.getByRole("region", { name: "资料来源" }).getByRole("link").first(),
     ).toHaveAttribute("href", /^https:\/\//);
@@ -190,7 +191,8 @@ for (const place of content.places) {
       entry.placeId === place.id && entry.reuseAllowed && entry.localPath,
   );
   if (!images.length) continue;
-  test(`${place.name}授权影像实际加载，署名和许可可回查`, async ({ page }) => {
+  const title = `${place.name}授权影像实际加载，署名和许可可回查`;
+  test(title, async ({ page }) => {
     await page.goto(`/place/${place.slug}`);
     const gallery = page.getByRole("region", { name: "资料影像" });
     await expect(gallery.getByRole("img")).toHaveCount(images.length);

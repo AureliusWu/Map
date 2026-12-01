@@ -1,0 +1,24 @@
+{
+  "id": "jianghan-customs-2019",
+  "placeId": "jianghan-customs-museum",
+  "type": "image",
+  "title": "2019 年江汉关大楼",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/%E6%AD%A6%E6%B1%89%E6%B1%9F%E6%B1%89%E5%85%B3.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E6%B1%9F%E6%B1%89%E5%85%B3.jpg",
+  "author": "Candyandychen",
+  "rightsHolder": "Candyandychen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Candyandychen",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/jianghan-customs-2019.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-jianghan-customs-2019"]
+}

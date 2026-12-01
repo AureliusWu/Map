@@ -1,0 +1,24 @@
+{
+  "id": "gude-temple-2007",
+  "placeId": "gude-temple",
+  "type": "image",
+  "title": "2007 年古德寺",
+  "time": {
+    "precision": "exact",
+    "startYear": 2007
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Gude_Temple.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Gude_Temple.jpg",
+  "author": "Howchou",
+  "rightsHolder": "Howchou",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Howchou",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/gude-temple-2007.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 850,
+  "sourceIds": ["commons-gude-temple-2007"]
+}

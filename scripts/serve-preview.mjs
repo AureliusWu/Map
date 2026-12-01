@@ -32,7 +32,7 @@ createServer(async (request, response) => {
 
   try {
     const route =
-      /^\/(?:about|images|stories)(?:\/[a-z0-9-]+)?\/?$|^\/place\/[a-z0-9-]+\/?$/.test(
+      /^\/(?:about|images|research|stories)(?:\/[a-z0-9-]+)?\/?$|^\/place\/[a-z0-9-]+\/?$/.test(
         path,
       );
     let file = isAsset

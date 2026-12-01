@@ -49,6 +49,10 @@ Release 的 `-pages.zip` 可直接上传至 Cloudflare Pages，使用平台分�
 
 从站点「关于」页下载带版本的城市 JSON。资料包可以解开、补充并用于构建另一套城市档案站。[资料包格式与本地构建](docs/DATA_PACKAGE.md)
 
+## 史料研究
+
+在「史料研究」用关键词、年份或区间检索，用关联图谱查看出处。可下载带版本的城市关系快照。[关系数据格式](docs/RESEARCH_DATA.md) · [v3.0 计划](docs/V3_PLAN.md)
+
 ## 地图配置
 
 本地启用地图时，将 `.env.example` 复制为 `.env.local`，填写高德 Web Key 和服务端安全密钥。使用 `npm run dev` 经本机代理访问。构建产物仅包含公开 Web Key 和代理地址。生产环境的代理配置见 [高德接入说明](docs/AMAP.md)。

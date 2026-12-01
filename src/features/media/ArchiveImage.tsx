@@ -3,7 +3,7 @@ import { formatTime } from "../../domain/time";
 
 export function ArchiveImage({ image }: { image: Media }) {
   return (
-    <figure className="archive-image">
+    <figure className="archive-image" id={`media-${image.id}`} tabIndex={-1}>
       <img
         src={image.localPath}
         alt={image.title}
@@ -52,7 +52,7 @@ export function ArchiveReference({
   source: Source | undefined;
 }) {
   return (
-    <div className="archive-reference">
+    <div className="archive-reference" id={`media-${image.id}`} tabIndex={-1}>
       <p className="timeline-date">{formatTime(image.time)}</p>
       <h3>{image.title}</h3>
       {source && (

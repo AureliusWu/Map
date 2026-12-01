@@ -9,6 +9,16 @@
   },
   "category": "opening",
   "sourceIds": ["wuhan-yangtze-bridge-anniversary"],
+  "relatedEvents": [
+    {
+      "eventId": "dazhimen-station-waiting-hall",
+      "note": "铁路沿革。大智门是汉口早期铁路客运的枢纽之一。武汉长江大桥通车后连通了被长江分隔的京汉铁路和粤汉铁路。",
+      "sourceIds": [
+        "wuhan-dazhimen-railway-context",
+        "wuhan-bridge-railway-connections"
+      ]
+    }
+  ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-02"
 }

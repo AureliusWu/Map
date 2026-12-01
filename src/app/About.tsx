@@ -38,6 +38,11 @@ export default function About() {
           下载{city.name}城市资料（JSON）
         </a>
       </p>
+      <p>
+        <Link className="text-link" to="/research">
+          查看史料研究与关系数据
+        </Link>
+      </p>
       <Link className="text-link" to="/">
         返回探索
       </Link>

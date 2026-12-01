@@ -9,6 +9,16 @@
   },
   "category": "protection",
   "sourceIds": ["hubei-national-heritage-register"],
+  "relatedEvents": [
+    {
+      "eventId": "wuhan-yangtze-bridge-opened",
+      "note": "同一座桥。1957 年通车，2013 年列入第七批全国重点文物保护单位。",
+      "sourceIds": [
+        "wuhan-yangtze-bridge-anniversary",
+        "hubei-national-heritage-register"
+      ]
+    }
+  ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-02"
 }

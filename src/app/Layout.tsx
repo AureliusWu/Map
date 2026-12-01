@@ -39,6 +39,7 @@ export function Layout() {
               探索
             </NavLink>
             <NavLink to="/images">影像馆</NavLink>
+            <NavLink to="/research">史料研究</NavLink>
             <NavLink to="/stories">专题</NavLink>
             <NavLink to="/about">关于</NavLink>
           </nav>

@@ -9,6 +9,13 @@
   },
   "category": "opening",
   "sourceIds": ["wuhan-culture-jhgm"],
+  "relatedEvents": [
+    {
+      "eventId": "customs-house-completed",
+      "note": "同一栋大楼。1924 年落成的江汉关大楼后来成为江汉关博物馆馆舍，博物馆于 2015 年对外开放。",
+      "sourceIds": ["wuhan-culture-jhgm", "chinanews-customs-house"]
+    }
+  ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-20"
+  "lastVerifiedAt": "2026-12-02"
 }

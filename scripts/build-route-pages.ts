@@ -29,6 +29,11 @@ const routes = [
     description: `按年代和地点查阅${city.name}的授权照片与馆藏影像。`,
   },
   {
+    path: "research",
+    title: `${city.name}史料研究`,
+    description: `查询${city.name}的地点、事件、影像与来源，查看档案间已核验的关联。`,
+  },
+  {
     path: "stories",
     title: `${city.name}专题`,
     description: `沿主题阅读${city.name}的建筑、街道与史料。`,

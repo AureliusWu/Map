@@ -1,12 +1,12 @@
-# ChronoMap v1.0.2 私有版
+# ChronoMap v2.0.0
 
-武汉城市档案收录 100 处已核验地点、124 条事件、54 项来源、23 张开放许可影像和 6 个专题。影像覆盖 18 处地点。首页可勾选「只看有影像的地点」，也可与关键词、年代、类别和所在区一起筛选。
+武汉影像馆可按拍摄年代、地点和所在区筛选，支持把条件保存在网址中。站内可查看 24 张有复用依据的照片，另有 7 条馆藏与史料入口，包括 1911 年汉口火车站、1931 年洪水中的江汉关和 1957 年武汉长江大桥通车。
 
-本次发布补充江汉关、黄鹤楼、武汉长江大桥、晴川阁、武昌起义军政府旧址等地点的影像。每张图片附拍摄年份、署名、原图和许可。江汉关档案另附 1931 年洪水照片的布里斯托大学馆藏入口。
+新增约 1871–1872 年的旧黄鹤楼照片。影像附署名、原图和许可，来源记录保留 Commons 文件页与大英图书馆目录的日期差异。[影像署名](MEDIA_CREDITS.md)
 
-- `ChronoMap-v1.0.2-pages.zip` 是 Cloudflare Pages 直接上传包，使用平台分配的免费网址即可。详见[部署说明](https://github.com/AureliusWu/Map/blob/v1.0.2/docs/DEPLOYMENT.md)。
-- `ChronoMap-v1.0.2.zip` 用于本机离线浏览。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs`，打开 <http://127.0.0.1:4174>。
+武汉档案共有 100 处地点、124 条事件、62 项来源和 6 个专题。「关于」页提供城市 JSON 下载，可用相同格式整理资料并以独立的城市目录构建站点。[资料包规范](DATA_PACKAGE.md) · [v2.0 更新计划](V2_PLAN.md)
 
-预览包随附网页与影像，可在本机离线浏览。真实高德地图联调需要项目 Web Key、相应安全密钥及授权域名。图片来源见 [影像署名](MEDIA_CREDITS.md)。
+- `ChronoMap-v2.0.0-pages.zip` 可上传至 Cloudflare Pages。[部署说明](https://github.com/AureliusWu/Map/blob/v2.0.0/docs/DEPLOYMENT.md)
+- `ChronoMap-v2.0.0.zip` 用于本机离线浏览。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs` 并打开 <http://127.0.0.1:4174>。馆藏原图由来源网站提供，打开外链需要网络。
 
-稳定版由 GitHub Actions 在私有仓库检查内容门槛、构建和浏览器交互后打包。源码提供 SQLite 编辑和人工审核；离线预览包包含浏览页面与授权图片。
+真实高德地图启用需 Web Key、生产安全代理和获准域名。[高德接入](AMAP.md)

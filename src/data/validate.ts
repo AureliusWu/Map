@@ -1,5 +1,7 @@
 import { z } from "zod";
 import {
+  citySchema,
+  districtSchema,
   eventSchema,
   mediaSchema,
   placeSchema,
@@ -27,7 +29,25 @@ const contentSchema = z.strictObject({
 
 export type Content = z.infer<typeof contentSchema>;
 
-export function validateContent(raw: RawContent): Content {
+const cityPackageSchema = z.strictObject({
+  format: z.literal("chronomap-city"),
+  schemaVersion: z.literal(1),
+  city: citySchema,
+  content: z.unknown(),
+});
+
+export function validateCityPackage(raw: unknown) {
+  const archive = cityPackageSchema.parse(raw);
+  return {
+    ...archive,
+    content: validateContent(archive.content, archive.city.districts),
+  };
+}
+
+export function validateContent(
+  raw: unknown,
+  cityDistricts: readonly string[] = districtSchema.options,
+): Content {
   const content = contentSchema.parse(raw);
   const problems: string[] = [];
   const allIds = new Set<string>();
@@ -59,11 +79,16 @@ export function validateContent(raw: RawContent): Content {
   const eventsById = new Map(content.events.map((event) => [event.id, event]));
   const mediaById = new Map(content.media.map((image) => [image.id, image]));
   const places = new Map(content.places.map((place) => [place.id, place]));
+  const allowedDistricts = new Set(cityDistricts);
   for (const place of content.places) {
     register(slugs, place.slug, "slug");
     const districts = new Set<string>();
-    for (const district of place.districts ?? [])
+    for (const district of place.districts ?? []) {
       register(districts, district, `${place.id} 行政区`);
+      if (!allowedDistricts.has(district)) {
+        problems.push(`${place.id} 使用了城市档案未列出的行政区: ${district}`);
+      }
+    }
     checkRefs(place.id, place.sourceIds, sources);
     if (place.location)
       checkRefs(`${place.id} 位置`, place.location.sourceIds, sources);

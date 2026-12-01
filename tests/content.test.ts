@@ -10,7 +10,7 @@ import {
 } from "../src/domain/schema";
 import { evidenceDecade, formatTime } from "../src/domain/time";
 import { loadRepository } from "../src/data/content";
-import { validateContent } from "../src/data/validate";
+import { validateCityPackage, validateContent } from "../src/data/validate";
 import type { RawContent } from "../src/data/validate";
 
 const place = {
@@ -28,6 +28,30 @@ const raw: RawContent = {
 };
 
 describe("档案校验", () => {
+  it("城市资料包使用各自的行政区，旧版资料仍按武汉校验", () => {
+    const differentDistrict = {
+      ...raw,
+      places: [{ ...place, districts: ["示例区"] }],
+    };
+    const archive = {
+      format: "chronomap-city",
+      schemaVersion: 1,
+      city: {
+        id: "example",
+        name: "测试档案",
+        region: "测试",
+        districts: ["示例区"],
+      },
+      content: differentDistrict,
+    };
+    expect(validateCityPackage(archive).content.places[0]?.districts).toEqual([
+      "示例区",
+    ]);
+    expect(() => validateContent(differentDistrict)).toThrow(/未列出的行政区/);
+    expect(() =>
+      validateCityPackage({ ...archive, schemaVersion: 2 }),
+    ).toThrow();
+  });
   it("接受有来源且坐标未填写的地点", () => {
     expect(placeSchema.parse(place).location).toBeUndefined();
     expect(validateContent(raw).places).toHaveLength(1);

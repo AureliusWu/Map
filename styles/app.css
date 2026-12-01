@@ -595,11 +595,11 @@ button {
   display: grid;
   gap: 1rem;
 }
-.media-grid figure img {
+.archive-image img {
   max-width: 100%;
   height: auto;
 }
-.media-grid figcaption {
+.archive-image figcaption {
   display: grid;
   gap: 0.25rem;
   font-size: 0.79rem;
@@ -869,8 +869,126 @@ button {
   }
 }
 
-.explore-stories {
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.35rem;
+  row-gap: 0.45rem;
   margin-top: 0.9rem;
+}
+
+.gallery-page {
+  padding-bottom: 3rem;
+}
+
+.hero.gallery-hero {
+  padding-bottom: 2.1rem;
+}
+
+.hero.gallery-hero > .section-kicker {
+  color: var(--rust);
+  font-size: 0.81rem;
+  margin: 0 0 0.95rem;
+}
+
+.gallery-directory {
+  margin-top: 1.4rem;
+}
+
+.gallery-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.8rem;
+}
+
+.gallery-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.gallery-kinds button {
+  color: var(--forest);
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+}
+
+.gallery-kinds button[aria-pressed="true"] {
+  color: var(--light-paper);
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+.gallery-filters {
+  margin-block: 1rem 1.65rem;
+}
+
+.gallery-filters input {
+  padding: 0.55rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--light-paper);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.gallery-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.gallery-entry {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.gallery-entry .archive-image img {
+  width: 100%;
+  height: auto;
+  max-height: 17rem;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.gallery-entry .archive-image figcaption,
+.archive-reference {
+  overflow-wrap: anywhere;
+}
+
+.archive-reference {
+  display: grid;
+  justify-items: start;
+  gap: 0.38rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.archive-reference h3 {
+  color: var(--ink);
+  font: 750 1.12rem/1.4 var(--serif);
+}
+
+.gallery-place {
+  align-self: flex-start;
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+}
+
+@media (max-width: 560px) {
+  .gallery-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-filters > label:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .story-page .story-list {

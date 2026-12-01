@@ -1,9 +1,4 @@
-import {
-  districtSchema,
-  type District,
-  type Event,
-  type Place,
-} from "../domain/schema";
+import { districtSchema, type Event, type Place } from "../domain/schema";
 import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
 
@@ -32,11 +27,14 @@ export type DecadeFilter = number | "undated";
 type PlaceFilters = {
   category?: Place["category"];
   decade?: DecadeFilter;
-  district?: District;
+  district?: string;
   withImages?: boolean;
 };
 
-export function createRepository(content: Content) {
+export function createRepository(
+  content: Content,
+  cityDistricts: readonly string[] = districtSchema.options,
+) {
   const places = [...content.places].sort((a, b) =>
     a.slug.localeCompare(b.slug),
   );
@@ -88,10 +86,17 @@ export function createRepository(content: Content) {
       events: resolveIds(events, step.eventIds),
     }),
     listDistricts: () =>
-      districtSchema.options.filter((district) => districts.has(district)),
+      cityDistricts.filter((district) => districts.has(district)),
     listDecades: (): readonly number[] => decades,
     hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,
+    listImages: () =>
+      [...content.media]
+        .sort((first, second) => compareTime(first.time, second.time))
+        .map((image) => ({
+          image,
+          place: resolveId(placesById, image.placeId),
+        })),
     findPlaceBySlug: (slug: string) => slugs.get(slug),
     searchPlaces(query: string, filters: PlaceFilters = {}): readonly Place[] {
       const normalized = normalize(query);

@@ -29,7 +29,7 @@ type AmapSdk = {
     container: HTMLElement,
     options: {
       viewMode: "2D";
-      center: Coordinate;
+      center?: Coordinate;
       zoom: number;
       scrollWheel: boolean;
     },
@@ -59,7 +59,11 @@ declare global {
   }
 }
 
-type Config = { webKey: string; serviceHost: string };
+type Config = {
+  webKey: string;
+  serviceHost: string;
+  initialCenter?: Coordinate;
+};
 const waitMs = 10_000;
 let sdkRequest: Promise<AmapSdk> | undefined;
 
@@ -176,8 +180,8 @@ export async function mountAmap(
   const search = new sdk.PlaceSearch();
   const map = new sdk.Map(container, {
     viewMode: "2D",
-    center: [114.296, 30.581],
-    zoom: 15,
+    ...(config.initialCenter ? { center: config.initialCenter } : {}),
+    zoom: config.initialCenter ? 15 : 12,
     scrollWheel: false,
   });
 

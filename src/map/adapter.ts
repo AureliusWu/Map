@@ -1,3 +1,4 @@
+import { city } from "../data/content";
 import type { Place } from "../domain/schema";
 import { mountAmap } from "./amap";
 
@@ -27,6 +28,7 @@ export type MapAdapter =
 export function createMapAdapter(config: {
   webKey?: string;
   serviceHost?: string;
+  initialCenter?: [number, number];
 }): MapAdapter {
   const webKey = config.webKey?.trim();
   const host = config.serviceHost?.trim().replace(/\/$/, "");
@@ -56,7 +58,13 @@ export function createMapAdapter(config: {
     mode: "map",
     mount: (container, onSelect, signal) =>
       mountAmap(
-        { webKey, serviceHost: proxy.href },
+        {
+          webKey,
+          serviceHost: proxy.href,
+          ...(config.initialCenter
+            ? { initialCenter: config.initialCenter }
+            : {}),
+        },
         container,
         onSelect,
         signal,
@@ -67,4 +75,5 @@ export function createMapAdapter(config: {
 export const mapAdapter = createMapAdapter({
   webKey: import.meta.env.VITE_AMAP_WEB_KEY || "",
   serviceHost: import.meta.env.VITE_AMAP_SERVICE_HOST || "",
+  ...(city.id === "wuhan" ? { initialCenter: [114.296, 30.581] } : {}),
 });

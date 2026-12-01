@@ -1,0 +1,19 @@
+{
+  "id": "yellow-crane-site-1911-archive",
+  "placeId": "yellow-crane-tower-park",
+  "type": "image",
+  "title": "1911 年从江面望黄鹤楼旧址楼阁",
+  "time": {
+    "precision": "exact",
+    "startYear": 1911
+  },
+  "originalUrl": "https://hpcbristol.net/visual/WS01-011",
+  "referenceUrl": "https://hpcbristol.net/visual/WS01-011",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "Stanley Wyatt-Smith 藏集",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-ws01-011"]
+}

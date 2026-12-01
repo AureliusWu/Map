@@ -1,0 +1,19 @@
+{
+  "id": "jianghan-customs-1931-archive",
+  "placeId": "jianghan-customs-museum",
+  "type": "image",
+  "title": "洪水中的江汉关",
+  "time": {
+    "precision": "exact",
+    "startYear": 1931
+  },
+  "originalUrl": "https://hpcbristol.net/visual/Ep01-243",
+  "referenceUrl": "https://hpcbristol.net/visual/Ep01-243",
+  "author": null,
+  "rightsHolder": "John William Ephgrave",
+  "license": null,
+  "attribution": "版权标注 © John William Ephgrave",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-ep01-243"]
+}

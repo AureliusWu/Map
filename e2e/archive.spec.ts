@@ -147,6 +147,8 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "从专题开始" })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "浏览影像馆" })).toBeFocused();
+  await page.keyboard.press("Tab");
   const search = page.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("江汉关");

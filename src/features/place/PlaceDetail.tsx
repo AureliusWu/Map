@@ -19,6 +19,7 @@ import {
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
 import { CopyPageLink } from "../../shared/CopyPageLink";
+import { ArchiveImage, ArchiveReference } from "../media/ArchiveImage";
 import { PhotoComparisons } from "./PhotoComparisons";
 import { ContributionForm } from "./ContributionForm";
 
@@ -86,13 +87,20 @@ export default function PlaceDetail({
     hash,
   }: {
     hash: string;
-    state: { exploreSearch?: unknown; storySlug?: string } | null;
+    state: {
+      exploreSearch?: unknown;
+      imageSearch?: unknown;
+      storySlug?: string;
+    } | null;
   } = useLocation();
   const exploreSearch =
     typeof state?.exploreSearch === "string" ? state.exploreSearch : "";
+  const imageSearch =
+    typeof state?.imageSearch === "string" ? state.imageSearch : undefined;
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
   useEffect(() => {
-    if (!place || !hash.startsWith("#event-")) return;
+    if (!place || (!hash.startsWith("#event-") && hash !== "#media-heading"))
+      return;
     const frame = requestAnimationFrame(() => {
       const event = document.getElementById(hash.slice(1));
       event?.focus({ preventScroll: true });
@@ -111,7 +119,6 @@ export default function PlaceDetail({
     : undefined;
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
-  const images = media.filter((entry) => entry.reuseAllowed && entry.localPath);
   const sources = repository.listSources([
     ...new Set([
       ...place.sourceIds,
@@ -137,11 +144,17 @@ export default function PlaceDetail({
         to={
           story
             ? `/stories/${story.slug}`
-            : { pathname: "/", search: exploreSearch }
+            : imageSearch !== undefined
+              ? { pathname: "/images", search: imageSearch }
+              : { pathname: "/", search: exploreSearch }
         }
       >
         <ArrowLeft size={17} aria-hidden="true" />{" "}
-        {story ? "返回专题" : "返回地点档案"}
+        {story
+          ? "返回专题"
+          : imageSearch !== undefined
+            ? "返回影像馆"
+            : "返回地点档案"}
       </Link>
       <section className="detail-hero" aria-labelledby="place-title">
         <p className="section-kicker">{categoryLabels[place.category]}</p>
@@ -283,51 +296,22 @@ export default function PlaceDetail({
         </div>
         <aside className="detail-aside" aria-label="影像与来源">
           <section className="paper-panel" aria-labelledby="media-heading">
-            <h2 id="media-heading">资料影像</h2>
-            {images.length ? (
+            <h2 id="media-heading" tabIndex={-1}>
+              资料影像
+            </h2>
+            {media.length ? (
               <div className="media-grid">
-                {images.map((image) => (
-                  <figure key={image.id}>
-                    <img
-                      src={image.localPath}
-                      alt={image.title}
-                      loading="lazy"
-                      width={image.width}
-                      height={image.height}
-                      decoding="async"
+                {media.map((image) =>
+                  image.reuseAllowed && image.localPath ? (
+                    <ArchiveImage key={image.id} image={image} />
+                  ) : (
+                    <ArchiveReference
+                      key={image.id}
+                      image={image}
+                      source={repository.listSources(image.sourceIds)[0]}
                     />
-                    <figcaption>
-                      <strong>{image.title}</strong>
-                      <span>拍摄年代 · {formatTime(image.time)}</span>
-                      <span>
-                        {image.attribution} ·{" "}
-                        {image.licenseUrl ? (
-                          <a
-                            className="text-link"
-                            href={image.licenseUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {image.license}
-                          </a>
-                        ) : (
-                          image.license
-                        )}
-                      </span>
-                      {image.modifications && (
-                        <span>{image.modifications}</span>
-                      )}
-                      <a
-                        className="text-link"
-                        href={image.referenceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        查看原图与许可
-                      </a>
-                    </figcaption>
-                  </figure>
-                ))}
+                  ),
+                )}
               </div>
             ) : (
               <div className="media-empty">

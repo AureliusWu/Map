@@ -1,0 +1,19 @@
+{
+  "id": "dazhimen-station-1911-archive",
+  "placeId": "dazhimen-station",
+  "type": "image",
+  "title": "1911 年 11 月的汉口火车站",
+  "time": {
+    "precision": "exact",
+    "startYear": 1911
+  },
+  "originalUrl": "https://hpcbristol.net/visual/ws01-062",
+  "referenceUrl": "https://hpcbristol.net/visual/ws01-062",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "Stanley Wyatt-Smith 藏集",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-ws01-062"]
+}

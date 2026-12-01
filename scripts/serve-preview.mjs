@@ -5,6 +5,7 @@ const types = {
   html: "text/html; charset=utf-8",
   js: "text/javascript; charset=utf-8",
   css: "text/css; charset=utf-8",
+  json: "application/json; charset=utf-8",
   webp: "image/webp",
   avif: "image/avif",
   png: "image/png",
@@ -20,10 +21,10 @@ createServer(async (request, response) => {
   }
 
   const path = (request.url ?? "/").split(/[?#]/, 1)[0];
-  const isAsset = /^\/(?:assets|media)\//.test(path);
+  const isAsset = /^\/(?:assets|media|data)\//.test(path);
   if (
     isAsset &&
-    !/^\/(?:assets|media)\/(?:[\w-]+\/)*[\w-]+\.[a-z]+$/.test(path)
+    !/^\/(?:assets|media|data)\/(?:[\w-]+\/)*[\w-]+\.[a-z]+$/.test(path)
   ) {
     response.writeHead(404).end();
     return;
@@ -31,7 +32,7 @@ createServer(async (request, response) => {
 
   try {
     const route =
-      /^\/(?:about|stories)(?:\/[a-z0-9-]+)?\/?$|^\/place\/[a-z0-9-]+\/?$/.test(
+      /^\/(?:about|images|stories)(?:\/[a-z0-9-]+)?\/?$|^\/place\/[a-z0-9-]+\/?$/.test(
         path,
       );
     let file = isAsset

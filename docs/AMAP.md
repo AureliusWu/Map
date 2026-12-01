@@ -1,5 +1,28 @@
 # 高德地图接入
 
+## 个人开发者申请
+
+1. 打开[高德开放平台控制台](https://console.amap.com/dev/key/app)，登录或注册。账号持有人选择个人认证，按页面要求填写并验证姓名、手机号、邮箱等信息。[个人认证说明](https://lbs.amap.com/faq/account/certification/39670)
+2. 在「应用管理」创建应用并添加 Key。[JS API 2.0 申请说明](https://lbs.amap.com/api/javascript-api-v2/prerequisites)
+
+| 控制台字段             | 建议填写                                               |
+| ---------------------- | ------------------------------------------------------ |
+| 应用名称               | 时光地图                                               |
+| Key 名称               | ChronoMap-Web                                          |
+| 服务平台               | Web 端（JS API）                                       |
+| 域名白名单             | `chronomap-wuhan.dazzlingmodel.chatgpt.site`           |
+| 应用用途（如要求填写） | 个人非商业的武汉城市历史档案，展示高德底图和地点标记。 |
+
+3. 在控制台确认个人账号对项目用途开放的服务权益和额度。申请成功后会生成 Web Key 和配套安全密钥，请分别保存。域名白名单使用当前公开站点的主机名。[白名单说明](https://lbs.amap.com/faq/js-api/map-js-api/create-project/46515)
+
+## 上线验收
+
+目前公开站点承载静态档案。启用真地图还需配置生产 HTTPS 代理，并用获准的 Web Key 和代理地址构建。`VITE_AMAP_WEB_KEY` 是浏览器使用的 Key。`AMAP_JS_SECURITY_CODE` 只放在本机 `.env.local` 或生产代理的密钥配置中。
+
+- 从白名单域名打开首页，验收底图及下方三个 POI 标记。
+- 搜索或筛选档案，再点击标记，核对地点选择与结果列表联动。
+- 模拟 SDK 或点位服务失败，确认地点档案、专题、影像和来源仍可浏览。
+
 ## 本机开发
 
 1. 在项目根目录把 `.env.example` 复制成 `.env.local`。

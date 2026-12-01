@@ -33,6 +33,7 @@ type PlaceFilters = {
   category?: Place["category"];
   decade?: DecadeFilter;
   district?: District;
+  withImages?: boolean;
 };
 
 export function createRepository(content: Content) {
@@ -47,13 +48,17 @@ export function createRepository(content: Content) {
   const media = indexById(content.media);
   const searchIndex = places.map((place) => {
     const relatedEvents = resolveIds(events, place.eventIds);
+    const placeMedia = resolveIds(media, place.mediaIds);
     return {
       decades: new Set(
         [
           ...(place.recordedPeriod ? [place.existence] : []),
           ...relatedEvents.map(({ time }) => time),
-          ...resolveIds(media, place.mediaIds).map(({ time }) => time),
+          ...placeMedia.map(({ time }) => time),
         ].flatMap(evidenceDecade),
+      ),
+      hasImages: placeMedia.some(
+        (entry) => entry.reuseAllowed && entry.localPath,
       ),
       place,
       terms: [
@@ -92,7 +97,7 @@ export function createRepository(content: Content) {
       const normalized = normalize(query);
       const tokens = query.normalize("NFKC").trim().split(/\s+/).map(normalize);
       return searchIndex
-        .filter(({ place, terms, decades }) => {
+        .filter(({ place, terms, decades, hasImages }) => {
           const categoryMatches =
             !filters.category || filters.category === place.category;
           const dateMatches =
@@ -107,6 +112,7 @@ export function createRepository(content: Content) {
             (!filters.district ||
               place.districts?.includes(filters.district)) &&
             dateMatches &&
+            (!filters.withImages || hasImages) &&
             (contains(normalized) || tokens.every(contains))
           );
         })

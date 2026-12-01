@@ -1,0 +1,24 @@
+{
+  "id": "wuhan-university-old-library-2012",
+  "placeId": "wuhan-university-early-buildings",
+  "type": "image",
+  "title": "2012 年武汉大学老图书馆",
+  "time": {
+    "precision": "exact",
+    "startYear": 2012
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Whu_old_library_1.JPG",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Whu_old_library_1.JPG",
+  "author": "Howchou",
+  "rightsHolder": "Howchou",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Howchou",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wuhan-university-old-library-2012.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 857,
+  "sourceIds": ["commons-wuhan-university-old-library-2012"]
+}

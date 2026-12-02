@@ -1,0 +1,20 @@
+{
+  "id": "fifth-congress-hankou-guild-hall-1920s-archive",
+  "placeId": "fifth-congress-hankou",
+  "type": "image",
+  "title": "20 世纪 20 年代的汉口黄陂会馆",
+  "time": {
+    "precision": "range",
+    "startYear": 1920,
+    "endYear": 1929
+  },
+  "originalUrl": "https://news.hubeidaily.net/pc/c_4209244.html",
+  "referenceUrl": "https://news.hubeidaily.net/pc/c_4209244.html",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "湖北日报刊载的历史照片。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["hubei-daily-huangpi-guild-hall-1920s"]
+}

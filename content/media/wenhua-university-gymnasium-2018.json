@@ -1,0 +1,24 @@
+{
+  "id": "wenhua-university-gymnasium-2018",
+  "placeId": "wenhua-university-site",
+  "type": "image",
+  "title": "2018 年文华大学翟雅阁健身所",
+  "time": {
+    "precision": "exact",
+    "startYear": 2018
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%E6%96%87%E5%8D%8E%E5%A4%A7%E5%AD%A6%E7%BF%9F%E9%9B%85%E9%98%81%E5%81%A5%E8%BA%AB%E6%89%80.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8D%8E%E5%A4%A7%E5%AD%A6%E7%BF%9F%E9%9B%85%E9%98%81%E5%81%A5%E8%BA%AB%E6%89%80.jpg",
+  "author": "Sun Jiao",
+  "rightsHolder": "Sun Jiao",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Sun Jiao",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wenhua-university-gymnasium-2018.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-wenhua-university-gymnasium-2018"]
+}

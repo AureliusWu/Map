@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["wuchang-uprising-headquarters-designation"],
-  "mediaIds": ["wuchang-uprising-headquarters-2019"],
+  "mediaIds": [
+    "wuchang-uprising-headquarters-2019",
+    "wuchang-uprising-headquarters-1911-archive"
+  ],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",

@@ -1,0 +1,24 @@
+{
+  "id": "wenhua-university-christmas-chapel-2015",
+  "placeId": "wenhua-university-site",
+  "type": "image",
+  "title": "2015 年昙华林文华大学圣诞堂",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/%E6%96%87%E5%8D%8E%E5%A4%A7%E5%AD%A6%E5%9C%A3%E8%AF%9E%E5%A0%82.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8D%8E%E5%A4%A7%E5%AD%A6%E5%9C%A3%E8%AF%9E%E5%A0%82.jpg",
+  "author": "Sun Jiao",
+  "rightsHolder": "Sun Jiao",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Sun Jiao",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wenhua-university-christmas-chapel-2015.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 949,
+  "sourceIds": ["commons-wenhua-university-christmas-chapel-2015"]
+}

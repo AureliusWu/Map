@@ -14,7 +14,11 @@
   },
   "historicalNames": [],
   "eventIds": ["wenhua-university-site-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "wenhua-university-literature-hall-2015",
+    "wenhua-university-christmas-chapel-2015",
+    "wenhua-university-gymnasium-2018"
+  ],
   "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

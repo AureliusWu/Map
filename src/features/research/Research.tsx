@@ -320,7 +320,11 @@ export default function Research({
         )}
       </div>
       <p className="research-download">
-        <a className="text-link" href={researchDataPath(city.id)} download>
+        <a
+          className="text-link"
+          href={`${import.meta.env.BASE_URL}${researchDataPath(city.id).slice(1)}`}
+          download
+        >
           下载关系数据（JSON）
         </a>
       </p>

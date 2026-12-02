@@ -5,7 +5,11 @@ export function ArchiveImage({ image }: { image: Media }) {
   return (
     <figure className="archive-image" id={`media-${image.id}`} tabIndex={-1}>
       <img
-        src={image.localPath}
+        src={
+          image.localPath
+            ? `${import.meta.env.BASE_URL}${image.localPath.replace(/^\//, "")}`
+            : undefined
+        }
         alt={image.title}
         loading="lazy"
         width={image.width}

@@ -12,6 +12,7 @@ const index = readFileSync(
   new URL("../dist/index.html", import.meta.url),
   "utf8",
 );
+const base = process.env.CHRONOMAP_BASE || "/";
 const routes = [
   {
     path: "",
@@ -80,13 +81,24 @@ for (const { path, title, description } of routes) {
     .replace(
       '<div id="root"></div>',
       () =>
-        `<div id="root"></div><noscript><main><h1>${escapeHtml(title)}</h1><p>${summary}</p><a href="/">返回地点档案</a></main></noscript>`,
+        `<div id="root"></div><noscript><main><h1>${escapeHtml(title)}</h1><p>${summary}</p><a href="${escapeHtml(base)}">返回地点档案</a></main></noscript>`,
     );
   const output = fileURLToPath(
     new URL(`../dist/${path || "index"}.html`, import.meta.url),
   );
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, html);
+  if (path && base !== "/") {
+    const directoryIndex = fileURLToPath(
+      new URL(`../dist/${path}/index.html`, import.meta.url),
+    );
+    mkdirSync(dirname(directoryIndex), { recursive: true });
+    writeFileSync(directoryIndex, html);
+  }
+}
+
+if (base !== "/") {
+  writeFileSync(new URL("../dist/404.html", import.meta.url), index);
 }
 
 console.log(`Generated metadata for ${routes.length} archive routes.`);

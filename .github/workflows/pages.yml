@@ -1,0 +1,50 @@
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/configure-pages@v5
+      - name: Build website
+        env:
+          CHRONOMAP_BASE: /Map/
+          VITE_AMAP_WEB_KEY: ${{ secrets.AMAP_WEB_KEY }}
+          VITE_AMAP_TEST_SECURITY_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+          VITE_AMAP_SERVICE_HOST: ""
+        run: npm run build
+      - name: Check deployable files
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/place/jianghan-customs-museum/index.html
+          grep -q '/Map/assets/' dist/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -18,3 +18,7 @@ Pages 包内只有浏览站静态文件。编辑台和 SQLite 通过仓库源码
 每次发布稳定版本后，在同一个 Pages 项目创建生产部署并上传新的 `-pages.zip`。需要回滚时，在部署记录中选回上一个成功的生产版本。
 
 [Direct Upload 文档](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [回滚文档](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+
+## GitHub Pages
+
+公开仓库可在 Settings → Pages 将 Source 设置为 GitHub Actions。`pages.yml` 在主分支更新时构建并发布 `/Map/` 子路径版本。测试地图可使用仓库 Actions secrets `AMAP_WEB_KEY` 和 `AMAP_TEST_SECURITY_CODE`，两者均未配置时站点保持档案列表模式。直连测试凭据会进入公开网页构建产物，测试结束后必须注销 Key、移除 secrets 并重新部署。高德域名白名单为 `aureliuswu.github.io`。

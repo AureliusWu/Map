@@ -102,9 +102,7 @@ test("地点内跳转到事件和出处后仍能返回原探索筛选", async ({
   const searchParams = new URLSearchParams({ q: "江汉关", images: "1" });
   await page.goto(`/?${searchParams}`);
   await page.getByRole("link", { name: "江汉关博物馆", exact: true }).click();
-  await page
-    .getByRole("link", { name: "江汉关大楼落成", exact: true })
-    .click();
+  await page.getByRole("link", { name: "江汉关大楼落成", exact: true }).click();
   const event = page.locator("#event-customs-house-completed");
   await expect(page).toHaveURL(/#event-customs-house-completed$/);
   await expect(event).toBeFocused();

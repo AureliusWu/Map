@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["yuemachang-sun-yat-sen-statue-designation"],
-  "mediaIds": ["yuemachang-sun-yat-sen-statue-2023"],
+  "mediaIds": [
+    "yuemachang-sun-yat-sen-statue-2023",
+    "yuemachang-sun-yat-sen-statue-museum-archive"
+  ],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

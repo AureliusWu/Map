@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["wuchang-first-textile-mill-designation"],
-  "mediaIds": ["wuchang-first-textile-mill-2024"],
+  "mediaIds": [
+    "wuchang-first-textile-mill-2024",
+    "wuchang-first-textile-mill-clock-tower-archive"
+  ],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

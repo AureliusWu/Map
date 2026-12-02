@@ -88,6 +88,10 @@
 | [2018 年文华大学翟雅阁健身所](https://commons.wikimedia.org/wiki/File:%E6%96%87%E5%8D%8E%E5%A4%A7%E5%AD%A6%E7%BF%9F%E9%9B%85%E9%98%81%E5%81%A5%E8%BA%AB%E6%89%80.jpg)                                                                                                    | Sun Jiao                | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2023 年中华全国总工会汉口旧址](https://commons.wikimedia.org/wiki/File:Hankou_Zhonghua_Quanguo_Zonggonghui_Jiuzhi_Jinianguan.jpg)                                                                                                                                       | Yumeto                  | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2024 年源泰洋行旧址与街口](https://commons.wikimedia.org/wiki/File:20240526-%E4%BF%84%E7%A7%9F%E7%95%8C%E5%B7%A1%E6%8D%95%E6%88%BF%E6%97%A7%E5%9D%80-%E6%80%BB%E8%A7%88.png)                                                                                            | Saigyouji-Noriko        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2018 年京汉铁路总工会旧址外景](https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E6%B1%89%E9%93%81%E8%B7%AF%E6%80%BB%E5%B7%A5%E4%BC%9A%E6%97%A7%E5%9D%80.jpg)                                                                                                           | 霧島聖                  | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2017 年中山大道民众乐园](https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E5%A4%A7%E9%81%934.jpg)                                                                                                                                                             | Wuchernchau             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年徐旨乾公馆南面](https://commons.wikimedia.org/wiki/File:%E5%BE%90%E6%97%A8%E4%B9%BE%E5%85%AC%E9%A6%86%E5%8D%97_20240412.jpg)                                                                                                                                     | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年顺丰茶栈旧址正面](https://commons.wikimedia.org/wiki/File:20240622_Former_Trading_Building_of_Litvinoff_%26_Co.jpg)                                                                                                                                              | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 
 ## 馆藏入口
 
@@ -100,3 +104,13 @@
 - [20 世纪 20 年代的汉口黄陂会馆](https://news.hubeidaily.net/pc/c_4209244.html)。湖北日报刊载的历史照片。
 - [20 世纪 90 年代民众乐园一隅](https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699302.shtml)。武汉市档案馆刊载。
 - [放鹰台遗址出土的灰陶双腹豆](https://news.hubeidaily.net/mobile/c_1868812.html)。图版来源标为武汉博物馆。
+- [约 20 世纪 20 年代的汉口水塔与马路](https://hpcbristol.net/visual/JS02-130)。Stanfield 家族藏集，档号 JS02-130。
+- [约 1905–1911 年宝通寺洪山宝塔](https://hpcbristol.net/visual/GJ01-056)。George Johnson 藏集，档号 GJ01-056。
+- [约 20 世纪 30 年代的汉口东正教堂](https://digitalcommons.whitworth.edu/cmh_orthodox/19/)。收藏目录标明受版权保护并允许教育用途。
+- [新洲埠墩遗址地表环境](https://news.cjn.cn/bsy/wl_20088/202505/t5136555.htm)。叶黎摄，长江网刊载。
+- [首义广场黄兴拜将台纪念碑](https://www.1911museum.cn/view_2911.html)。辛亥革命博物院旧址遗迹专题刊载。
+- [私立武汉中学校旧址纪念馆展陈](https://www.wuchang.gov.cn/frwc/fzwh/202406/t20240619_2418189.html)。武昌区司法局发布。
+- [古德禅寺大雄宝殿老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 17 幅。1934 年是殿宇建成年份。
+- [武昌第一纱厂钟楼老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 24 幅。1919 年是钟楼建成年份。
+- [阅马场总理铜像老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 27 幅。1931 年是铜像建立年份。
+- [国立武汉大学实验室老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 30 幅。画面对应今武汉大学理学院旧址。

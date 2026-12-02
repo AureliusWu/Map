@@ -17,7 +17,11 @@
     "hankou-orthodox-church-built",
     "hankou-orthodox-church-protection"
   ],
-  "mediaIds": ["hankou-orthodox-church-2008", "hankou-orthodox-church-2023"],
+  "mediaIds": [
+    "hankou-orthodox-church-2008",
+    "hankou-orthodox-church-2023",
+    "hankou-orthodox-church-1930s-archive"
+  ],
   "sourceIds": ["jiangan-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",

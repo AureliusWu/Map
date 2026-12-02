@@ -1,0 +1,24 @@
+{
+  "id": "hankou-new-market-2017",
+  "placeId": "hankou-new-market",
+  "type": "image",
+  "title": "2017 年中山大道民众乐园",
+  "time": {
+    "precision": "exact",
+    "startYear": 2017
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E9%81%934.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E5%A4%A7%E9%81%934.jpg",
+  "author": "Wuchernchau",
+  "rightsHolder": "Wuchernchau",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Wuchernchau",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-new-market-2017.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-hankou-new-market-2017"]
+}

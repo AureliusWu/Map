@@ -16,7 +16,7 @@
     "water-tower-in-service",
     "water-tower-reopened"
   ],
-  "mediaIds": ["hankou-water-tower-2024"],
+  "mediaIds": ["hankou-water-tower-2024", "hankou-water-tower-1920s-archive"],
   "sourceIds": ["wuhan-water-1909", "changjiang-daily-water-tower"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",

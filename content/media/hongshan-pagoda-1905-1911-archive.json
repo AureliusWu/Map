@@ -1,0 +1,20 @@
+{
+  "id": "hongshan-pagoda-1905-1911-archive",
+  "placeId": "hongshan-pagoda",
+  "type": "image",
+  "title": "约 1905–1911 年宝通寺洪山宝塔",
+  "time": {
+    "precision": "range",
+    "startYear": 1905,
+    "endYear": 1911
+  },
+  "originalUrl": "https://hpcbristol.net/visual/GJ01-056",
+  "referenceUrl": "https://hpcbristol.net/visual/GJ01-056",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "George Johnson 藏集，档号 GJ01-056。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-gj01-056"]
+}

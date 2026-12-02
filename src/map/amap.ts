@@ -77,6 +77,9 @@ type Config = {
   initialCenter?: Coordinate;
 };
 const waitMs = 10_000;
+const poiIntervalMs = 450;
+const poiRateLimitCode = "CUQPS_HAS_EXCEEDED_THE_LIMIT";
+const poiRetryDelaysMs = [0, 1_000, 2_000];
 let sdkRequest: Promise<AmapSdk> | undefined;
 
 function loadAmap(config: Config): Promise<AmapSdk> {
@@ -151,14 +154,27 @@ function coordinates(value: AmapPoi["location"]): Coordinate | undefined {
   return [value.lng, value.lat];
 }
 
+function waitForPoi(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    function finish() {
+      window.clearTimeout(timer);
+      signal.removeEventListener("abort", finish);
+      resolve();
+    }
+    const timer = window.setTimeout(finish, ms);
+    signal.addEventListener("abort", finish, { once: true });
+  });
+}
+
 async function getPoi(
   search: InstanceType<AmapSdk["PlaceSearch"]>,
   id: string,
   signal: AbortSignal,
-): Promise<Coordinate | undefined> {
-  signal.throwIfAborted();
+): Promise<Coordinate | typeof poiRateLimitCode | undefined> {
+  if (signal.aborted) return;
   return new Promise((resolve) => {
-    function finish(value?: Coordinate) {
+    function finish(value?: Coordinate | typeof poiRateLimitCode) {
       window.clearTimeout(timer);
       signal.removeEventListener("abort", canceled);
       resolve(value);
@@ -169,6 +185,10 @@ async function getPoi(
     signal.addEventListener("abort", canceled, { once: true });
     try {
       search.getDetails(id, (status, result) => {
+        if (status === "error" && result === poiRateLimitCode) {
+          finish(poiRateLimitCode);
+          return;
+        }
         const match =
           status === "complete" &&
           typeof result === "object" &&
@@ -238,6 +258,7 @@ export async function mountAmap(
     string,
     { marker: AmapMarker; button: HTMLButtonElement; point: Coordinate }
   >();
+  let nextPoiStart = Promise.resolve();
   let revision = 0;
   let selected: string | null = null;
   signal.addEventListener(
@@ -252,6 +273,18 @@ export async function mountAmap(
     { once: true },
   );
 
+  async function lookupPoi(id: string): Promise<Coordinate | undefined> {
+    for (const delay of poiRetryDelaysMs) {
+      if (delay) await waitForPoi(delay, signal);
+      const start = nextPoiStart;
+      // Keep enough space between starts even when several places resolve together.
+      nextPoiStart = start.then(() => waitForPoi(poiIntervalMs, signal));
+      await start;
+      const point = await getPoi(search, id, signal);
+      if (point !== poiRateLimitCode) return point;
+    }
+  }
+
   function resolvePlace(place: MapPlace): Promise<Coordinate | undefined> {
     if (place.location && place.location.accuracy !== "unknown") {
       return Promise.resolve(coordinates(place.location));
@@ -260,7 +293,7 @@ export async function mountAmap(
     const { poiId } = place.amapReference;
     const existing = requests.get(poiId);
     if (existing) return existing;
-    const pending = getPoi(search, poiId, signal).then((point) => {
+    const pending = lookupPoi(poiId).then((point) => {
       if (!point) requests.delete(poiId);
       return point;
     });

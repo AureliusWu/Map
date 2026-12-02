@@ -1,8 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
+import { Link, MemoryRouter } from "react-router";
+import { describe, expect, it, vi } from "vitest";
 import { App } from "../src/app/App";
+import { loadRepository } from "../src/data/content";
+import { Explore } from "../src/features/explore/Explore";
 import { createMapAdapter } from "../src/map/adapter";
 
 function go(path: string) {
@@ -14,6 +16,35 @@ function go(path: string) {
 }
 
 describe("档案页面", () => {
+  it("只切换定位时复用筛选结果，查询变化后重新搜索", async () => {
+    const repository = loadRepository();
+    const search = vi.spyOn(repository, "searchPlaces");
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={["/?q=黎黄陂路"]}>
+        <Link to="/?q=黎黄陂路&pin=lihuangpi-road">切换定位</Link>
+        <Link to="/?q=汉口水塔">切换查询</Link>
+        <Link to="/?q=汉口水塔&images=1">切换影像筛选</Link>
+        <Explore repository={repository} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("article")).toBeVisible();
+    const before = search.mock.calls.length;
+    expect(before).toBeGreaterThan(0);
+    await user.click(screen.getByRole("link", { name: "切换定位" }));
+    expect(search).toHaveBeenCalledTimes(before);
+    await user.click(screen.getByRole("link", { name: "切换查询" }));
+    expect(search).toHaveBeenCalledTimes(before + 1);
+    expect(
+      within(screen.getByRole("article")).getByRole("link", {
+        name: "汉口水塔",
+      }),
+    ).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "切换影像筛选" }));
+    expect(search).toHaveBeenCalledTimes(before + 2);
+    expect(search).toHaveBeenLastCalledWith("汉口水塔", { withImages: true });
+  });
+
   it("无地图服务时提供全部地点档案链接", async () => {
     go("/");
     expect(

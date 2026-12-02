@@ -1,14 +1,14 @@
-# ChronoMap v3.0.0
+# ChronoMap v3.1.0
 
-新增武汉「史料研究」入口。可组合地点旧称、事件关键词、年份或年份范围，查找地点、事件、影像、专题与原始出处。输入「长江大桥 1957」可查到大桥档案、通车事件和同年照片。
+- 高德返回点位后即可在地图上定位和打开档案，未完成的查询继续在后台处理。切换筛选时，地图同步切换到当前档案组。
+- 从搜索或筛选结果进入地点详情，跳转页内史料出处后返回，仍保留此前的筛选。来源、事件和影像的片段链接可直接打开。
+- GitHub Pages 提供当前版本及部署提交。两份 ZIP 由主分支 CI 构建，并附有 SHA-256 校验文件。
+- 更新 ESLint 使用的开发依赖 `cross-spawn` 至 7.1.2。[GitHub 安全公告](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
 
-**关联图谱**覆盖 322 条资料和 516 条关系。事件关联可从两端浏览，附各自的证据。以铁路沿革串联大智门候车厅与武汉长江大桥通车，也可由江汉关博物馆开放追溯馆舍的落成史料。专题编排在图谱中单独标注。
+武汉档案包括 100 处地点、124 条事件、31 项影像资料、75 项来源和 6 个专题。其中 24 张授权照片可在站内浏览，真实地图配置了 14 个点位。公开站点的高德接入仍处于测试阶段。[高德接入](https://github.com/AureliusWu/Map/blob/v3.1.0/docs/AMAP.md)
 
-**关系数据**以 `/data/wuhan/research-v1.json` 提供。可读取节点、关系与出处，也可使用研究条目链接直达页面。[关系数据说明](RESEARCH_DATA.md) · [v3.0 计划](V3_PLAN.md)
+## 下载
 
-武汉档案收录 100 处地点、124 条事件、24 张站内照片、7 条馆藏与史料影像入口、64 项来源和 6 个专题。
-
-- `ChronoMap-v3.0.0-pages.zip` 可上传至 Cloudflare Pages。[部署说明](https://github.com/AureliusWu/Map/blob/v3.0.0/docs/DEPLOYMENT.md)
-- `ChronoMap-v3.0.0.zip` 可离线检索、浏览图谱和下载关系数据。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs`，打开 <http://127.0.0.1:4174>。原始出处外链需联网。
-
-高德底图待个人开发者实名完成后配置 Web Key 与生产安全代理。[高德接入](AMAP.md)
+- `ChronoMap-v3.1.0-pages.zip` 可上传至 Cloudflare Pages。[部署说明](https://github.com/AureliusWu/Map/blob/v3.1.0/docs/DEPLOYMENT.md)
+- `ChronoMap-v3.1.0.zip` 支持离线检索、浏览图谱和下载关系数据。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs`，打开 <http://127.0.0.1:4174>。原始出处外链需联网。
+- `SHA256SUMS.txt` 记录两份 ZIP 的摘要。

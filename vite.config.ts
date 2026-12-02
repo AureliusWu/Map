@@ -33,6 +33,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    base: process.env.CHRONOMAP_BASE || "/",
     publicDir,
     resolve: { alias: { "@city-data": directory } },
     plugins: [

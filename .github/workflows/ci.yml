@@ -34,7 +34,7 @@ jobs:
       - run: npm run e2e
 
   private-preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 8

@@ -8,6 +8,7 @@ export type MapPlace = Pick<
 >;
 
 export interface MapSession {
+  resetView: () => void;
   showPlaces: (
     places: readonly MapPlace[],
     selectedId: string | null,

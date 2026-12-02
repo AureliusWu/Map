@@ -110,6 +110,24 @@ export function MapPanel({
         </div>
       )}
       {mapEnabled && !failed && session && (
+        <div className="map-actions">
+          <button
+            type="button"
+            onClick={() => {
+              onSelect(null);
+              session.resetView();
+            }}
+          >
+            回到全部点位
+          </button>
+          {markers !== null && (
+            <span role="status">
+              已定位 {markers.length} / {places.length} 处
+            </span>
+          )}
+        </div>
+      )}
+      {mapEnabled && !failed && session && (
         <div className="map-selection" aria-live="polite">
           {shown ? (
             <>

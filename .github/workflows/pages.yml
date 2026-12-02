@@ -132,6 +132,14 @@ jobs:
             }
             const pins = await page.locator(".map-pin").count();
             console.log("Live map initialized; visible marker count: " + pins + "; SDK HTTP status: " + sdkResponse);
+            const map = page.getByLabel("地点地图");
+            const initialZoom = Number(await map.getAttribute("data-zoom"));
+            if (!Number.isFinite(initialZoom) || initialZoom <= 0) throw Error("Map zoom unavailable");
+            await map.hover();
+            await page.mouse.wheel(0, 500);
+            await page.waitForFunction((zoom) => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) < zoom, initialZoom, { timeout: 10000 });
+            console.log("Live wheel zoom out: passed");
+            await page.getByRole("button", { name: "回到全部点位" }).click();
             await page.setViewportSize({ width: 390, height: 844 });
             await page.getByLabel("地点地图").scrollIntoViewIfNeeded();
             console.log("Mobile viewport map present: " + await page.getByLabel("地点地图").isVisible());

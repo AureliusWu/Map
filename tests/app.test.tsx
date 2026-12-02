@@ -98,6 +98,30 @@ describe("地图适配器", () => {
     });
   });
 
+  it("临时直连仅在挂载时设置安全验证参数", async () => {
+    const adapter = createMapAdapter({
+      webKey: "test",
+      securityJsCode: "test-only",
+    });
+    if (adapter.mode !== "map") throw new Error("地图未启用");
+    expect(document.querySelector("script[src*='webapi.amap.com']")).toBeNull();
+    const pending = adapter.mount(
+      document.createElement("div"),
+      () => {},
+      new AbortController().signal,
+    );
+    expect(window._AMapSecurityConfig).toEqual({
+      securityJsCode: "test-only",
+    });
+    const script = document.querySelector<HTMLScriptElement>(
+      "script[src*='webapi.amap.com']",
+    );
+    expect(script).not.toBeNull();
+    script?.dispatchEvent(new Event("error"));
+    await expect(pending).rejects.toThrow("地图脚本加载失败");
+    delete window._AMapSecurityConfig;
+  });
+
   it("启用配置后仅在挂载地图时加载 SDK", () => {
     const adapter = createMapAdapter({
       webKey: "test",

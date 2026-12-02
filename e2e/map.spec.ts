@@ -94,6 +94,14 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveCount(0);
   await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/\?decade=1920$/);
+  await expect(page.locator("#evidence-decade")).toHaveAttribute(
+    "aria-valuetext",
+    "1920 年代",
+  );
+  await page.locator("#evidence-decade").focus();
+  await page.keyboard.press("Home");
+  await expect(page.getByLabel("档案年代")).toHaveValue("");
+  await expect(map.getByRole("button")).toHaveCount(10);
 });
 
 test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => {

@@ -133,12 +133,25 @@ jobs:
             const pins = await page.locator(".map-pin").count();
             console.log("Live map initialized; visible marker count: " + pins + "; SDK HTTP status: " + sdkResponse);
             const map = page.getByLabel("地点地图");
+            // Start at a known, settled zoom rather than during initial setFitView.
+            await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+            await page.waitForFunction(() => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) === 17, undefined, { timeout: 15000 });
             const initialZoom = Number(await map.getAttribute("data-zoom"));
-            if (!Number.isFinite(initialZoom) || initialZoom <= 0) throw Error("Map zoom unavailable");
-            await map.hover();
-            await page.mouse.wheel(0, 500);
-            await page.waitForFunction((zoom) => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) < zoom, initialZoom, { timeout: 10000 });
-            console.log("Live wheel zoom out: passed");
+            await map.scrollIntoViewIfNeeded();
+            const bounds = await map.boundingBox();
+            if (!bounds) throw Error("Map bounds unavailable");
+            // Avoid the marker at the center and native controls along the edges.
+            await page.mouse.move(bounds.x + bounds.width * 0.3, bounds.y + bounds.height * 0.4);
+            for (let i = 0; i < 3; i++) {
+              await page.mouse.wheel(0, 120);
+              await new Promise((resolve) => setTimeout(resolve, 350));
+            }
+            try {
+              await page.waitForFunction((zoom) => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) < zoom, initialZoom, { timeout: 15000 });
+            } catch {
+              throw Error("Wheel zoom out failed; zoom before=" + initialZoom + "; after=" + await map.getAttribute("data-zoom"));
+            }
+            console.log("Live wheel zoom out: passed; before=" + initialZoom + "; after=" + await map.getAttribute("data-zoom"));
             await page.getByRole("button", { name: "回到全部点位" }).click();
             await page.setViewportSize({ width: 390, height: 844 });
             await page.getByLabel("地点地图").scrollIntoViewIfNeeded();

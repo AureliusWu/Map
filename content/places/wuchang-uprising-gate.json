@@ -18,5 +18,11 @@
   "mediaIds": ["uprising-gate-north-2023", "uprising-gate-south-2023"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B099YI",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuchang-uprising-gate"],
+    "notes": "武昌区首义南路最南端的现代地点参考点。"
+  }
 }

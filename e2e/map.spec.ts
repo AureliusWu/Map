@@ -64,7 +64,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.goto("/");
   const map = page.getByLabel("地点地图");
   const pin = map.getByRole("button", { name: /黎黄陂路街区.*参考点/ });
-  await expect(map.getByRole("button")).toHaveCount(10);
+  await expect(map.getByRole("button")).toHaveCount(14);
   await expect(map).toHaveAttribute("data-wheel-zoom", "true");
   await expect(map).toHaveAttribute("data-touch-zoom", "true");
   await expect(map).toHaveAttribute("data-double-click-zoom", "true");
@@ -80,7 +80,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
   await expect(page.locator(".map-place-summary")).toContainText("参考点");
-  await expect(page.getByText("已定位 10 / 100 处")).toBeVisible();
+  await expect(page.getByText("已定位 14 / 100 处")).toBeVisible();
   await page.getByRole("button", { name: "回到全部点位" }).click();
   await expect(map).toHaveAttribute("data-camera", "all");
   await expect(page).not.toHaveURL(/pin=/);
@@ -91,19 +91,16 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     "true",
   );
   await page.getByLabel("档案年代").selectOption("1920");
-  await expect(
-    map.getByRole("button", { name: "汉口水塔" }),
-  ).toHaveCount(0);
+  const tower = map.getByRole("button", { name: "汉口水塔" });
+  await expect(tower).toHaveCount(0);
   await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/\?decade=1920$/);
-  await expect(page.locator("#evidence-decade")).toHaveAttribute(
-    "aria-valuetext",
-    "1920 年代",
-  );
+  const timeline = page.locator("#evidence-decade");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "1920 年代");
   await page.locator("#evidence-decade").focus();
   await page.keyboard.press("Home");
   await expect(page.getByLabel("档案年代")).toHaveValue("");
-  await expect(map.getByRole("button")).toHaveCount(10);
+  await expect(map.getByRole("button")).toHaveCount(14);
 });
 
 test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => {
@@ -132,8 +129,7 @@ test("地图加载失败后可在原页面重试", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("地图暂不可用")).toBeVisible();
   await page.getByRole("button", { name: "重新加载地图" }).click();
-  await expect(
-    page.getByLabel("地点地图").getByRole("button"),
-  ).toHaveCount(10);
+  const pins = page.getByLabel("地点地图").getByRole("button");
+  await expect(pins).toHaveCount(14);
   await expect(page.getByText("地图暂不可用")).toHaveCount(0);
 });

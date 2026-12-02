@@ -1,0 +1,24 @@
+{
+  "id": "chen-youliang-tomb-2024",
+  "placeId": "chen-youliang-tomb",
+  "type": "image",
+  "title": "2024 年陈友谅墓",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/20240621_Tomb_of_Chen_Youliang_03.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240621_Tomb_of_Chen_Youliang_03.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/chen-youliang-tomb-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-chen-youliang-tomb-2024"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hankou-xinhua-daily-office",
+  "slug": "hankou-xinhua-daily-office",
+  "name": "新华日报社旧址",
+  "aliases": ["汉口新华日报社", "大陆里新华日报社旧址"],
+  "summary": "汉口大陆里一组与《新华日报》创刊有关的近代住宅。",
+  "description": "湖北日报报道记载，大陆里的六栋房屋曾供编辑、印刷及人员住宿。市政府文保范围列明房屋地址。",
+  "category": "architecture",
+  "districts": ["江汉区"],
+  "address": "武汉市江汉区民意一路大陆里 4 至 9 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1938
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hankou-xinhua-daily-office-first-issue",
+    "hankou-xinhua-daily-office-heritage-2025"
+  ],
+  "mediaIds": [
+    "hankou-xinhua-daily-first-issue-archive",
+    "hankou-xinhua-daily-office-exterior-archive"
+  ],
+  "sourceIds": [
+    "hubei-daily-wuhan-xinhua-office",
+    "wuhan-heritage-boundaries-2025",
+    "hubei-ninth-heritage-architecture"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1938 年"
+}

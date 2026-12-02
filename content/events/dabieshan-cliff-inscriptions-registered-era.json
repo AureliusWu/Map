@@ -1,0 +1,14 @@
+{
+  "id": "dabieshan-cliff-inscriptions-registered-era",
+  "placeId": "dabieshan-cliff-inscriptions",
+  "title": "大别山摩崖名录纪年",
+  "description": "汉阳区第四次全国文物普查所列的石刻年代。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1812
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-cultural-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "hubei-provincial-museum",
+  "slug": "hubei-provincial-museum",
+  "name": "湖北省博物馆",
+  "aliases": ["湖北省博", "省博物馆"],
+  "summary": "武昌东湖路的省级综合博物馆。",
+  "description": "馆方记载 1953 年设立建馆筹备处。有关迁入东湖馆址的年份，馆方大事记记为 1956 年，馆方沿革记为 1959 年，武昌区资料区分 1956 年迁水果湖与 1960 年迁东湖。",
+  "category": "museum",
+  "districts": ["武昌区"],
+  "address": "武汉市武昌区东湖路 160 号",
+  "existence": {
+    "precision": "range",
+    "startYear": 1956,
+    "endYear": 1960
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hubei-provincial-museum-preparatory-office",
+    "hubei-provincial-museum-moved-to-east-lake"
+  ],
+  "mediaIds": ["hubei-provincial-museum-south-2025"],
+  "sourceIds": [
+    "hubei-museum-chronicle",
+    "hubei-museum-relocation-accounts",
+    "wuchang-hubei-museum-site-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "20 世纪 50 年代至 1960 年的馆址沿革"
+}

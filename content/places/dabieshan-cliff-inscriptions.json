@@ -1,0 +1,22 @@
+{
+  "id": "dabieshan-cliff-inscriptions",
+  "slug": "dabieshan-cliff-inscriptions",
+  "name": "汉阳大别山摩崖",
+  "aliases": ["大别山摩崖", "汉阳龟山摩崖"],
+  "summary": "龟山北部的清代摩崖石刻。",
+  "description": "汉阳区第四次全国文物普查将这处摩崖石刻登记为清嘉庆十七年（1812 年）。石刻位于龟山北部。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区晴川街道龟山北部",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1812
+  },
+  "historicalNames": [],
+  "eventIds": ["dabieshan-cliff-inscriptions-registered-era"],
+  "mediaIds": ["dabieshan-cliff-inscriptions-2021"],
+  "sourceIds": ["hanyang-cultural-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清（1812 年）"
+}

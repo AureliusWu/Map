@@ -1,0 +1,24 @@
+{
+  "id": "tanhualin-swedish-mission-2013",
+  "placeId": "tanhualin-swedish-mission",
+  "type": "image",
+  "title": "2013 年昙华林瑞典教区旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2013
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/%E7%91%9E%E5%85%B8%E6%95%99%E5%8C%BA%E6%97%A7%E5%9D%80.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E7%91%9E%E5%85%B8%E6%95%99%E5%8C%BA%E6%97%A7%E5%9D%80.jpg",
+  "author": "Towerman",
+  "rightsHolder": "Towerman",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Towerman",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/tanhualin-swedish-mission-2013.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 956,
+  "height": 1280,
+  "sourceIds": ["commons-tanhualin-swedish-mission-2013"]
+}

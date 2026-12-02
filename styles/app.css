@@ -742,7 +742,7 @@ button {
 
 .directory-filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: 0.7rem;
   margin-top: 0.75rem;
 }

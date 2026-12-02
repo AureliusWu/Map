@@ -1,0 +1,28 @@
+{
+  "id": "hankou-banque-de-lindochine",
+  "slug": "hankou-banque-de-lindochine",
+  "name": "东方汇理银行汉口支行旧址",
+  "aliases": ["汉口东方汇理银行"],
+  "summary": "汉口沿江大道的近代银行建筑，江汉关博物馆保存有历史照片。",
+  "description": "第九批省级文物保护单位名录记载年代为 1901 年。江汉关博物馆的老武汉影像展第 10 幅对应沿江大道 171 号。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "address": "武汉市江岸区沿江大道 171 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1901
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-banque-de-lindochine-heritage-2025"],
+  "mediaIds": [
+    "hankou-banque-de-lindochine-2024",
+    "hankou-banque-de-lindochine-museum-archive"
+  ],
+  "sourceIds": [
+    "hubei-ninth-heritage-architecture",
+    "jianghan-customs-museum-wuhan-2021-photo-exhibition"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1901 年"
+}

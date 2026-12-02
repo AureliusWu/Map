@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { readCityPackage } from "../scripts/content-io";
 
 test.use({ baseURL: "http://127.0.0.1:4174" });
 
 const sdkUrl = /^https:\/\/webapi\.amap\.com\/maps\?/;
+const placeCount = readCityPackage(process.cwd()).content.places.length;
 const mockSdk = `
   window.AMap = {
     Map: class {
@@ -87,7 +89,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
   await expect(page.locator(".map-place-summary")).toContainText("参考点");
-  await expect(page.getByText("已定位 14 / 100 处")).toBeVisible();
+  await expect(page.getByText(`已定位 14 / ${placeCount} 处`)).toBeVisible();
   await page.getByRole("button", { name: "回到全部点位" }).click();
   await expect(map).toHaveAttribute("data-camera", "all");
   await expect(page).not.toHaveURL(/pin=/);
@@ -137,7 +139,7 @@ test("点位分批加载时可提前选中并保留视图", async ({ page }) => 
   await expect(map).toHaveAttribute("data-camera", "17");
   await page.clock.runFor(7_000);
   await expect(
-    page.getByText("已定位 14 / 100 处", { exact: true }),
+    page.getByText(`已定位 14 / ${placeCount} 处`, { exact: true }),
   ).toBeVisible();
   await expect(pin).toBeFocused();
   await expect(map).toHaveAttribute("data-camera", "17");

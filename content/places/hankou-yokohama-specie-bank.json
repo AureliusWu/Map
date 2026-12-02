@@ -1,0 +1,28 @@
+{
+  "id": "hankou-yokohama-specie-bank",
+  "slug": "hankou-yokohama-specie-bank",
+  "name": "横滨正金银行旧址",
+  "aliases": ["横滨正金银行汉口支行"],
+  "summary": "南京路临江一端的近代银行大楼。",
+  "description": "江汉关博物馆的展览资料记载，横滨正金银行旧址于 1921 年建成。市发改委修缮备案将地址登记为南京路 2 号。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "address": "武汉市江岸区南京路 2 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1921
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-yokohama-specie-bank-completed"],
+  "mediaIds": [
+    "hankou-yokohama-specie-bank-2012",
+    "hankou-yokohama-specie-bank-museum-archive"
+  ],
+  "sourceIds": [
+    "jianghan-customs-museum-wuhan-2021-photo-exhibition",
+    "wuhan-yokohama-bank-repair"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1921 年"
+}

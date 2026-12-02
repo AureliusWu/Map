@@ -1,0 +1,14 @@
+{
+  "id": "shamaoshan-site-heritage-1983",
+  "placeId": "shamaoshan-site",
+  "title": "列为武汉市文物保护单位",
+  "description": "武汉经开区公布的地方史资料记载了市级保护年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1983
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-hannan-shamaoshan-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

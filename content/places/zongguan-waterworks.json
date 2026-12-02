@@ -1,0 +1,22 @@
+{
+  "id": "zongguan-waterworks",
+  "slug": "zongguan-waterworks",
+  "name": "既济水电公司宗关水厂旧址",
+  "aliases": ["宗关水厂", "既济水电公司水厂"],
+  "summary": "汉口近代供水的厂区旧址，与汉口水塔配套运行。",
+  "description": "硚口区文保名录登记年代为 1908 年。武汉市水务局记载水厂于 1909 年 9 月 4 日正式通水。",
+  "category": "infrastructure",
+  "districts": ["硚口区"],
+  "address": "武汉市硚口区宗关街道水厂一路 5 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1908
+  },
+  "historicalNames": [],
+  "eventIds": ["zongguan-waterworks-opened"],
+  "mediaIds": ["zongguan-waterworks-early-archive"],
+  "sourceIds": ["qiaokou-heritage-zongguan", "wuhan-zongguan-water-1909"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1908 年"
+}

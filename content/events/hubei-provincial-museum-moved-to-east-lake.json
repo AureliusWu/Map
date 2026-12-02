@@ -1,0 +1,19 @@
+{
+  "id": "hubei-provincial-museum-moved-to-east-lake",
+  "placeId": "hubei-provincial-museum",
+  "title": "迁入东湖馆址的不同年代记载",
+  "description": "馆方大事记记为 1956 年秋，馆方沿革记为 1959 年春。武昌区资料记载 1956 年迁至水果湖，1960 年迁至东湖。时间范围表示来源记载的上下限。",
+  "time": {
+    "precision": "range",
+    "startYear": 1956,
+    "endYear": 1960
+  },
+  "category": "relocation",
+  "sourceIds": [
+    "hubei-museum-chronicle",
+    "hubei-museum-relocation-accounts",
+    "wuchang-hubei-museum-site-history"
+  ],
+  "verificationStatus": "disputed",
+  "lastVerifiedAt": "2026-12-03"
+}

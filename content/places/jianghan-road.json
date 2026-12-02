@@ -14,7 +14,11 @@
   "historicalNames": [],
   "eventIds": ["jianghan-road-opening"],
   "mediaIds": ["jianghan-road-2008"],
-  "sourceIds": ["wuhan-jianghan-road-assessment"],
+  "sourceIds": [
+    "wuhan-jianghan-road-assessment",
+    "wuhan-jianghan-road-governance"
+  ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-03",
+  "districts": ["江汉区", "江岸区"]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "chen-youliang-tomb",
+  "slug": "chen-youliang-tomb",
+  "name": "陈友谅墓",
+  "aliases": ["陈友谅陵墓"],
+  "summary": "武昌首义片区内的纪念性墓址。",
+  "description": "武昌区不可移动文物名录第 11 项将陈友谅墓登记为元代，注明 1956 年公布为第一批湖北省文物保护单位。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "address": "武汉市武昌区首义公园路 61 号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["chen-youliang-tomb-heritage-1956"],
+  "mediaIds": ["chen-youliang-tomb-2024"],
+  "sourceIds": ["wuchang-relic-directory"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "元"
+}

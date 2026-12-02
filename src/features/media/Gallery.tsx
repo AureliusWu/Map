@@ -27,6 +27,8 @@ export default function Gallery({
   const district = repository
     .listDistricts()
     .find((value) => value === params.get("district"));
+  const districtGroups = repository.listDistrictGroups();
+  const group = districtGroups.find(({ id }) => id === params.get("town"));
   const kind = kinds.find(({ id }) => id === params.get("kind"))?.id ?? "";
   const images = repository.listImages();
   const decades = [
@@ -41,6 +43,8 @@ export default function Gallery({
     const hasPhoto = Boolean(image.reuseAllowed && image.localPath);
     return (
       (!district || place.districts?.includes(district)) &&
+      (!group ||
+        repository.listPlaceGroups(place).some(({ id }) => id === group.id)) &&
       (decade === undefined || evidenceDecade(image.time).includes(decade)) &&
       (!kind || (kind === "photos" ? hasPhoto : !hasPhoto)) &&
       (matchingPlaces.has(place.id) ||
@@ -55,7 +59,7 @@ export default function Gallery({
   }
 
   function changeFilter(
-    name: "q" | "district" | "decade" | "kind",
+    name: "q" | "district" | "town" | "decade" | "kind",
     value: string,
   ) {
     const next = new URLSearchParams(latestFilters.current);
@@ -120,6 +124,22 @@ export default function Gallery({
               ))}
             </select>
           </label>
+          {districtGroups.length > 0 && (
+            <label>
+              档案分区
+              <select
+                value={group?.id ?? ""}
+                onChange={(event) => changeFilter("town", event.target.value)}
+              >
+                <option value="">全部分区</option>
+                {districtGroups.map(({ id, name }) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label>
             所在区
             <select

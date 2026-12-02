@@ -1,0 +1,23 @@
+{
+  "id": "qingshan-red-house-neighborhood",
+  "slug": "qingshan-red-house-neighborhood",
+  "name": "青山红房子片区",
+  "aliases": ["红钢城红房子", "红钢城八九街坊"],
+  "summary": "红钢城的红砖居住街坊，留存武钢职工住宅的城市记忆。",
+  "description": "青山区资料将片区建设追溯至 20 世纪 50 年代。市住更局答复记载，青山八街坊于 2006 年列入第三批武汉市优秀历史建筑二级保护范围。",
+  "category": "district",
+  "districts": ["青山区"],
+  "address": "武汉市青山区红钢城 8、9 街坊",
+  "existence": {
+    "precision": "range",
+    "startYear": 1950,
+    "endYear": 1959
+  },
+  "historicalNames": [],
+  "eventIds": ["qingshan-red-house-neighborhood-eighth-block-protection"],
+  "mediaIds": ["qingshan-red-house-neighborhood-2021-archive"],
+  "sourceIds": ["qingshan-red-house-history", "wuhan-red-house-conservation"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "20 世纪 50 年代"
+}

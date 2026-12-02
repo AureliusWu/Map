@@ -11,6 +11,10 @@
 
 内容校验检查实体的 ID 和交叉引用。地点里的行政区须在城市资料中登记。年份按原证据的精度记录。媒体编目中的 `reuseAllowed`、`licenseUrl`、`attribution` 与 `referenceUrl` 指明各条影像的重用状态。
 
+`city.districtGroups` 可选。每个分区以 `id`、`name` 和 `districts` 登记，可用于地点档案和影像馆的 `town` 筛选。行政区须已登记，且最多分配给一个分区。跨区地点按其涉及的行政区进入相应分区。
+
+武汉以汉口、武昌、汉阳为三个档案浏览方向，分别纳入周边行政区。地点的行政区以各自档案记录为准，三镇名称用于按片区查阅。三镇地理背景见[武汉市地方志工作办公室《武汉市情》](https://dfz.wuhan.gov.cn/sqgk/whsq/)。
+
 ## 用一座城市的资料构建
 
 1. 先运行 `npm run build`，然后将导出的 `dist/data/wuhan.json` 解包到新目录。

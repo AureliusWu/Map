@@ -1,0 +1,14 @@
+{
+  "id": "zongguan-waterworks-opened",
+  "placeId": "zongguan-waterworks",
+  "title": "宗关水厂正式通水",
+  "description": "武汉市水务局记载既济水电公司宗关水厂于 9 月 4 日通水。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1909
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-zongguan-water-1909"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

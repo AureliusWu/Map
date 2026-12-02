@@ -1,0 +1,14 @@
+{
+  "id": "xiang-jingyu-tomb-registered-era",
+  "placeId": "xiang-jingyu-tomb",
+  "title": "向警予烈士墓文物名录纪年",
+  "description": "此为文物名录登记的纪念年代。现址位置见汉阳区文物名录。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1928
+  },
+  "category": "protection",
+  "sourceIds": ["hanyang-xiang-jingyu-directory"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

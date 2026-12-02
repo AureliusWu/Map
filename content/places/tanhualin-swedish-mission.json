@@ -1,0 +1,22 @@
+{
+  "id": "tanhualin-swedish-mission",
+  "slug": "tanhualin-swedish-mission",
+  "name": "瑞典教区旧址",
+  "aliases": ["昙华林瑞典教区"],
+  "summary": "昙华林街区内的近代建筑旧址。",
+  "description": "市政府公布的第二批优秀历史建筑保护名录将瑞典教区旧址登记在昙华林 92 至 108 号，记载年代为 1890 年。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "address": "武汉市武昌区昙华林 92 至 108 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1890
+  },
+  "historicalNames": [],
+  "eventIds": ["tanhualin-swedish-mission-recorded-era"],
+  "mediaIds": ["tanhualin-swedish-mission-2013"],
+  "sourceIds": ["wuhan-second-historic-buildings-swedish"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1890 年"
+}

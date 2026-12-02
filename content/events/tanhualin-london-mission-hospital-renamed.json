@@ -1,0 +1,14 @@
+{
+  "id": "tanhualin-london-mission-hospital-renamed",
+  "placeId": "tanhualin-london-mission-hospital",
+  "title": "定名仁济医院",
+  "description": "湖北日报记载昙华林诊所定名为仁济医院。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1883
+  },
+  "category": "renaming",
+  "sourceIds": ["hubei-daily-renji-hospital-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

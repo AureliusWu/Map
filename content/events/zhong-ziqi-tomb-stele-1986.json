@@ -1,0 +1,14 @@
+{
+  "id": "zhong-ziqi-tomb-stele-1986",
+  "placeId": "zhong-ziqi-tomb",
+  "title": "汉阳县政府立碑",
+  "description": "蔡甸区碑刻拓片报道确认这通石碑立于 1986 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1986
+  },
+  "category": "construction",
+  "sourceIds": ["caidian-zhong-ziqi-inscription"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

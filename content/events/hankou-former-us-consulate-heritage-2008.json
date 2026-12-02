@@ -1,0 +1,14 @@
+{
+  "id": "hankou-former-us-consulate-heritage-2008",
+  "placeId": "hankou-former-us-consulate",
+  "title": "列为湖北省文物保护单位",
+  "description": "江岸区文保名录保留该建筑列入省级保护的年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2008
+  },
+  "category": "protection",
+  "sourceIds": ["jiangan-listed-cultural-relics"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

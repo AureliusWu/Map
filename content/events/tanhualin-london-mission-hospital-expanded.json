@@ -1,0 +1,14 @@
+{
+  "id": "tanhualin-london-mission-hospital-expanded",
+  "placeId": "tanhualin-london-mission-hospital",
+  "title": "仁济医院扩建",
+  "description": "湖北日报记载医院扩建于 1895 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1895
+  },
+  "category": "construction",
+  "sourceIds": ["hubei-daily-renji-hospital-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

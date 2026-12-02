@@ -34,12 +34,14 @@ type PlaceFilters = {
   category?: Place["category"];
   decade?: DecadeFilter;
   district?: string;
+  districtGroup?: string;
   withImages?: boolean;
 };
 
 export function createRepository(
   content: Content,
   cityDistricts: readonly string[] = districtSchema.options,
+  districtGroups: NonNullable<City["districtGroups"]> = [],
 ) {
   const places = [...content.places].sort((a, b) =>
     a.slug.localeCompare(b.slug),
@@ -50,6 +52,20 @@ export function createRepository(
   const events = indexById(content.events);
   const stories = new Map(content.stories.map((story) => [story.slug, story]));
   const media = indexById(content.media);
+  const groupsByDistrict = new Map(
+    districtGroups.flatMap((group) =>
+      group.districts.map((district) => [district, group] as const),
+    ),
+  );
+  function listPlaceGroups(place: Place) {
+    return [
+      ...new Set(
+        (place.districts ?? []).map((district) =>
+          groupsByDistrict.get(district),
+        ),
+      ),
+    ].filter((group) => group !== undefined);
+  }
   const searchIndex = places.map((place) => {
     const relatedEvents = resolveIds(events, place.eventIds);
     const placeMedia = resolveIds(media, place.mediaIds);
@@ -64,6 +80,7 @@ export function createRepository(
       hasImages: placeMedia.some(
         (entry) => entry.reuseAllowed && entry.localPath,
       ),
+      districtGroups: listPlaceGroups(place).map(({ id }) => id),
       place,
       terms: [
         place.name,
@@ -94,6 +111,8 @@ export function createRepository(
     }),
     listDistricts: () =>
       cityDistricts.filter((district) => districts.has(district)),
+    listDistrictGroups: () => districtGroups,
+    listPlaceGroups,
     listDecades: (): readonly number[] => decades,
     hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,
@@ -109,7 +128,7 @@ export function createRepository(
       const normalized = normalize(query);
       const tokens = query.normalize("NFKC").trim().split(/\s+/).map(normalize);
       return searchIndex
-        .filter(({ place, terms, decades, hasImages }) => {
+        .filter(({ place, terms, decades, districtGroups, hasImages }) => {
           const categoryMatches =
             !filters.category || filters.category === place.category;
           const dateMatches =
@@ -123,6 +142,8 @@ export function createRepository(
             categoryMatches &&
             (!filters.district ||
               place.districts?.includes(filters.district)) &&
+            (!filters.districtGroup ||
+              districtGroups.includes(filters.districtGroup)) &&
             dateMatches &&
             (!filters.withImages || hasImages) &&
             (contains(normalized) || tokens.every(contains))

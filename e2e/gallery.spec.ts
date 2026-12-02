@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readCityPackage } from "../scripts/content-io";
 import { validateCityPackage } from "../src/data/validate";
 
 test("手机浏览影像馆、查原图并保持拍摄年代筛选", async ({ page }) => {
@@ -53,13 +54,30 @@ test("城市资料包可从站点下载并跨引用校验", async ({ page, reque
   expect(response.headers()["content-type"]).toContain("application/json");
   const pack = validateCityPackage(await response.json());
   expect(pack.city.id).toBe("wuhan");
-  expect(pack.content.places).toHaveLength(100);
+  const expected = readCityPackage(process.cwd());
+  expect(pack.content.places).toHaveLength(expected.content.places.length);
+  expect(pack.city.districtGroups).toEqual(expected.city.districtGroups);
   expect(
     pack.content.media.some(
       ({ id, reuseAllowed, localPath }) =>
         id === "dazhimen-station-1911-archive" && !reuseAllowed && !localPath,
     ),
   ).toBe(true);
+});
+
+test("影像馆按三镇和所在区过滤并保留返回条件", async ({ page }) => {
+  await page.goto("/images?kind=photos&town=hanyang");
+  const search = page.getByLabel("搜索影像");
+  await search.fill("钟子期墓");
+  await page.getByLabel("所在区").selectOption("蔡甸区");
+  await expect(page.getByRole("status")).toHaveText("1 条影像");
+  await page.getByRole("link", { name: "钟子期墓档案" }).click();
+  await page.getByRole("link", { name: "返回影像馆" }).click();
+  await expect(page.getByLabel("档案分区")).toHaveValue("hanyang");
+  await expect(search).toHaveValue("钟子期墓");
+  await expect(page.getByLabel("所在区")).toHaveValue("蔡甸区");
+  await page.getByLabel("档案分区").selectOption("wuchang");
+  await expect(page.getByText("没有匹配的影像")).toBeVisible();
 });
 
 test("快速切换影像类型和年代会保留两项操作", async ({ page }) => {

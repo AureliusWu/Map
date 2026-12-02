@@ -145,6 +145,7 @@ export default function PlaceDetail({
   }
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
+  const districtGroups = repository.listPlaceGroups(place);
   const sources = repository.listSources([
     ...new Set([
       ...place.sourceIds,
@@ -221,6 +222,12 @@ export default function PlaceDetail({
             <p>{place.description}</p>
             {(place.districts || place.recordedPeriod) && (
               <dl className="historical-names">
+                {districtGroups.length > 0 && (
+                  <div>
+                    <dt>档案分区</dt>
+                    <dd>{districtGroups.map(({ name }) => name).join("、")}</dd>
+                  </div>
+                )}
                 {place.districts && (
                   <div>
                     <dt>所在区</dt>

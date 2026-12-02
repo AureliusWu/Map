@@ -1,0 +1,25 @@
+{
+  "id": "hanyang-ironworks-ore-wharf",
+  "slug": "hanyang-ironworks-ore-wharf",
+  "name": "汉阳铁厂矿砂码头旧址",
+  "aliases": ["汉阳铁厂码头"],
+  "summary": "晴川一侧与汉阳铁厂原料转运有关的工业遗存。",
+  "description": "汉阳区文物普查将矿砂码头登记为清光绪十八年（1892 年）。武汉市政府的保护范围通知以保存的码头遗址为保护对象。",
+  "category": "infrastructure",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区晴川街道洗马长街北段江边",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1892
+  },
+  "historicalNames": [],
+  "eventIds": ["hanyang-ironworks-ore-wharf-registered-era"],
+  "mediaIds": ["hanyang-ironworks-from-yangtze-1911-archive"],
+  "sourceIds": [
+    "hanyang-cultural-heritage-survey",
+    "wuhan-hanyang-mineral-wharf-protection"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清（1892 年）"
+}

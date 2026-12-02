@@ -1,0 +1,28 @@
+{
+  "id": "shamaoshan-site",
+  "slug": "shamaoshan-site",
+  "name": "纱帽山遗址",
+  "aliases": ["汉南纱帽山遗址"],
+  "summary": "汉南长江岸边的商周遗址。",
+  "description": "武汉经开区资料记载，1964 年发现遗址，1965 年发掘出土陶器、石器等遗物。第九批省级文物保护单位名录记载年代为商、周。",
+  "category": "site",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区纱帽街纱帽正街东段",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "shamaoshan-site-heritage-1983",
+    "shamaoshan-site-heritage-2025"
+  ],
+  "mediaIds": ["shamaoshan-landscape-archive"],
+  "sourceIds": [
+    "wuhan-hannan-shamaoshan-history",
+    "hubei-ninth-heritage-archaeology",
+    "wuhan-heritage-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "商、周"
+}

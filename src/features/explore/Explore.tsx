@@ -28,6 +28,8 @@ const icons = {
   site: Milestone,
 };
 
+const categories = Object.keys(categoryLabels) as Place["category"][];
+
 function PlaceCard({
   place,
   repository,
@@ -103,14 +105,35 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
   const [markerIds, setMarkerIds] = useState<string[]>([]);
-  const categories = Object.keys(categoryLabels) as Place["category"][];
-  const category = categories.find((value) => value === params.get("category"));
-  const availableDecades = repository.listDecades();
+  const rawCategory = params.get("category");
   const rawDecade = params.get("decade");
-  const decade: DecadeFilter | undefined =
-    rawDecade === "undated" && repository.hasUndatedPlaces
-      ? "undated"
-      : availableDecades.find((year) => String(year) === rawDecade);
+  const rawDistrict = params.get("district");
+  const withImages = params.get("images") === "1";
+  const { places, category, decade, district, availableDecades, districts } =
+    useMemo(() => {
+      const category = categories.find((value) => value === rawCategory);
+      const availableDecades = repository.listDecades();
+      const decade: DecadeFilter | undefined =
+        rawDecade === "undated" && repository.hasUndatedPlaces
+          ? "undated"
+          : availableDecades.find((year) => String(year) === rawDecade);
+      const districts = repository.listDistricts();
+      const district = districts.find((value) => value === rawDistrict);
+      const places = repository.searchPlaces(query, {
+        ...(district ? { district } : {}),
+        ...(category ? { category } : {}),
+        ...(decade === undefined ? {} : { decade }),
+        withImages,
+      });
+      return {
+        places,
+        category,
+        decade,
+        district,
+        availableDecades,
+        districts,
+      };
+    }, [repository, query, rawCategory, rawDecade, rawDistrict, withImages]);
   const timelineOptions: (DecadeFilter | undefined)[] = [
     undefined,
     ...availableDecades,
@@ -123,19 +146,6 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
       : decade === undefined
         ? "全部年代"
         : formatDecade(decade);
-  const districts = repository.listDistricts();
-  const district = districts.find((value) => value === params.get("district"));
-  const withImages = params.get("images") === "1";
-  const places = useMemo(
-    () =>
-      repository.searchPlaces(query, {
-        ...(district ? { district } : {}),
-        ...(category ? { category } : {}),
-        ...(decade === undefined ? {} : { decade }),
-        withImages,
-      }),
-    [repository, query, district, category, decade, withImages],
-  );
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(

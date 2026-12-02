@@ -40,9 +40,13 @@ const mockSdk = `
     },
     PlaceSearch: class {
       getDetails(id, callback) {
-        setTimeout(() => callback("complete", {
-          poiList: { pois: [{ id, location: { lng: 114, lat: 30 } }] }
-        }), 25);
+        const error = window.mockPoiError?.(id);
+        setTimeout(() => {
+          if (error) callback("error", error);
+          else callback("complete", {
+            poiList: { pois: [{ id, location: { lng: 114, lat: 30 } }] }
+          });
+        }, 25);
       }
     }
   };
@@ -64,7 +68,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.goto("/");
   const map = page.getByLabel("地点地图");
   const pin = map.getByRole("button", { name: /黎黄陂路街区.*参考点/ });
-  await expect(map.getByRole("button")).toHaveCount(14);
+  await expect(map.getByRole("button")).toHaveCount(14, { timeout: 10_000 });
   await expect(map).toHaveAttribute("data-wheel-zoom", "true");
   await expect(map).toHaveAttribute("data-touch-zoom", "true");
   await expect(map).toHaveAttribute("data-double-click-zoom", "true");
@@ -103,6 +107,34 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await expect(map.getByRole("button")).toHaveCount(14);
 });
 
+test("高德点位查询限流时错开请求并重试", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    let previousStart = -Infinity;
+    let firstRequest = true;
+    Object.assign(window, {
+      mockPoiError() {
+        const start = Date.now();
+        const limited = firstRequest || start - previousStart < 400;
+        previousStart = start;
+        firstRequest = false;
+        return limited ? "CUQPS_HAS_EXCEEDED_THE_LIMIT" : undefined;
+      },
+    });
+  });
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: mockSdk,
+    }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  await expect(map).toHaveAttribute("data-wheel-zoom", "true");
+  await page.clock.runFor(8_000);
+  await expect(map.getByRole("button")).toHaveCount(14);
+});
+
 test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => {
   await page.route(sdkUrl, (route) => route.abort());
   await page.goto("/");
@@ -130,7 +162,7 @@ test("地图加载失败后可在原页面重试", async ({ page }) => {
   await expect(page.getByText("地图暂不可用")).toBeVisible();
   await page.getByRole("button", { name: "重新加载地图" }).click();
   const pins = page.getByLabel("地点地图").getByRole("button");
-  await expect(pins).toHaveCount(14);
+  await expect(pins).toHaveCount(14, { timeout: 10_000 });
   await expect(page.getByText("地图暂不可用")).toHaveCount(0);
 });
 

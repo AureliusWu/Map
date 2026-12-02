@@ -1,0 +1,24 @@
+{
+  "id": "yue-fei-portrait-pavilion-2024",
+  "placeId": "yue-fei-portrait-pavilion",
+  "type": "image",
+  "title": "2024 年岳武穆遗像亭",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/%E5%B2%B3%E9%A3%9E%E4%BA%AD_20240608.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E5%B2%B3%E9%A3%9E%E4%BA%AD_20240608.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yue-fei-portrait-pavilion-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-yue-fei-portrait-pavilion-2024"]
+}

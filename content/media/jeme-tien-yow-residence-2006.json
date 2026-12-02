@@ -1,0 +1,24 @@
+{
+  "id": "jeme-tien-yow-residence-2006",
+  "placeId": "jeme-tien-yow-residence",
+  "type": "image",
+  "title": "2006 年汉口詹天佑故居",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Former_Residence_of_Jeme_Tien_Yow_%28Wuhan%2C_2006%29.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Former_Residence_of_Jeme_Tien_Yow_%28Wuhan%2C_2006%29.jpg",
+  "author": "gugganij",
+  "rightsHolder": "gugganij",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "gugganij",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/jeme-tien-yow-residence-2006.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-jeme-tien-yow-residence-2006"]
+}

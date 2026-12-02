@@ -15,7 +15,11 @@
   },
   "historicalNames": [],
   "eventIds": ["jinshui-sluice-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "jinshui-sluice-2024",
+    "jinshui-sluice-north-2024",
+    "jinshui-sluice-marker-2024"
+  ],
   "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

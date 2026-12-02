@@ -92,6 +92,9 @@
 | [2017 年中山大道民众乐园](https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E5%A4%A7%E9%81%934.jpg)                                                                                                                                                             | Wuchernchau             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2024 年徐旨乾公馆南面](https://commons.wikimedia.org/wiki/File:%E5%BE%90%E6%97%A8%E4%B9%BE%E5%85%AC%E9%A6%86%E5%8D%97_20240412.jpg)                                                                                                                                     | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2024 年顺丰茶栈旧址正面](https://commons.wikimedia.org/wiki/File:20240622_Former_Trading_Building_of_Litvinoff_%26_Co.jpg)                                                                                                                                              | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年金水闸入口与碑亭](https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B0%B4%E9%97%B8_2024031315.jpg)                                                                                                                                                            | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年金水闸北面](https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B0%B4%E9%97%B8%E5%8C%97%E9%9D%A2_20240314.jpg)                                                                                                                                                  | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年金水闸碑文](https://commons.wikimedia.org/wiki/File:%E9%87%91%E6%B0%B4%E9%97%B8%E7%A2%91_20240313.jpg)                                                                                                                                                           | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 
 ## 馆藏入口
 
@@ -114,3 +117,14 @@
 - [武昌第一纱厂钟楼老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 24 幅。1919 年是钟楼建成年份。
 - [阅马场总理铜像老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 27 幅。1931 年是铜像建立年份。
 - [国立武汉大学实验室老照片](https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml)。江汉关博物馆展览第 30 幅。画面对应今武汉大学理学院旧址。
+- [约 1912 年受损后的武昌红楼](https://hpcbristol.net/visual/JS02-125)。Stanfield 家族藏集，档号 JS02-125。
+- [约 1915 年修复后的武昌红楼](https://hpcbristol.net/visual/JS02-126)。Stanfield 家族藏集，档号 JS02-126。
+- [1956 年 3 月解放公园苏联空军志愿队烈士墓](https://www.dxh.gov.cn/YXLKG_16692/wszl/202502/P020260226545905092588.pdf#page=6)。《武汉文史资料》刊载，原摄影者未标明。
+- [1955 年黄兴拜将台旧影](https://www.chinanews.com/cul/2014/03-12/5938776.shtml)。彭年翻拍，原摄影者未标明。
+- [1938 年 3 月中华全国文艺界抗敌协会成立合影](https://wyb.chinawriter.com.cn/Pad/content/202009/02/content56186.html)。《文艺报》刊载，原摄影者未标明。
+- [下浮山湾浮山桥](https://www.whzx.gov.cn/zxzl/wsl/whwszl/202301/P020240130550439001871.pdf#page=1)。王运良摄，刊于《武汉文史资料》。
+- [武昌涂家岭莲溪寺](https://www.whcbs.com/Upload/BookReadFile/202004/374488c7148346979e2dc3d58c563eb5/OPS/chapter007.html)。刘建林摄，武汉出版社刊载。
+- [2014 年 4 月中北路武重老厂门](https://www.meipian.cn/v6fw91f)。周国献摄，胡扬刊载。
+- [武昌实验小学内的武汉中央军事政治学校旧址](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻现场报道刊载。
+- [武汉中央军事政治学校历史资料照片](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻刊载，图注未注明原摄影者。
+- [2024 年熊廷弼公园项英铜像](https://commons.wikimedia.org/wiki/File:%E9%A1%B9%E8%8B%B1%E9%93%9C%E5%83%8F_20240312_a.jpg)。Uuongkinghe 摄，Commons 页面记载摄影作品采用 CC BY-SA 4.0。

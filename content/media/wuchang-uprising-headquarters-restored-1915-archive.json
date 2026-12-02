@@ -1,0 +1,19 @@
+{
+  "id": "wuchang-uprising-headquarters-restored-1915-archive",
+  "placeId": "wuchang-uprising-headquarters",
+  "type": "image",
+  "title": "约 1915 年修复后的武昌红楼",
+  "time": {
+    "precision": "approximate",
+    "startYear": 1915
+  },
+  "originalUrl": "https://hpcbristol.net/visual/JS02-126",
+  "referenceUrl": "https://hpcbristol.net/visual/JS02-126",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "Stanfield 家族藏集，档号 JS02-126。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-js02-126"]
+}

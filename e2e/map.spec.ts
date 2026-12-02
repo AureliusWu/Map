@@ -99,11 +99,14 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   );
   await page.getByLabel("档案年代").selectOption("1920");
   const tower = map.getByRole("button", { name: "汉口水塔" });
+  await expect(tower).toHaveAttribute("aria-pressed", "false");
+  await expect(page).toHaveURL(/\?decade=1920$/);
+  await page.getByLabel("档案年代").selectOption("1930");
   await expect(tower).toHaveCount(0);
   await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
-  await expect(page).toHaveURL(/\?decade=1920$/);
+  await expect(page).toHaveURL(/\?decade=1930$/);
   const timeline = page.locator("#evidence-decade");
-  await expect(timeline).toHaveAttribute("aria-valuetext", "1920 年代");
+  await expect(timeline).toHaveAttribute("aria-valuetext", "1930 年代");
   await page.locator("#evidence-decade").focus();
   await page.keyboard.press("Home");
   await expect(page.getByLabel("档案年代")).toHaveValue("");

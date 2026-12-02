@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["wuhan-central-military-school-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "wuhan-central-military-school-campus-archive",
+    "wuhan-central-military-school-historical-photo-archive"
+  ],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

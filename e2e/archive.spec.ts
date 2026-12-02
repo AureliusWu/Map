@@ -222,7 +222,8 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/decade=1920/);
   await category.selectOption("infrastructure");
-  await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
+  await expect(page.getByRole("link", { name: "汉口水塔" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "江汉关博物馆" })).toHaveCount(0);
   await page.reload();
   await expect(category).toHaveValue("infrastructure");
   await category.selectOption("museum");

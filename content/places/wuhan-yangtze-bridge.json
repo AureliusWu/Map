@@ -17,7 +17,11 @@
     "wuhan-yangtze-bridge-opened",
     "wuhan-yangtze-bridge-designation"
   ],
-  "mediaIds": [],
+  "mediaIds": [
+    "yangtze-bridge-2007",
+    "yangtze-bridge-2023",
+    "yangtze-bridge-1957-archive"
+  ],
   "sourceIds": [
     "hubei-national-heritage-register",
     "wuhan-yellow-crane-park-office",

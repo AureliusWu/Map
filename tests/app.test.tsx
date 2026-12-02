@@ -24,6 +24,7 @@ describe("档案页面", () => {
       <MemoryRouter initialEntries={["/?q=黎黄陂路"]}>
         <Link to="/?q=黎黄陂路&pin=lihuangpi-road">切换定位</Link>
         <Link to="/?q=汉口水塔">切换查询</Link>
+        <Link to="/?q=汉口水塔&images=1">切换影像筛选</Link>
         <Explore repository={repository} />
       </MemoryRouter>,
     );
@@ -39,6 +40,9 @@ describe("档案页面", () => {
         name: "汉口水塔",
       }),
     ).toBeVisible();
+    await user.click(screen.getByRole("link", { name: "切换影像筛选" }));
+    expect(search).toHaveBeenCalledTimes(before + 2);
+    expect(search).toHaveBeenLastCalledWith("汉口水塔", { withImages: true });
   });
 
   it("无地图服务时提供全部地点档案链接", async () => {
@@ -123,6 +127,30 @@ describe("地图适配器", () => {
     expect(createMapAdapter({ serviceHost: "/_AMapService" })).toEqual({
       mode: "list-only",
     });
+  });
+
+  it("临时直连仅在挂载时设置安全验证参数", async () => {
+    const adapter = createMapAdapter({
+      webKey: "test",
+      securityJsCode: "test-only",
+    });
+    if (adapter.mode !== "map") throw new Error("地图未启用");
+    expect(document.querySelector("script[src*='webapi.amap.com']")).toBeNull();
+    const pending = adapter.mount(
+      document.createElement("div"),
+      () => {},
+      new AbortController().signal,
+    );
+    expect(window._AMapSecurityConfig).toEqual({
+      securityJsCode: "test-only",
+    });
+    const script = document.querySelector<HTMLScriptElement>(
+      "script[src*='webapi.amap.com']",
+    );
+    expect(script).not.toBeNull();
+    script?.dispatchEvent(new Event("error"));
+    await expect(pending).rejects.toThrow("地图脚本加载失败");
+    delete window._AMapSecurityConfig;
   });
 
   it("启用配置后仅在挂载地图时加载 SDK", () => {

@@ -1,0 +1,19 @@
+{
+  "id": "yangtze-bridge-1957-archive",
+  "placeId": "wuhan-yangtze-bridge",
+  "type": "image",
+  "title": "武汉长江大桥通车",
+  "time": {
+    "precision": "exact",
+    "startYear": 1957
+  },
+  "originalUrl": "https://www.jjckb.cn/2019-09/30/c_138436469.htm",
+  "referenceUrl": "https://www.jjckb.cn/2019-09/30/c_138436469.htm",
+  "author": "于澄建",
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "新华社记者于澄建摄",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["xinhua-yu-chengjian-yangtze-bridge-1957"]
+}

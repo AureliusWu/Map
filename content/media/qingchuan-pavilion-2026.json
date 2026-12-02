@@ -1,0 +1,24 @@
+{
+  "id": "qingchuan-pavilion-2026",
+  "placeId": "qingchuan-pavilion",
+  "type": "image",
+  "title": "2026 年晴川阁正面的匾额与檐部",
+  "time": {
+    "precision": "exact",
+    "startYear": 2026
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/%E6%99%B4%E5%B7%9D%E9%98%81_20260920.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%99%B4%E5%B7%9D%E9%98%81_20260920.jpg",
+  "author": "Huangchinhsu",
+  "rightsHolder": "Huangchinhsu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Huangchinhsu",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/qingchuan-pavilion-2026.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-qingchuan-pavilion-2026"]
+}

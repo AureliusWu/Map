@@ -10,8 +10,11 @@ test("编辑台可新增来源和事件，刷新后仍可审计及导出", async
   await page.goto(editor);
   const records = page.getByRole("region", { name: "档案记录" });
   await expect(page.getByRole("heading", { name: "内容编辑台" })).toBeVisible();
+  const initialResponse = await request.get(`${editor}/api/export`);
+  expect(initialResponse.ok()).toBe(true);
+  const initialContent: Content = await initialResponse.json();
   await expect(page.getByRole("link", { name: "查看来源与许可" })).toHaveCount(
-    8,
+    initialContent.media.length,
   );
 
   await page.getByLabel("记录类型").selectOption("sources");

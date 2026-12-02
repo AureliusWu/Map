@@ -8,7 +8,11 @@ type Comparison = ReturnType<PlaceRepository["readComparisons"]>[number];
 function Photo({ entry }: { entry: Media }) {
   return (
     <img
-      src={entry.localPath}
+      src={
+        entry.localPath
+          ? `${import.meta.env.BASE_URL}${entry.localPath.replace(/^\//, "")}`
+          : undefined
+      }
       alt={entry.title}
       width={entry.width}
       height={entry.height}

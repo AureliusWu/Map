@@ -6,7 +6,16 @@ const sdkUrl = /^https:\/\/webapi\.amap\.com\/maps\?/;
 const mockSdk = `
   window.AMap = {
     Map: class {
-      constructor(host) { this.host = host; }
+      constructor(host, options) {
+        this.host = host;
+        this.zoom = options.zoom;
+        host.dataset.wheelZoom = String(options.scrollWheel);
+        host.dataset.touchZoom = String(options.touchZoom);
+        host.dataset.doubleClickZoom = String(options.doubleClickZoom);
+      }
+      addControl(control) {
+        this.host.dataset.controls = (this.host.dataset.controls || "") + control.name + ",";
+      }
       on(event, callback) {
         if (event === "complete") queueMicrotask(callback);
       }
@@ -18,9 +27,13 @@ const mockSdk = `
         for (const marker of markers) marker.content.remove();
       }
       destroy() { this.host.replaceChildren(); }
+      getZoom() { return this.zoom; }
       setFitView() { this.host.dataset.camera = "all"; }
       setZoomAndCenter(zoom) { this.host.dataset.camera = String(zoom); }
     },
+    ToolBar: class { name = "toolbar"; },
+    Scale: class { name = "scale"; },
+    MapType: class { name = "maptype"; },
     Marker: class {
       constructor({ content }) { this.content = content; }
       setzIndex() {}
@@ -40,7 +53,9 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.route(sdkUrl, async (route) => {
     const query = new URL(route.request().url()).searchParams;
     expect(query.get("key")).toBe("chronomap-e2e");
-    expect(query.get("plugin")).toBe("AMap.PlaceSearch");
+    expect(query.get("plugin")).toBe(
+      "AMap.PlaceSearch,AMap.ToolBar,AMap.Scale,AMap.MapType",
+    );
     await route.fulfill({
       contentType: "application/javascript",
       body: mockSdk,
@@ -50,6 +65,10 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   const map = page.getByLabel("地点地图");
   const pin = map.getByRole("button", { name: /黎黄陂路街区.*参考点/ });
   await expect(map.getByRole("button")).toHaveCount(3);
+  await expect(map).toHaveAttribute("data-wheel-zoom", "true");
+  await expect(map).toHaveAttribute("data-touch-zoom", "true");
+  await expect(map).toHaveAttribute("data-double-click-zoom", "true");
+  await expect(map).toHaveAttribute("data-controls", "toolbar,scale,maptype,");
   await pin.click();
   await expect(pin).toHaveAttribute("aria-pressed", "true");
   await expect(
@@ -60,6 +79,10 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     page.getByRole("link", { name: "查看档案 · 黎黄陂路街区" }),
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
+  await expect(page.getByText("已定位 3 / 100 处")).toBeVisible();
+  await page.getByRole("button", { name: "回到全部点位" }).click();
+  await expect(map).toHaveAttribute("data-camera", "all");
+  await expect(page).not.toHaveURL(/pin=/);
 
   await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
   await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveAttribute(

@@ -1,0 +1,24 @@
+{
+  "id": "yellow-crane-tower-2006",
+  "placeId": "yellow-crane-tower-park",
+  "type": "image",
+  "title": "2006 年黄鹤楼",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Kranichpagode.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Kranichpagode.jpg",
+  "author": "gugganij",
+  "rightsHolder": "gugganij",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "attribution": "gugganij",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yellow-crane-tower-2006.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 960,
+  "height": 1280,
+  "sourceIds": ["commons-yellow-crane-tower-2006"]
+}

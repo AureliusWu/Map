@@ -1,11 +1,12 @@
 import {
   districtSchema,
-  type District,
+  type City,
   type Event,
   type Place,
 } from "../domain/schema";
 import { compareTime, evidenceDecade } from "../domain/time";
 import type { Content } from "./validate";
+import { createResearchData } from "./research";
 
 function normalize(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("zh-CN").replace(/\s+/g, "");
@@ -32,10 +33,14 @@ export type DecadeFilter = number | "undated";
 type PlaceFilters = {
   category?: Place["category"];
   decade?: DecadeFilter;
-  district?: District;
+  district?: string;
+  withImages?: boolean;
 };
 
-export function createRepository(content: Content) {
+export function createRepository(
+  content: Content,
+  cityDistricts: readonly string[] = districtSchema.options,
+) {
   const places = [...content.places].sort((a, b) =>
     a.slug.localeCompare(b.slug),
   );
@@ -47,13 +52,17 @@ export function createRepository(content: Content) {
   const media = indexById(content.media);
   const searchIndex = places.map((place) => {
     const relatedEvents = resolveIds(events, place.eventIds);
+    const placeMedia = resolveIds(media, place.mediaIds);
     return {
       decades: new Set(
         [
           ...(place.recordedPeriod ? [place.existence] : []),
           ...relatedEvents.map(({ time }) => time),
-          ...resolveIds(media, place.mediaIds).map(({ time }) => time),
+          ...placeMedia.map(({ time }) => time),
         ].flatMap(evidenceDecade),
+      ),
+      hasImages: placeMedia.some(
+        (entry) => entry.reuseAllowed && entry.localPath,
       ),
       place,
       terms: [
@@ -76,6 +85,7 @@ export function createRepository(content: Content) {
   );
 
   return {
+    readResearchData: (city: City) => createResearchData(city, content),
     listStories: () => [...stories.values()],
     findStoryBySlug: (slug: string) => stories.get(slug),
     readStoryStep: (step: Content["stories"][number]["steps"][number]) => ({
@@ -83,16 +93,23 @@ export function createRepository(content: Content) {
       events: resolveIds(events, step.eventIds),
     }),
     listDistricts: () =>
-      districtSchema.options.filter((district) => districts.has(district)),
+      cityDistricts.filter((district) => districts.has(district)),
     listDecades: (): readonly number[] => decades,
     hasUndatedPlaces,
     listPlaces: (): readonly Place[] => places,
+    listImages: () =>
+      [...content.media]
+        .sort((first, second) => compareTime(first.time, second.time))
+        .map((image) => ({
+          image,
+          place: resolveId(placesById, image.placeId),
+        })),
     findPlaceBySlug: (slug: string) => slugs.get(slug),
     searchPlaces(query: string, filters: PlaceFilters = {}): readonly Place[] {
       const normalized = normalize(query);
       const tokens = query.normalize("NFKC").trim().split(/\s+/).map(normalize);
       return searchIndex
-        .filter(({ place, terms, decades }) => {
+        .filter(({ place, terms, decades, hasImages }) => {
           const categoryMatches =
             !filters.category || filters.category === place.category;
           const dateMatches =
@@ -107,6 +124,7 @@ export function createRepository(content: Content) {
             (!filters.district ||
               place.districts?.includes(filters.district)) &&
             dateMatches &&
+            (!filters.withImages || hasImages) &&
             (contains(normalized) || tokens.every(contains))
           );
         })

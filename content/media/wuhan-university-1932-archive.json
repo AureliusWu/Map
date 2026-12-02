@@ -1,0 +1,19 @@
+{
+  "id": "wuhan-university-1932-archive",
+  "placeId": "wuhan-university-early-buildings",
+  "type": "image",
+  "title": "1932 年 3 月的武汉大学珞珈山校区",
+  "time": {
+    "precision": "exact",
+    "startYear": 1932
+  },
+  "originalUrl": "https://news.whu.edu.cn/info/1007/66879.htm",
+  "referenceUrl": "https://news.whu.edu.cn/info/1007/66879.htm",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "武汉大学档案馆供图",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["whu-archive-luojiashan-1932"]
+}

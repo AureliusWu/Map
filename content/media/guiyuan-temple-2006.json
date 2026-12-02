@@ -1,0 +1,24 @@
+{
+  "id": "guiyuan-temple-2006",
+  "placeId": "guiyuan-temple",
+  "type": "image",
+  "title": "2006 年归元寺",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Guiyuan_temple_Wuhan1.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Guiyuan_temple_Wuhan1.jpg",
+  "author": "gugganij",
+  "rightsHolder": "gugganij",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "attribution": "gugganij",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/guiyuan-temple-2006.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-guiyuan-temple-2006"]
+}

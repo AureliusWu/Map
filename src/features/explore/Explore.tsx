@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { city } from "../../data/content";
 import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
 import { formatDecade, formatTime } from "../../domain/time";
@@ -108,6 +109,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const rawDecade = params.get("decade");
   const districts = repository.listDistricts();
   const rawDistrict = params.get("district");
+  const withImages = params.get("images") === "1";
   const { places, category, decade, district } = useMemo(() => {
     const category = Object.keys(categoryLabels).find(
       (value): value is Place["category"] => value === rawCategory,
@@ -123,18 +125,19 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
       ...(district ? { district } : {}),
       ...(category ? { category } : {}),
       ...(decade === undefined ? {} : { decade }),
+      withImages,
     });
     return { places, category, decade, district };
-  }, [repository, query, rawCategory, rawDistrict, rawDecade]);
+  }, [repository, query, rawCategory, rawDistrict, rawDecade, withImages]);
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(
-    query.trim() || category || district || decade !== undefined,
+    query.trim() || category || district || decade !== undefined || withImages,
   );
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "district" | "pin",
+    name: "q" | "decade" | "category" | "district" | "images" | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -161,23 +164,28 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   return (
     <div className="container explore-page">
       <PageMeta
-        title="时光地图 · 武汉城市档案"
-        description="查阅武汉的地点档案、历史时间线与来源。"
+        title={`时光地图 · ${city.name}城市档案`}
+        description={`查阅${city.name}的地点档案、历史时间线与来源。`}
       />
       <section className="hero" aria-labelledby="hero-title">
         <div className="section-kicker flex items-center gap-2">
           <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
-          武汉 · 城市档案
+          {city.name} · 城市档案
         </div>
         <h1 id="hero-title">
           从一处地点，
           <br className="mobile-break" />
           读一座城<span>。</span>
         </h1>
-        <p>循着三镇与郊区的地点档案，查阅武汉的历史时间线。</p>
-        <Link className="text-link explore-stories" to="/stories">
-          从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        <p>循着街道、建筑与旧影，查阅{city.name}的历史时间线。</p>
+        <div className="hero-actions">
+          <Link className="text-link" to="/stories">
+            从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <Link className="text-link" to="/images">
+            浏览影像馆 <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
       <div className="explore-grid">
         <section className="directory" aria-labelledby="directory-title">
@@ -259,6 +267,16 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               </select>
             </label>
           </div>
+          <label className="directory-image-filter">
+            <input
+              type="checkbox"
+              checked={withImages}
+              onChange={(event) =>
+                updateParam("images", event.target.checked ? "1" : "")
+              }
+            />
+            只看有影像的地点
+          </label>
           {places.length > 0 ? (
             <ul className="place-list">
               {places.map((place) => (
@@ -300,6 +318,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         </section>
         <MapPanel
           adapter={mapAdapter}
+          area={`${city.region} · ${city.name}`}
           places={places}
           selected={selected}
           onSelect={(id) => updateParam("pin", id ?? "")}

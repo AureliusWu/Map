@@ -6,6 +6,7 @@ import type { MapAdapter, MapSession } from "./adapter";
 
 type Props = {
   adapter: MapAdapter;
+  area: string;
   places: readonly Place[];
   selected: Place | undefined;
   onSelect: (id: string | null) => void;
@@ -14,6 +15,7 @@ type Props = {
 
 export function MapPanel({
   adapter,
+  area,
   places,
   selected,
   onSelect,
@@ -106,6 +108,24 @@ export function MapPanel({
         </div>
       )}
       {mapEnabled && !failed && session && (
+        <div className="map-actions">
+          <button
+            type="button"
+            onClick={() => {
+              onSelect(null);
+              session.resetView();
+            }}
+          >
+            回到全部点位
+          </button>
+          {markers !== null && (
+            <span role="status">
+              已定位 {markers.length} / {places.length} 处
+            </span>
+          )}
+        </div>
+      )}
+      {mapEnabled && !failed && session && (
         <div className="map-selection" aria-live="polite">
           {shown ? (
             <>
@@ -134,7 +154,7 @@ export function MapPanel({
       )}
       <div className="map-panel-footer flex justify-between gap-3">
         <span>当前范围</span>
-        <strong>湖北 · 武汉 · 汉口</strong>
+        <strong>{area}</strong>
       </div>
     </aside>
   );

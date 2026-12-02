@@ -12,8 +12,12 @@
   },
   "historicalNames": [],
   "eventIds": ["customs-house-completed", "customs-museum-opened"],
-  "mediaIds": [],
-  "sourceIds": ["wuhan-culture-jhgm", "chinanews-customs-house"],
+  "mediaIds": ["jianghan-customs-2019", "jianghan-customs-1931-archive"],
+  "sourceIds": [
+    "wuhan-culture-jhgm",
+    "chinanews-customs-house",
+    "bristol-ep01-243"
+  ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-20",
   "address": "武汉市汉口沿江大道 129 号",

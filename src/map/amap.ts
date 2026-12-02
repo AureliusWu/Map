@@ -54,14 +54,14 @@ type AmapSdk = {
 declare global {
   interface Window {
     AMap?: AmapSdk;
-    _AMapSecurityConfig?: { serviceHost: string };
+    _AMapSecurityConfig?: { serviceHost: string } | { securityJsCode: string };
     chronomapAmapReady?: () => void;
   }
 }
 
 type Config = {
   webKey: string;
-  serviceHost: string;
+  security: { serviceHost: string } | { securityJsCode: string };
   initialCenter?: Coordinate;
 };
 const waitMs = 10_000;
@@ -71,7 +71,7 @@ function loadAmap(config: Config): Promise<AmapSdk> {
   if (sdkRequest) return sdkRequest;
 
   sdkRequest = new Promise<AmapSdk>((resolve, reject) => {
-    window._AMapSecurityConfig = { serviceHost: config.serviceHost };
+    window._AMapSecurityConfig = config.security;
     const script = document.createElement("script");
     const url = new URL("https://webapi.amap.com/maps");
     url.search = new URLSearchParams({

@@ -2,6 +2,7 @@ import { List, MapPin } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
+import { categoryLabels } from "../shared/labels";
 import type { MapAdapter, MapSession } from "./adapter";
 
 type Props = {
@@ -131,6 +132,18 @@ export function MapPanel({
         <div className="map-selection" aria-live="polite">
           {shown ? (
             <>
+              <div className="map-place-summary">
+                <span>{categoryLabels[shown.category]}</span>
+                <h3>{shown.name}</h3>
+                <p>{shown.summary}</p>
+                {shown.address && <p>{shown.address}</p>}
+                <p>
+                  {shown.location?.accuracy === "exact" ||
+                  (!shown.location && shown.amapReference?.accuracy === "exact")
+                    ? "已核验地点"
+                    : "参考点 · 不代表历史边界"}
+                </p>
+              </div>
               <Link
                 to={`/place/${shown.slug}`}
                 state={{ exploreSearch: search }}

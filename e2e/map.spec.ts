@@ -79,6 +79,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     page.getByRole("link", { name: "查看档案 · 黎黄陂路街区" }),
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
+  await expect(page.locator(".map-place-summary")).toContainText("参考点");
   await expect(page.getByText("已定位 10 / 100 处")).toBeVisible();
   await page.getByRole("button", { name: "回到全部点位" }).click();
   await expect(map).toHaveAttribute("data-camera", "all");

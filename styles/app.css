@@ -1440,3 +1440,28 @@ button {
   border-radius: 4px;
   color: inherit;
 }
+
+.map-place-summary {
+  flex: 1 0 100%;
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.map-place-summary h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.map-place-summary p {
+  overflow-wrap: anywhere;
+}
+.map-place-summary > span {
+  color: #dde6d9;
+}
+@media (max-width: 730px) {
+  .map-enabled > .map-panel {
+    grid-row: 1;
+  }
+  .map-enabled .map-stage {
+    height: clamp(19rem, 48vh, 30rem);
+  }
+}

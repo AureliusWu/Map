@@ -178,7 +178,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           </Link>
         </div>
       </section>
-      <div className="explore-grid">
+      <div
+        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
+      >
         <section className="directory" aria-labelledby="directory-title">
           <div className="directory-header flex items-end justify-between gap-3">
             <h2 id="directory-title">地点档案</h2>

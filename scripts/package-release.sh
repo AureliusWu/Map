@@ -14,7 +14,7 @@ offline="ChronoMap-v$version.zip"
 pages="ChronoMap-v$version-pages.zip"
 
 test -s dist/index.html
-zip -rq "$work/$offline" dist scripts/serve-preview.mjs docs/MEDIA_CREDITS.md docs/RELEASE_CANDIDATE.md docs/DATA_PACKAGE.md docs/RESEARCH_DATA.md docs/V3_PLAN.md docs/V2_PLAN.md
+zip -rq "$work/$offline" dist scripts/serve-preview.mjs docs/MEDIA_CREDITS.md docs/RELEASE_CANDIDATE.md docs/DATA_PACKAGE.md docs/RESEARCH_DATA.md docs/V3_1_PLAN.md docs/V3_PLAN.md docs/V2_PLAN.md
 (cd dist && zip -rq "$work/$pages" .)
 unzip -tq "$work/$offline"
 unzip -tq "$work/$pages"

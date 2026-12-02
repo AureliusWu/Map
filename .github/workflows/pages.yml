@@ -44,7 +44,12 @@ jobs:
           test -s dist/404.html
           test -s dist/place/jianghan-customs-museum/index.html
           grep -q '/Map/assets/' dist/index.html
-          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > dist/deployment.json
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+          const deployment = { commit: process.env.GITHUB_SHA, version };
+          writeFileSync("dist/deployment.json", JSON.stringify(deployment) + "\n");
+          NODE
       - name: Verify map configuration in compiled assets
         id: map_config
         env:
@@ -96,19 +101,22 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           node --input-type=module <<'NODE'
+          import { readFile } from "node:fs/promises";
           import { chromium } from "playwright";
           const base = process.env.PAGE_URL.replace(/\/$/, "") + "/";
           const expected = process.env.GITHUB_SHA;
+          const { version } = JSON.parse(await readFile("package.json", "utf8"));
           let published = false;
           for (let i = 0; i < 12; i++) {
             try {
               const response = await fetch(base + "deployment.json?v=" + expected, { cache: "no-store" });
-              published = response.ok && (await response.json()).commit === expected;
+              const deployment = response.ok ? await response.json() : null;
+              published = deployment?.commit === expected && deployment.version === version;
             } catch {}
             if (published) break;
             await new Promise((resolve) => setTimeout(resolve, 5000));
           }
-          if (!published) throw Error("Published commit could not be verified");
+          if (!published) throw Error("Published commit and version could not be verified");
           const browser = await chromium.launch({ headless: true });
           try {
             const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

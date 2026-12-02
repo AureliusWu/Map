@@ -88,7 +88,44 @@ test("生产构建支持深链、刷新和事件到来源跳转", async ({ page 
     .first()
     .click();
   await expect(page).toHaveURL(/#source-wuhan-water-1909$/);
-  await expect(page.locator(":target")).toContainText("水脉传薪");
+  const source = page.locator("#source-wuhan-water-1909");
+  await expect(source).toContainText("水脉传薪");
+  await expect(source).toBeFocused();
+  await expect(source).toBeInViewport();
+  await expect(source).toHaveAttribute("data-active-fragment", "true");
+  await page.reload();
+  await expect(source).toBeFocused();
+  await expect(source).toBeInViewport();
+});
+
+test("地点内跳转到事件和出处后仍能返回原探索筛选", async ({ page }) => {
+  const searchParams = new URLSearchParams({ q: "江汉关", images: "1" });
+  await page.goto(`/?${searchParams}`);
+  await page.getByRole("link", { name: "江汉关博物馆", exact: true }).click();
+  await page.getByRole("link", { name: "江汉关大楼落成", exact: true }).click();
+  const event = page.locator("#event-customs-house-completed");
+  await expect(page).toHaveURL(/#event-customs-house-completed$/);
+  await expect(event).toBeFocused();
+
+  const evidenceLink = event.getByRole("link", { name: "中国新闻网" });
+  await evidenceLink.focus();
+  await page.keyboard.press("Enter");
+  const source = page.locator("#source-chinanews-customs-house");
+  await expect(page).toHaveURL(/#source-chinanews-customs-house$/);
+  await expect(source).toBeFocused();
+  await expect(source).toBeInViewport();
+  await page.goBack();
+  await expect(event).toBeFocused();
+  await page.goForward();
+  await expect(source).toBeFocused();
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+
+  await expect(page).toHaveURL(`/?${searchParams}`);
+  await expect(page.getByRole("searchbox")).toHaveValue("江汉关");
+  await expect(
+    page.getByRole("checkbox", { name: "只看有影像的地点" }),
+  ).toBeChecked();
+  await expect(page.getByRole("article")).toHaveCount(1);
 });
 
 test("影像筛选可与关键词合用并随地点详情返回", async ({ page }) => {

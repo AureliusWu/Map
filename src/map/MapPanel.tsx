@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
 import { categoryLabels } from "../shared/labels";
-import type { MapAdapter, MapSession } from "./adapter";
+import type { MapAdapter, MapMarkerProgress, MapSession } from "./adapter";
 
 type Props = {
   adapter: MapAdapter;
@@ -25,14 +25,23 @@ export function MapPanel({
   const { search } = useLocation();
   const canvas = useRef<HTMLDivElement>(null);
   const [session, setSession] = useState<MapSession | "failed" | null>(null);
-  const [markers, setMarkers] = useState<string[] | null>(null);
+  const [progress, setProgress] = useState<
+    (MapMarkerProgress & { places: readonly Place[] }) | null
+  >(null);
   const [attempt, setAttempt] = useState(0);
   const selectPlace = useEffectEvent((id: string) => onSelect(id));
   const updateMarkers = useEffectEvent((ids: string[]) => onMarkers(ids));
+  const reportMapFailure = useEffectEvent(() => {
+    setSession("failed");
+    onMarkers([]);
+  });
   const mapEnabled = adapter.mode === "map";
   const failed = session === "failed";
+  const currentProgress = progress?.places === places ? progress : null;
+  const markers = currentProgress?.ids ?? [];
+  const loadingPoints = currentProgress?.loading ?? true;
   const shown =
-    selected && markers?.includes(selected.id) ? selected : undefined;
+    selected && markers.includes(selected.id) ? selected : undefined;
 
   useEffect(() => {
     const container = canvas.current;
@@ -53,25 +62,34 @@ export function MapPanel({
   }, [adapter, attempt]);
 
   const selectedId = selected?.id ?? null;
+  const readSelection = useEffectEvent(() => selectedId);
   useEffect(() => {
     if (!session || session === "failed") return;
     let stale = false;
-    session.showPlaces(places, selectedId).then(
-      (ids) => {
+    session
+      .showPlaces(places, readSelection(), (next) => {
         if (stale) return;
-        setMarkers(ids);
-        updateMarkers(ids);
-      },
-      () => {
-        if (stale) return;
-        setSession("failed");
-        updateMarkers([]);
-      },
-    );
+        setProgress({ places, ...next });
+        updateMarkers(next.ids);
+      })
+      .catch(() => {
+        if (!stale) reportMapFailure();
+      });
     return () => {
       stale = true;
     };
-  }, [session, places, selectedId]);
+  }, [session, places]);
+
+  useEffect(() => {
+    if (!session || session === "failed") return;
+    let stale = false;
+    session.setSelectedPlace(selectedId).catch(() => {
+      if (!stale) reportMapFailure();
+    });
+    return () => {
+      stale = true;
+    };
+  }, [session, selectedId]);
 
   return (
     <aside className="map-panel" id="explore-map" aria-labelledby="map-title">
@@ -113,7 +131,7 @@ export function MapPanel({
               className="map-retry"
               onClick={() => {
                 setSession(null);
-                setMarkers(null);
+                setProgress(null);
                 onMarkers([]);
                 setAttempt((previous) => previous + 1);
               }}
@@ -134,11 +152,10 @@ export function MapPanel({
           >
             回到全部点位
           </button>
-          {markers !== null && (
-            <span role="status">
-              已定位 {markers.length} / {places.length} 处
-            </span>
-          )}
+          <span role="status">
+            已定位 {markers.length} / {places.length} 处
+            {loadingPoints && places.length > 0 ? " · 正在定位…" : ""}
+          </span>
         </div>
       )}
       {mapEnabled && !failed && session && (
@@ -171,7 +188,7 @@ export function MapPanel({
             <p>
               {places.length === 0
                 ? "当前筛选无地点。"
-                : markers === null
+                : loadingPoints && markers.length === 0
                   ? "正在定位地点…"
                   : markers.length === 0
                     ? "该组地点暂时无法定位，仍可浏览档案。"

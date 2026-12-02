@@ -29,9 +29,28 @@ jobs:
       - run: npm run check:release
       - run: npm run test
       - run: npm run build
-      - run: bash scripts/package-release.sh "$RUNNER_TEMP"
+        env:
+          VITE_AMAP_WEB_KEY: ""
+          VITE_AMAP_TEST_SECURITY_CODE: ""
+          VITE_AMAP_SERVICE_HOST: ""
+      - name: Build release archives
+        run: |
+          release_dir="$RUNNER_TEMP/chronomap-release"
+          mkdir -p "$release_dir"
+          bash scripts/package-release.sh "$release_dir"
+          cd "$release_dir"
+          sha256sum ChronoMap-*.zip > SHA256SUMS.txt
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - name: Retain checked release archives
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
+        uses: actions/upload-artifact@v7
+        with:
+          name: chronomap-release-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/chronomap-release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
   private-preview:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private
@@ -73,6 +92,7 @@ jobs:
         if: steps.candidate.outputs.tag != ''
         env:
           VITE_AMAP_WEB_KEY: ""
+          VITE_AMAP_TEST_SECURITY_CODE: ""
           VITE_AMAP_SERVICE_HOST: ""
         run: |
           npm ci

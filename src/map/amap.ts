@@ -6,6 +6,11 @@ type AmapPoi = {
   location?: { lng: number; lat: number };
 };
 type AmapMarker = { setzIndex: (value: number) => void };
+type VisibleMarker = {
+  marker: AmapMarker;
+  button: HTMLButtonElement;
+  point: Coordinate;
+};
 type AmapControl = object;
 type AmapMap = {
   addControl: (control: AmapControl) => void;
@@ -250,21 +255,27 @@ export async function mountAmap(
   const recordZoom = () => {
     container.dataset.zoom = String(map.getZoom());
   };
+  let cameraRevision = 0;
+  const recordCameraChange = () => {
+    cameraRevision++;
+  };
   map.on("zoomend", recordZoom);
+  map.on("zoomstart", recordCameraChange);
+  map.on("movestart", recordCameraChange);
   recordZoom();
 
   const requests = new Map<string, Promise<Coordinate | undefined>>();
-  const markers = new Map<
-    string,
-    { marker: AmapMarker; button: HTMLButtonElement; point: Coordinate }
-  >();
+  const markers = new Map<string, VisibleMarker>();
   let nextPoiStart = Promise.resolve();
   let revision = 0;
+  let requestedSelection: string | null = null;
   let selected: string | null = null;
   signal.addEventListener(
     "abort",
     () => {
       map.off("zoomend", recordZoom);
+      map.off("zoomstart", recordCameraChange);
+      map.off("movestart", recordCameraChange);
       delete container.dataset.zoom;
       map.destroy();
       markers.clear();
@@ -317,66 +328,115 @@ export async function mountAmap(
     }
   }
 
+  function markSelected(entry: VisibleMarker, active: boolean) {
+    entry.button.setAttribute("aria-pressed", String(active));
+    entry.marker.setzIndex(active ? 130 : 120);
+  }
+
+  function syncSelection() {
+    const active = requestedSelection
+      ? markers.get(requestedSelection)
+      : undefined;
+    const next = active ? requestedSelection : null;
+    if (next === selected) return;
+    const previous = selected ? markers.get(selected) : undefined;
+    if (previous) markSelected(previous, false);
+    selected = next;
+    if (active) {
+      markSelected(active, true);
+      recordCameraChange();
+      map.setZoomAndCenter(17, active.point, true);
+    }
+  }
+
+  function addMarker(place: MapPlace, point: Coordinate) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "map-pin";
+    const accuracy =
+      place.location && place.location.accuracy !== "unknown"
+        ? place.location.accuracy
+        : place.amapReference?.accuracy;
+    const label = place.name + (accuracy === "approximate" ? "（参考点）" : "");
+    button.textContent = label;
+    button.onclick = () => select(place.id);
+    const marker = new sdk.Marker({
+      position: point,
+      content: button,
+      anchor: "bottom-center",
+      title: label,
+    });
+    const entry = { marker, button, point };
+    markSelected(entry, false);
+    markers.set(place.id, entry);
+    map.add([marker]);
+    if (place.id === requestedSelection) syncSelection();
+  }
+
   return {
     resetView() {
-      if (!signal.aborted) fitVisible();
+      if (signal.aborted) return;
+      requestedSelection = null;
+      syncSelection();
+      recordCameraChange();
+      fitVisible();
     },
-    async showPlaces(places, selectedId) {
-      if (signal.aborted) return [];
-      const current = ++revision;
-      const visible = new Set(places.map(({ id }) => id));
-      let changed = false;
-      for (const [id, { marker }] of markers) {
-        if (visible.has(id)) continue;
-        map.remove([marker]);
-        markers.delete(id);
-        changed = true;
-      }
-
-      const points = await Promise.all(
-        places.map(async (place) => ({
-          place,
-          point: await resolvePlace(place),
-        })),
-      );
-      if (signal.aborted || current !== revision) return [];
-
-      for (const { place, point } of points) {
-        if (!point || markers.has(place.id)) continue;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "map-pin";
-        const accuracy =
-          place.location && place.location.accuracy !== "unknown"
-            ? place.location.accuracy
-            : place.amapReference?.accuracy;
-        const label =
-          place.name + (accuracy === "approximate" ? "（参考点）" : "");
-        button.textContent = label;
-        button.onclick = () => select(place.id);
-        const marker = new sdk.Marker({
-          position: point,
-          content: button,
-          anchor: "bottom-center",
-          title: label,
-        });
-        markers.set(place.id, { marker, button, point });
-        map.add([marker]);
-        changed = true;
-      }
-
-      const active = selectedId ? markers.get(selectedId) : undefined;
-      for (const entry of markers.values()) {
-        entry.button.setAttribute("aria-pressed", String(entry === active));
-        entry.marker.setzIndex(entry === active ? 130 : 120);
-      }
-      if (active && selectedId !== selected) {
-        map.setZoomAndCenter(17, active.point, true);
-      } else if (!active && (changed || selected !== null)) {
+    async setSelectedPlace(id) {
+      if (signal.aborted || id === requestedSelection) return;
+      const hadSelection = selected !== null;
+      requestedSelection = id;
+      syncSelection();
+      if (id === null && hadSelection) {
+        recordCameraChange();
         fitVisible();
       }
-      selected = active ? selectedId : null;
-      return [...markers.keys()];
+    },
+    async showPlaces(places, selectedId, onProgress) {
+      if (signal.aborted) return;
+      const current = ++revision;
+      const startingCamera = cameraRevision;
+      const hadSelection = selected !== null;
+      const visible = new Set(places.map(({ id }) => id));
+      let changed = false;
+      const report = (loading: boolean) =>
+        onProgress({ ids: [...markers.keys()], loading });
+
+      try {
+        for (const [id, { marker }] of markers) {
+          if (visible.has(id)) continue;
+          map.remove([marker]);
+          markers.delete(id);
+          changed = true;
+        }
+
+        requestedSelection = selectedId;
+        syncSelection();
+        report(true);
+
+        await Promise.all(
+          places.map(async (place) => {
+            if (markers.has(place.id)) return;
+            const point = await resolvePlace(place);
+            if (!point || signal.aborted || current !== revision) return;
+            addMarker(place, point);
+            changed = true;
+            report(true);
+          }),
+        );
+        if (signal.aborted || current !== revision) return;
+
+        if (
+          !selected &&
+          (changed || hadSelection) &&
+          cameraRevision === startingCamera
+        ) {
+          fitVisible();
+        }
+        report(false);
+      } catch (error) {
+        if (current === revision) revision++;
+        throw error;
+      }
     },
   };
 }

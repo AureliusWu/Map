@@ -1,0 +1,164 @@
+name: GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/configure-pages@v5
+      - name: Build website
+        env:
+          CHRONOMAP_BASE: /Map/
+          VITE_AMAP_WEB_KEY: ${{ secrets.AMAP_WEB_KEY }}
+          VITE_AMAP_TEST_SECURITY_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+          VITE_AMAP_SERVICE_HOST: ""
+        run: npm run build
+      - name: Check deployable files
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          test -s dist/place/jianghan-customs-museum/index.html
+          grep -q '/Map/assets/' dist/index.html
+          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > dist/deployment.json
+      - name: Verify map configuration in compiled assets
+        id: map_config
+        env:
+          AMAP_KEY: ${{ secrets.AMAP_WEB_KEY }}
+          AMAP_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdirSync, readFileSync, appendFileSync } from "node:fs";
+          const key = process.env.AMAP_KEY?.trim();
+          const code = process.env.AMAP_CODE?.trim();
+          if (Boolean(key) !== Boolean(code)) throw Error("Incomplete AMap configuration");
+          const enabled = Boolean(key && code);
+          if (enabled) {
+            const js = readdirSync("dist/assets").filter((name) => name.endsWith(".js"))
+              .map((name) => readFileSync("dist/assets/" + name, "utf8")).join("\n");
+            if (!js.includes(key) || !js.includes(code)) throw Error("AMap configuration missing from browser bundle");
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, "enabled=" + enabled + "\n");
+          console.log("AMap configuration embedded: " + enabled);
+          NODE
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | wc -l) && [ "$count" -eq 1 ]; then
+              echo "Pages artifact is visible to deployment API."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata not available"
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Install browser for live map verification
+        if: steps.map_config.outputs.enabled == 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Verify actual deployed map and points
+        if: steps.map_config.outputs.enabled == 'true'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from "playwright";
+          const base = process.env.PAGE_URL.replace(/\/$/, "") + "/";
+          const expected = process.env.GITHUB_SHA;
+          let published = false;
+          for (let i = 0; i < 12; i++) {
+            try {
+              const response = await fetch(base + "deployment.json?v=" + expected, { cache: "no-store" });
+              published = response.ok && (await response.json()).commit === expected;
+            } catch {}
+            if (published) break;
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+          }
+          if (!published) throw Error("Published commit could not be verified");
+          const browser = await chromium.launch({ headless: true });
+          try {
+            const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+            let sdkResponse = "not observed";
+            page.on("response", (response) => {
+              const url = new URL(response.url());
+              if (url.hostname === "webapi.amap.com" && url.pathname === "/maps") {
+                sdkResponse = String(response.status());
+              }
+            });
+            await page.goto(base + "?v=" + expected, { waitUntil: "domcontentloaded", timeout: 60000 });
+            await page.getByLabel("地点地图").waitFor({ state: "attached", timeout: 20000 });
+            try {
+              await page.locator(".map-pin").first().waitFor({ state: "visible", timeout: 35000 });
+            } catch {
+              const text = await page.locator("#explore-map").innerText().catch(() => "unavailable");
+              const state = text.includes("地图暂不可用") ? "SDK or map initialization failed" :
+                text.includes("地图尚未启用") ? "configuration unavailable" :
+                text.includes("暂时无法定位") ? "POI lookup failed" : "map or markers not ready";
+              throw Error(state + "; SDK HTTP status: " + sdkResponse);
+            }
+            await page.waitForFunction(() => document.querySelectorAll(".map-pin").length >= 14, undefined, { timeout: 35000 });
+            const pins = await page.locator(".map-pin").count();
+            console.log("Live map initialized; visible marker count: " + pins + "; SDK HTTP status: " + sdkResponse);
+            const map = page.getByLabel("地点地图");
+            // Start at a known, settled zoom rather than during initial setFitView.
+            await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+            await page.waitForFunction(() => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) === 17, undefined, { timeout: 15000 });
+            const initialZoom = Number(await map.getAttribute("data-zoom"));
+            await map.scrollIntoViewIfNeeded();
+            const bounds = await map.boundingBox();
+            if (!bounds) throw Error("Map bounds unavailable");
+            // Avoid the marker at the center and native controls along the edges.
+            await page.mouse.move(bounds.x + bounds.width * 0.3, bounds.y + bounds.height * 0.4);
+            for (let i = 0; i < 3; i++) {
+              await page.mouse.wheel(0, 120);
+              await new Promise((resolve) => setTimeout(resolve, 350));
+            }
+            try {
+              await page.waitForFunction((zoom) => Number(document.querySelector("[aria-label='地点地图']")?.getAttribute("data-zoom")) < zoom, initialZoom, { timeout: 15000 });
+            } catch {
+              throw Error("Wheel zoom out failed; zoom before=" + initialZoom + "; after=" + await map.getAttribute("data-zoom"));
+            }
+            console.log("Live wheel zoom out: passed; before=" + initialZoom + "; after=" + await map.getAttribute("data-zoom"));
+            await page.getByRole("button", { name: "回到全部点位" }).click();
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.getByLabel("地点地图").scrollIntoViewIfNeeded();
+            if (!await page.getByLabel("地点地图").isVisible()) throw Error("Mobile map missing");
+            console.log("Mobile viewport map present: true");
+          } finally {
+            await browser.close();
+          }
+          NODE

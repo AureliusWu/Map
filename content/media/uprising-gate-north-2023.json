@@ -1,0 +1,24 @@
+{
+  "id": "uprising-gate-north-2023",
+  "placeId": "wuchang-uprising-gate",
+  "type": "image",
+  "title": "2023 年起义门北面",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/%E8%B5%B7%E4%B9%89%E9%97%A8%E5%8C%97%E9%9D%A22023.4.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E8%B5%B7%E4%B9%89%E9%97%A8%E5%8C%97%E9%9D%A22023.4.jpg",
+  "author": "ScareCriterion12",
+  "rightsHolder": "ScareCriterion12",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "ScareCriterion12",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/uprising-gate-north-2023.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 875,
+  "sourceIds": ["commons-uprising-gate-north-2023"]
+}

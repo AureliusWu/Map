@@ -1,0 +1,24 @@
+{
+  "id": "guqin-terrace-2019",
+  "placeId": "guqin-terrace",
+  "type": "image",
+  "title": "2019 年古琴台入口",
+  "time": {
+    "precision": "exact",
+    "startYear": 2019
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Lute_Platform.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Lute_Platform.jpg",
+  "author": "kiraclyne",
+  "rightsHolder": "kiraclyne",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "kiraclyne",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/guqin-terrace-2019.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-guqin-terrace-2019"]
+}

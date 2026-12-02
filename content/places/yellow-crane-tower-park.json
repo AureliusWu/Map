@@ -12,8 +12,19 @@
   },
   "historicalNames": [],
   "eventIds": ["yellow-crane-tower-park-opening"],
-  "mediaIds": [],
+  "mediaIds": [
+    "yellow-crane-tower-2006",
+    "yellow-crane-tower-2024",
+    "yellow-crane-site-1911-archive",
+    "yellow-crane-tower-thomson-1871-1872"
+  ],
   "sourceIds": ["wuhan-yellow-crane-park-office"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0I4K0",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-yellow-crane-tower-park"],
+    "notes": "武昌区黄鹤楼景区；仅代表现代黄鹤楼参考点，不代表历史故址或公园边界。仅作现代地点参考点，历史范围和精确坐标尚未独立核实。"
+  }
 }

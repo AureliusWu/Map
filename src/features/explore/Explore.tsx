@@ -9,8 +9,9 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { city } from "../../data/content";
 import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
 import { formatDecade, formatTime } from "../../domain/time";
@@ -26,6 +27,8 @@ const icons = {
   architecture: House,
   site: Milestone,
 };
+
+const categories = Object.keys(categoryLabels) as Place["category"][];
 
 function PlaceCard({
   place,
@@ -102,30 +105,56 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
   const [markerIds, setMarkerIds] = useState<string[]>([]);
-  const categories = Object.keys(categoryLabels) as Place["category"][];
-  const category = categories.find((value) => value === params.get("category"));
-  const availableDecades = repository.listDecades();
+  const rawCategory = params.get("category");
   const rawDecade = params.get("decade");
-  const decade: DecadeFilter | undefined =
-    rawDecade === "undated" && repository.hasUndatedPlaces
-      ? "undated"
-      : availableDecades.find((year) => String(year) === rawDecade);
-  const districts = repository.listDistricts();
-  const district = districts.find((value) => value === params.get("district"));
-  const places = repository.searchPlaces(query, {
-    ...(district ? { district } : {}),
-    ...(category ? { category } : {}),
-    ...(decade === undefined ? {} : { decade }),
-  });
+  const rawDistrict = params.get("district");
+  const withImages = params.get("images") === "1";
+  const { places, category, decade, district, availableDecades, districts } =
+    useMemo(() => {
+      const category = categories.find((value) => value === rawCategory);
+      const availableDecades = repository.listDecades();
+      const decade: DecadeFilter | undefined =
+        rawDecade === "undated" && repository.hasUndatedPlaces
+          ? "undated"
+          : availableDecades.find((year) => String(year) === rawDecade);
+      const districts = repository.listDistricts();
+      const district = districts.find((value) => value === rawDistrict);
+      const places = repository.searchPlaces(query, {
+        ...(district ? { district } : {}),
+        ...(category ? { category } : {}),
+        ...(decade === undefined ? {} : { decade }),
+        withImages,
+      });
+      return {
+        places,
+        category,
+        decade,
+        district,
+        availableDecades,
+        districts,
+      };
+    }, [repository, query, rawCategory, rawDecade, rawDistrict, withImages]);
+  const timelineOptions: (DecadeFilter | undefined)[] = [
+    undefined,
+    ...availableDecades,
+    ...(repository.hasUndatedPlaces ? (["undated"] as const) : []),
+  ];
+  const timelineIndex = Math.max(0, timelineOptions.indexOf(decade));
+  const timelineLabel =
+    decade === "undated"
+      ? "年代待核实"
+      : decade === undefined
+        ? "全部年代"
+        : formatDecade(decade);
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(
-    query.trim() || category || district || decade !== undefined,
+    query.trim() || category || district || decade !== undefined || withImages,
   );
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "district" | "pin",
+    name: "q" | "decade" | "category" | "district" | "images" | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -152,25 +181,53 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   return (
     <div className="container explore-page">
       <PageMeta
-        title="时光地图 · 武汉城市档案"
-        description="查阅武汉的地点档案、历史时间线与来源。"
+        title={`时光地图 · ${city.name}城市档案`}
+        description={`查阅${city.name}的地点档案、历史时间线与来源。`}
       />
       <section className="hero" aria-labelledby="hero-title">
         <div className="section-kicker flex items-center gap-2">
           <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
-          武汉 · 城市档案
+          {city.name} · 城市档案
         </div>
         <h1 id="hero-title">
           从一处地点，
           <br className="mobile-break" />
           读一座城<span>。</span>
         </h1>
-        <p>循着三镇与郊区的地点档案，查阅武汉的历史时间线。</p>
-        <Link className="text-link explore-stories" to="/stories">
-          从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        <p>循着街道、建筑与旧影，查阅{city.name}的历史时间线。</p>
+        <div className="hero-actions">
+          <Link className="text-link" to="/stories">
+            从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+          <Link className="text-link" to="/images">
+            浏览影像馆 <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
-      <div className="explore-grid">
+      <section className="evidence-timeline" aria-label="档案时间轴">
+        <label htmlFor="evidence-decade">
+          历史档案时间轴 · {timelineLabel}
+        </label>
+        <input
+          id="evidence-decade"
+          type="range"
+          min={0}
+          max={timelineOptions.length - 1}
+          step={1}
+          value={timelineIndex}
+          aria-valuetext={timelineLabel}
+          onChange={(event) =>
+            updateParam(
+              "decade",
+              String(timelineOptions[Number(event.target.value)] ?? ""),
+            )
+          }
+        />
+        <p>按史料记录年代筛选，不代表地点在其他年代不存在。</p>
+      </section>
+      <div
+        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
+      >
         <section className="directory" aria-labelledby="directory-title">
           <div className="directory-header flex items-end justify-between gap-3">
             <h2 id="directory-title">地点档案</h2>
@@ -250,6 +307,16 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               </select>
             </label>
           </div>
+          <label className="directory-image-filter">
+            <input
+              type="checkbox"
+              checked={withImages}
+              onChange={(event) =>
+                updateParam("images", event.target.checked ? "1" : "")
+              }
+            />
+            只看有影像的地点
+          </label>
           {places.length > 0 ? (
             <ul className="place-list">
               {places.map((place) => (
@@ -291,6 +358,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         </section>
         <MapPanel
           adapter={mapAdapter}
+          area={`${city.region} · ${city.name}`}
           places={places}
           selected={selected}
           onSelect={(id) => updateParam("pin", id ?? "")}

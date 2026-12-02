@@ -16,5 +16,11 @@
   "mediaIds": [],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0FFGBFVMW",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-panlongcheng-site"],
+    "notes": "黄陂区盘龙大道附近的遗址博物院参考点，不代表商代遗址范围。"
+  }
 }

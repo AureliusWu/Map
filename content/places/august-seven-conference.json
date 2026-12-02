@@ -16,5 +16,11 @@
   "sourceIds": ["wuhan-culture-august-seven"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",
-  "districts": ["江岸区"]
+  "districts": ["江岸区"],
+  "amapReference": {
+    "poiId": "B001B00024",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-august-seven-conference"],
+    "notes": "江岸区鄱阳街139号。仅作现代地点参考点，历史范围和精确坐标尚未独立核实。"
+  }
 }

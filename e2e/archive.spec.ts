@@ -1,5 +1,9 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { readContentFromDisk } from "../scripts/content-io";
+import { validateContent } from "../src/data/validate";
+
+const content = validateContent(readContentFromDisk(process.cwd()));
 
 const cases = [
   { name: "江汉关博物馆", slug: "jianghan-customs-museum", events: 2 },
@@ -36,12 +40,14 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
     await expect(timeline.getByRole("heading", { level: 3 })).toHaveCount(
       events,
     );
-    if (slug === "jianghan-customs-museum") {
-      await expect(page.getByText("资料图片待补充")).toBeVisible();
-    } else {
-      await expect(
-        page.getByRole("region", { name: "资料影像" }).getByRole("img"),
-      ).toBeVisible();
+    const images = content.media.filter(
+      (entry) =>
+        entry.placeId === slug && entry.reuseAllowed && entry.localPath,
+    );
+    const gallery = page.getByRole("region", { name: "资料影像" });
+    await expect(gallery.getByRole("img")).toHaveCount(images.length);
+    if (!images.length) {
+      await expect(gallery.getByText("资料图片待补充")).toBeVisible();
     }
     await expect(
       page.getByRole("region", { name: "资料来源" }).getByRole("link").first(),
@@ -85,6 +91,34 @@ test("生产构建支持深链、刷新和事件到来源跳转", async ({ page 
   await expect(page.locator(":target")).toContainText("水脉传薪");
 });
 
+test("影像筛选可与关键词合用并随地点详情返回", async ({ page }) => {
+  const picturedPlaces = new Set(
+    content.media
+      .filter((entry) => entry.reuseAllowed && entry.localPath)
+      .map((entry) => entry.placeId),
+  );
+  await page.goto("/");
+  const filter = page.getByRole("checkbox", { name: "只看有影像的地点" });
+  await filter.click();
+  await expect(filter).toBeChecked();
+  await expect(page).toHaveURL(/\?images=1$/);
+  await expect(page.getByRole("article")).toHaveCount(picturedPlaces.size);
+  const search = page.getByRole("searchbox");
+  await search.fill("江汉关");
+  await page.reload();
+  await expect(filter).toBeChecked();
+  await expect(search).toHaveValue("江汉关");
+  await page.getByRole("link", { name: "江汉关博物馆" }).click();
+  const gallery = page.getByRole("region", { name: "资料影像" });
+  await expect(gallery.getByRole("img").first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /1931 年洪水中的江汉关/ }),
+  ).toHaveAttribute("href", "https://hpcbristol.net/visual/Ep01-243");
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+  await expect(filter).toBeChecked();
+  await expect(search).toHaveValue("江汉关");
+});
+
 test("关于及两种未找到状态都可返回探索", async ({ page }) => {
   await page.goto("/about");
   await expect(
@@ -113,6 +147,10 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "从专题开始" })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "浏览影像馆" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("slider")).toBeFocused();
+  await page.keyboard.press("Tab");
   const search = page.getByRole("searchbox");
   await expect(search).toBeFocused();
   await search.fill("江汉关");
@@ -126,6 +164,10 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await expect(page.getByLabel("地点类别")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("所在区")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("checkbox", { name: "只看有影像的地点" }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
   await page.keyboard.press("Enter");
@@ -180,46 +222,40 @@ for (const width of [360, 768, 1440]) {
   });
 }
 
-test("八张授权影像实际加载，署名和许可可回查", async ({ page }) => {
-  let total = 0;
-  for (const slug of [
-    "lihuangpi-road",
-    "dazhimen-station",
-    "hankou-orthodox-church",
-    "banov-mansion",
-    "hankou-water-tower",
-    "jianghan-road",
-  ]) {
-    await page.goto(`/place/${slug}`);
+for (const place of content.places) {
+  const images = content.media.filter(
+    (entry) =>
+      entry.placeId === place.id && entry.reuseAllowed && entry.localPath,
+  );
+  if (!images.length) continue;
+  const title = `${place.name}授权影像实际加载，署名和许可可回查`;
+  test(title, async ({ page }) => {
+    await page.goto(`/place/${place.slug}`);
     const gallery = page.getByRole("region", { name: "资料影像" });
-    const photos = gallery.getByRole("img");
-    await expect(photos.first()).toBeVisible();
-    for (const photo of await photos.all()) {
+    await expect(gallery.getByRole("img")).toHaveCount(images.length);
+    for (const entry of images) {
+      const photo = gallery.getByRole("img", {
+        name: entry.title,
+        exact: true,
+      });
       await photo.scrollIntoViewIfNeeded();
-      await expect(photo).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+      await expect(photo).toHaveAttribute("src", entry.localPath!);
       await expect
         .poll(() =>
           photo.evaluate((image: HTMLImageElement) => image.naturalWidth),
         )
         .toBeGreaterThan(0);
       const caption = photo.locator("..");
+      await expect(caption).toContainText(entry.attribution!);
       await expect(
-        caption.getByRole("link", { name: /CC BY-SA/ }),
-      ).toHaveAttribute(
-        "href",
-        /^https:\/\/creativecommons\.org\/licenses\/by-sa\//,
-      );
+        caption.getByRole("link", { name: entry.license!, exact: true }),
+      ).toHaveAttribute("href", entry.licenseUrl!);
       await expect(
         caption.getByRole("link", { name: "查看原图与许可" }),
-      ).toHaveAttribute(
-        "href",
-        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
-      );
-      total += 1;
+      ).toHaveAttribute("href", entry.referenceUrl);
     }
-  }
-  expect(total).toBe(8);
-});
+  });
+}
 
 test("专题可回查史料，地点详情能返回专题", async ({ page, request }) => {
   const entry = await request.get("/stories/riverfront-customs-and-banks");

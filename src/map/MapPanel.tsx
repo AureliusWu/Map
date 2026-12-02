@@ -2,10 +2,12 @@ import { List, MapPin } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
+import { categoryLabels } from "../shared/labels";
 import type { MapAdapter, MapSession } from "./adapter";
 
 type Props = {
   adapter: MapAdapter;
+  area: string;
   places: readonly Place[];
   selected: Place | undefined;
   onSelect: (id: string | null) => void;
@@ -14,6 +16,7 @@ type Props = {
 
 export function MapPanel({
   adapter,
+  area,
   places,
   selected,
   onSelect,
@@ -23,6 +26,7 @@ export function MapPanel({
   const canvas = useRef<HTMLDivElement>(null);
   const [session, setSession] = useState<MapSession | "failed" | null>(null);
   const [markers, setMarkers] = useState<string[] | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const selectPlace = useEffectEvent((id: string) => onSelect(id));
   const updateMarkers = useEffectEvent((ids: string[]) => onMarkers(ids));
   const mapEnabled = adapter.mode === "map";
@@ -46,15 +50,13 @@ export function MapPanel({
         },
       );
     return () => controller.abort();
-  }, [adapter]);
+  }, [adapter, attempt]);
 
   const selectedId = selected?.id ?? null;
-  const visibleIds = places.map(({ id }) => id).join(",");
-  const getPlaces = useEffectEvent(() => places);
   useEffect(() => {
     if (!session || session === "failed") return;
     let stale = false;
-    session.showPlaces(getPlaces(), selectedId).then(
+    session.showPlaces(places, selectedId).then(
       (ids) => {
         if (stale) return;
         setMarkers(ids);
@@ -69,7 +71,7 @@ export function MapPanel({
     return () => {
       stale = true;
     };
-  }, [session, visibleIds, selectedId]);
+  }, [session, places, selectedId]);
 
   return (
     <aside className="map-panel" id="explore-map" aria-labelledby="map-title">
@@ -105,12 +107,56 @@ export function MapPanel({
               ? "仍可搜索、筛选和查看地点档案。"
               : "地图需配置高德 Key，当前展示地点列表。"}
           </p>
+          {failed && (
+            <button
+              type="button"
+              className="map-retry"
+              onClick={() => {
+                setSession(null);
+                setMarkers(null);
+                onMarkers([]);
+                setAttempt((previous) => previous + 1);
+              }}
+            >
+              重新加载地图
+            </button>
+          )}
+        </div>
+      )}
+      {mapEnabled && !failed && session && (
+        <div className="map-actions">
+          <button
+            type="button"
+            onClick={() => {
+              onSelect(null);
+              session.resetView();
+            }}
+          >
+            回到全部点位
+          </button>
+          {markers !== null && (
+            <span role="status">
+              已定位 {markers.length} / {places.length} 处
+            </span>
+          )}
         </div>
       )}
       {mapEnabled && !failed && session && (
         <div className="map-selection" aria-live="polite">
           {shown ? (
             <>
+              <div className="map-place-summary">
+                <span>{categoryLabels[shown.category]}</span>
+                <h3>{shown.name}</h3>
+                <p>{shown.summary}</p>
+                {shown.address && <p>{shown.address}</p>}
+                <p>
+                  {shown.location?.accuracy === "exact" ||
+                  (!shown.location && shown.amapReference?.accuracy === "exact")
+                    ? "已核验地点"
+                    : "参考点 · 不代表历史边界"}
+                </p>
+              </div>
               <Link
                 to={`/place/${shown.slug}`}
                 state={{ exploreSearch: search }}
@@ -136,7 +182,7 @@ export function MapPanel({
       )}
       <div className="map-panel-footer flex justify-between gap-3">
         <span>当前范围</span>
-        <strong>湖北 · 武汉 · 汉口</strong>
+        <strong>{area}</strong>
       </div>
     </aside>
   );

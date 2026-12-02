@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { city } from "../data/content";
 import { PageMeta } from "../shared/PageMeta";
 
 export default function About() {
@@ -8,10 +9,11 @@ export default function About() {
         title="关于与资料政策 · 时光地图"
         description="了解时光地图的资料来源、年代与媒体政策。"
       />
-      <p className="section-kicker">武汉城市档案</p>
+      <p className="section-kicker">{city.name}城市档案</p>
       <h1>关于时光地图</h1>
       <p className="intro-copy">
-        时光地图把地点作为城市历史的入口。从武汉三镇到郊区，按时间查阅建筑、街道、公共设施和遗址。
+        时光地图把地点作为城市历史的入口。按时间查阅{city.name}
+        的建筑、街道、公共设施和遗址。
       </p>
       <h2>资料与核验</h2>
       <p>
@@ -25,6 +27,25 @@ export default function About() {
       <h2>图片许可</h2>
       <p>
         只有确认重用许可、作者、权利归属与署名要求的图片才会收录展示。出处链接可用于查阅原始页面，其中的图像许可须单独核对。
+      </p>
+      <h2>城市资料包</h2>
+      <p>
+        JSON
+        包含地点、事件、影像编目、专题和各条资料的出处。影像文件的复用条件见各自的许可记录。
+      </p>
+      <p>
+        <a
+          className="text-link"
+          href={`${import.meta.env.BASE_URL}data/${city.id}.json`}
+          download
+        >
+          下载{city.name}城市资料（JSON）
+        </a>
+      </p>
+      <p>
+        <Link className="text-link" to="/research">
+          查看史料研究与关系数据
+        </Link>
       </p>
       <Link className="text-link" to="/">
         返回探索

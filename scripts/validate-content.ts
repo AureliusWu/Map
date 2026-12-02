@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateContent } from "../src/data/validate.ts";
-import { readContentFromDisk } from "./content-io.ts";
+import { cityDirectories, readCityPackage } from "./content-io.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const { places, events, media, sources, stories } = validateContent(
-  readContentFromDisk(root),
-);
+const {
+  content: { places, events, media, sources, stories },
+} = readCityPackage(root);
+const { publicDir } = cityDirectories(root);
 
 for (const entry of media) {
   if (entry.localPath)
-    readFileSync(resolve(root, "public", entry.localPath.slice(1)));
+    readFileSync(resolve(publicDir, entry.localPath.slice(1)));
 }
 if (process.argv.includes("--candidate")) {
   const packageInfo = JSON.parse(

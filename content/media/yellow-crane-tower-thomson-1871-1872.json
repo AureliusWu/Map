@@ -1,0 +1,28 @@
+{
+  "id": "yellow-crane-tower-thomson-1871-1872",
+  "placeId": "yellow-crane-tower-park",
+  "type": "image",
+  "title": "约 1871–1872 年的旧黄鹤楼",
+  "time": {
+    "precision": "range",
+    "startYear": 1871,
+    "endYear": 1872
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/HuangHe_Tower2.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:HuangHe_Tower2.jpg",
+  "author": "John Thomson",
+  "rightsHolder": "公有领域",
+  "license": "公有领域标记 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "attribution": "John Thomson（约翰·汤姆逊）摄",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yellow-crane-tower-thomson-1871-1872.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 1124,
+  "sourceIds": [
+    "commons-thomson-yellow-crane-tower",
+    "british-library-wu-chang-tower"
+  ]
+}

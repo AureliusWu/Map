@@ -1,8 +1,25 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, searchForWorkspaceRoot } from "vite";
+import { cityDirectories, readCityPackage } from "./scripts/content-io.ts";
+import { createResearchData, researchDataPath } from "./src/data/research.ts";
 
 export default defineConfig(({ mode }) => {
+  const root = process.cwd();
+  const { directory, publicDir } = cityDirectories(root);
+  const archiveDirectory = directory.replaceAll("\\", "/") + "/";
+  const cityId = readCityPackage(root).city.id;
+  const downloads = [
+    {
+      path: `/data/${cityId}.json`,
+      data: (archive: ReturnType<typeof readCityPackage>) => archive,
+    },
+    {
+      path: researchDataPath(cityId),
+      data: ({ city, content }: ReturnType<typeof readCityPackage>) =>
+        createResearchData(city, content),
+    },
+  ];
   const { AMAP_JS_SECURITY_CODE: secret } = loadEnv(
     mode,
     process.cwd(),
@@ -16,13 +33,50 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss()],
+    base: process.env.CHRONOMAP_BASE || "/",
+    publicDir,
+    resolve: { alias: { "@city-data": directory } },
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: "chronomap-data-downloads",
+        generateBundle() {
+          const archive = readCityPackage(root);
+          for (const { path, data } of downloads) {
+            this.emitFile({
+              type: "asset",
+              fileName: path.slice(1),
+              source: JSON.stringify(data(archive), null, 2) + "\n",
+            });
+          }
+        },
+        configureServer(server) {
+          for (const { path, data } of downloads) {
+            server.middlewares.use(path, (_request, response) => {
+              response.setHeader(
+                "Content-Type",
+                "application/json; charset=utf-8",
+              );
+              response.end(
+                JSON.stringify(data(readCityPackage(root)), null, 2) + "\n",
+              );
+            });
+          }
+        },
+      },
+    ],
     build: {
       rolldownOptions: {
         output: {
           codeSplitting: {
             groups: [
-              { name: "archive-data", test: /[\\/]content[\\/].*\.json$/ },
+              {
+                name: "archive-data",
+                test: (moduleId) =>
+                  moduleId.startsWith(archiveDirectory) &&
+                  moduleId.endsWith(".json"),
+              },
             ],
           },
         },
@@ -30,6 +84,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: "127.0.0.1",
+      fs: { allow: [searchForWorkspaceRoot(root), directory] },
       proxy: secret
         ? {
             "^/_AMapService/v4/map/styles(?:[?]|$)": {

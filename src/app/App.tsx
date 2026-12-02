@@ -8,6 +8,8 @@ import { Layout } from "./Layout";
 const PlaceDetail = lazy(() => import("../features/place/PlaceDetail"));
 const Stories = lazy(() => import("../features/story/Stories"));
 const About = lazy(() => import("./About"));
+const Gallery = lazy(() => import("../features/media/Gallery"));
+const Research = lazy(() => import("../features/research/Research"));
 
 let repository: ReturnType<typeof loadRepository> | undefined;
 
@@ -25,6 +27,8 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Explore repository={content} />} />
+          <Route path="images" element={<Gallery repository={content} />} />
+          <Route path="research" element={<Research repository={content} />} />
           <Route
             path="place/:slug"
             element={<PlaceDetail repository={content} />}

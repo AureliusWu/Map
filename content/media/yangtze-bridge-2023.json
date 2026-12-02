@@ -1,0 +1,24 @@
+{
+  "id": "yangtze-bridge-2023",
+  "placeId": "wuhan-yangtze-bridge",
+  "type": "image",
+  "title": "2023 年黄鹤楼远眺武汉长江大桥",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/20231125_Wuhan_Yangtze_River_Bridge_seen_from_the_Yellow_Crane_Tower.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20231125_Wuhan_Yangtze_River_Bridge_seen_from_the_Yellow_Crane_Tower.jpg",
+  "author": "Yumeto",
+  "rightsHolder": "Yumeto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Yumeto",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yangtze-bridge-2023.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-yangtze-bridge-2023"]
+}

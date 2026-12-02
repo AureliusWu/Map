@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉的城市历史档案。v1.0.0 收录 100 处地点、逐条带出处的历史时间轴和开放许可影像，可直接按名称、旧称或已核验事件的标题搜索。可按档案年代、地点类别及所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。
+武汉的城市历史档案。收录 100 处地点和逐条带出处的历史时间轴。影像馆可按拍摄年代、所在区和地点查阅照片与馆藏原图。高德地图可选，基础浏览无需账号或地图凭据。[浏览武汉档案](https://chronomap-wuhan.dazzlingmodel.chatgpt.site/)
 
 ## 本地运行
 
@@ -45,8 +45,16 @@ Release 的 `-pages.zip` 可直接上传至 Cloudflare Pages，使用平台分�
 3. 经授权的图片元数据放入 `content/media/`，本地图片放入 `public/media/`。提交前运行 `npm run check` 和 `npm run build`。
 4. 时间精度与权限字段详见 [内容政策](docs/CONTENT_POLICY.md)，现有 JSON 可作为格式样例。
 
+## 城市资料包
+
+从站点「关于」页下载带版本的城市 JSON。资料包可以解开、补充并用于构建另一套城市档案站。[资料包格式与本地构建](docs/DATA_PACKAGE.md)
+
+## 史料研究
+
+在「史料研究」用关键词、年份或区间检索，用关联图谱查看出处。可下载带版本的城市关系快照。[关系数据格式](docs/RESEARCH_DATA.md) · [v3.0 计划](docs/V3_PLAN.md)
+
 ## 地图配置
 
 本地启用地图时，将 `.env.example` 复制为 `.env.local`，填写高德 Web Key 和服务端安全密钥。使用 `npm run dev` 经本机代理访问。构建产物仅包含公开 Web Key 和代理地址。生产环境的代理配置见 [高德接入说明](docs/AMAP.md)。
 
-[架构](docs/ARCHITECTURE.md) · [首轮开发任务书](docs/CODEX_R1.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)
+[架构](docs/ARCHITECTURE.md) · [v2.0 更新计划](docs/V2_PLAN.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)

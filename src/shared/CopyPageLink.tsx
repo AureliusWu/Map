@@ -5,7 +5,10 @@ export function CopyPageLink({ path }: { path: string }) {
   const [result, setResult] = useState<{ url: string; copied: boolean }>();
 
   async function copyLink() {
-    const url = new URL(path, window.location.origin).href;
+    const url = new URL(
+      `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`,
+      window.location.origin,
+    ).href;
     try {
       await navigator.clipboard.writeText(url);
       setResult({ url, copied: true });

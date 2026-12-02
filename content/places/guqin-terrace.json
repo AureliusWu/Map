@@ -13,8 +13,14 @@
   },
   "historicalNames": [],
   "eventIds": ["guqin-terrace-renewal"],
-  "mediaIds": [],
+  "mediaIds": ["guqin-terrace-2019"],
   "sourceIds": ["hanyang-heritage-survey"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0001B",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-guqin-terrace"],
+    "notes": "汉阳区琴台大道10号。仅作现代地点参考点，历史范围和精确坐标尚未独立核实。"
+  }
 }

@@ -17,12 +17,22 @@
     "wuhan-yangtze-bridge-opened",
     "wuhan-yangtze-bridge-designation"
   ],
-  "mediaIds": [],
+  "mediaIds": [
+    "yangtze-bridge-2007",
+    "yangtze-bridge-2023",
+    "yangtze-bridge-1957-archive"
+  ],
   "sourceIds": [
     "hubei-national-heritage-register",
     "wuhan-yellow-crane-park-office",
     "wuhan-yangtze-bridge-anniversary"
   ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0I3CRPN34",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-yangtze-bridge"],
+    "notes": "武昌区桥梁地名参考点，不代表桥梁全线或历史工程边界。"
+  }
 }

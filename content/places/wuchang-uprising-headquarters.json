@@ -15,8 +15,14 @@
   },
   "historicalNames": [],
   "eventIds": ["wuchang-uprising-headquarters-designation"],
-  "mediaIds": [],
+  "mediaIds": ["wuchang-uprising-headquarters-2019"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0IRUH3W2Y",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuchang-uprising-headquarters"],
+    "notes": "武珞路1号红楼所在院区的参考点，不代表历史军政府范围。"
+  }
 }

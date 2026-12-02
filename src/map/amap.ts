@@ -6,7 +6,10 @@ type AmapPoi = {
   location?: { lng: number; lat: number };
 };
 type AmapMarker = { setzIndex: (value: number) => void };
+type AmapControl = object;
 type AmapMap = {
+  addControl: (control: AmapControl) => void;
+  getZoom: () => number;
   add: (markers: AmapMarker[]) => void;
   remove: (markers: AmapMarker[]) => void;
   setFitView: (
@@ -29,11 +32,20 @@ type AmapSdk = {
     container: HTMLElement,
     options: {
       viewMode: "2D";
-      center: Coordinate;
+      center?: Coordinate;
       zoom: number;
       scrollWheel: boolean;
+      doubleClickZoom: boolean;
+      touchZoom: boolean;
     },
   ) => AmapMap;
+  ToolBar?: new (options: { position: string }) => AmapControl;
+  Scale?: new (options: { position: string }) => AmapControl;
+  MapType?: new (options: {
+    defaultType: number;
+    showRoad: boolean;
+    showTraffic: boolean;
+  }) => AmapControl;
   Marker: new (options: {
     position: Coordinate;
     content: HTMLElement;
@@ -54,27 +66,34 @@ type AmapSdk = {
 declare global {
   interface Window {
     AMap?: AmapSdk;
-    _AMapSecurityConfig?: { serviceHost: string };
+    _AMapSecurityConfig?: { serviceHost: string } | { securityJsCode: string };
     chronomapAmapReady?: () => void;
   }
 }
 
-type Config = { webKey: string; serviceHost: string };
+type Config = {
+  webKey: string;
+  security: { serviceHost: string } | { securityJsCode: string };
+  initialCenter?: Coordinate;
+};
 const waitMs = 10_000;
+const poiIntervalMs = 450;
+const poiRateLimitCode = "CUQPS_HAS_EXCEEDED_THE_LIMIT";
+const poiRetryDelaysMs = [0, 1_000, 2_000];
 let sdkRequest: Promise<AmapSdk> | undefined;
 
 function loadAmap(config: Config): Promise<AmapSdk> {
   if (sdkRequest) return sdkRequest;
 
   sdkRequest = new Promise<AmapSdk>((resolve, reject) => {
-    window._AMapSecurityConfig = { serviceHost: config.serviceHost };
+    window._AMapSecurityConfig = config.security;
     const script = document.createElement("script");
     const url = new URL("https://webapi.amap.com/maps");
     url.search = new URLSearchParams({
       v: "2.0",
       key: config.webKey,
       callback: "chronomapAmapReady",
-      plugin: "AMap.PlaceSearch",
+      plugin: "AMap.PlaceSearch,AMap.ToolBar,AMap.Scale,AMap.MapType",
     }).toString();
 
     function finish(sdk?: AmapSdk) {
@@ -135,14 +154,27 @@ function coordinates(value: AmapPoi["location"]): Coordinate | undefined {
   return [value.lng, value.lat];
 }
 
+function waitForPoi(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    function finish() {
+      window.clearTimeout(timer);
+      signal.removeEventListener("abort", finish);
+      resolve();
+    }
+    const timer = window.setTimeout(finish, ms);
+    signal.addEventListener("abort", finish, { once: true });
+  });
+}
+
 async function getPoi(
   search: InstanceType<AmapSdk["PlaceSearch"]>,
   id: string,
   signal: AbortSignal,
-): Promise<Coordinate | undefined> {
-  signal.throwIfAborted();
+): Promise<Coordinate | typeof poiRateLimitCode | undefined> {
+  if (signal.aborted) return;
   return new Promise((resolve) => {
-    function finish(value?: Coordinate) {
+    function finish(value?: Coordinate | typeof poiRateLimitCode) {
       window.clearTimeout(timer);
       signal.removeEventListener("abort", canceled);
       resolve(value);
@@ -153,6 +185,10 @@ async function getPoi(
     signal.addEventListener("abort", canceled, { once: true });
     try {
       search.getDetails(id, (status, result) => {
+        if (status === "error" && result === poiRateLimitCode) {
+          finish(poiRateLimitCode);
+          return;
+        }
         const match =
           status === "complete" &&
           typeof result === "object" &&
@@ -176,9 +212,11 @@ export async function mountAmap(
   const search = new sdk.PlaceSearch();
   const map = new sdk.Map(container, {
     viewMode: "2D",
-    center: [114.296, 30.581],
-    zoom: 15,
-    scrollWheel: false,
+    ...(config.initialCenter ? { center: config.initialCenter } : {}),
+    zoom: config.initialCenter ? 15 : 12,
+    scrollWheel: true,
+    doubleClickZoom: true,
+    touchZoom: true,
   });
 
   try {
@@ -189,22 +227,63 @@ export async function mountAmap(
     throw error;
   }
 
+  // Optional controls must not prevent archive browsing if a plugin fails.
+  for (const createControl of [
+    () => sdk.ToolBar && new sdk.ToolBar({ position: "RB" }),
+    () => sdk.Scale && new sdk.Scale({ position: "LB" }),
+    () =>
+      sdk.MapType &&
+      new sdk.MapType({
+        defaultType: 0,
+        showRoad: true,
+        showTraffic: false,
+      }),
+  ]) {
+    try {
+      const control = createControl();
+      if (control) map.addControl(control);
+    } catch {
+      // The map remains usable without the optional control.
+    }
+  }
+
+  const recordZoom = () => {
+    container.dataset.zoom = String(map.getZoom());
+  };
+  map.on("zoomend", recordZoom);
+  recordZoom();
+
   const requests = new Map<string, Promise<Coordinate | undefined>>();
   const markers = new Map<
     string,
     { marker: AmapMarker; button: HTMLButtonElement; point: Coordinate }
   >();
+  let nextPoiStart = Promise.resolve();
   let revision = 0;
   let selected: string | null = null;
   signal.addEventListener(
     "abort",
     () => {
+      map.off("zoomend", recordZoom);
+      delete container.dataset.zoom;
       map.destroy();
       markers.clear();
       requests.clear();
     },
     { once: true },
   );
+
+  async function lookupPoi(id: string): Promise<Coordinate | undefined> {
+    for (const delay of poiRetryDelaysMs) {
+      if (delay) await waitForPoi(delay, signal);
+      const start = nextPoiStart;
+      // Keep enough space between starts even when several places resolve together.
+      nextPoiStart = start.then(() => waitForPoi(poiIntervalMs, signal));
+      await start;
+      const point = await getPoi(search, id, signal);
+      if (point !== poiRateLimitCode) return point;
+    }
+  }
 
   function resolvePlace(place: MapPlace): Promise<Coordinate | undefined> {
     if (place.location && place.location.accuracy !== "unknown") {
@@ -214,7 +293,7 @@ export async function mountAmap(
     const { poiId } = place.amapReference;
     const existing = requests.get(poiId);
     if (existing) return existing;
-    const pending = getPoi(search, poiId, signal).then((point) => {
+    const pending = lookupPoi(poiId).then((point) => {
       if (!point) requests.delete(poiId);
       return point;
     });
@@ -222,7 +301,26 @@ export async function mountAmap(
     return pending;
   }
 
+  function fitVisible() {
+    const all = [...markers.values()];
+    if (all.length === 1 && all[0]) {
+      map.setZoomAndCenter(16, all[0].point, true);
+    } else if (all.length > 1) {
+      map.setFitView(
+        all.map(({ marker }) => marker),
+        true,
+        [52, 72, 32, 72],
+        16,
+      );
+    } else if (config.initialCenter) {
+      map.setZoomAndCenter(12, config.initialCenter, true);
+    }
+  }
+
   return {
+    resetView() {
+      if (!signal.aborted) fitVisible();
+    },
     async showPlaces(places, selectedId) {
       if (signal.aborted) return [];
       const current = ++revision;
@@ -275,16 +373,7 @@ export async function mountAmap(
       if (active && selectedId !== selected) {
         map.setZoomAndCenter(17, active.point, true);
       } else if (!active && (changed || selected !== null)) {
-        const all = [...markers.values()];
-        if (all.length === 1 && all[0])
-          map.setZoomAndCenter(16, all[0].point, true);
-        else if (all.length > 1)
-          map.setFitView(
-            all.map(({ marker }) => marker),
-            true,
-            [52, 72, 32, 72],
-            16,
-          );
+        fitVisible();
       }
       selected = active ? selectedId : null;
       return [...markers.keys()];

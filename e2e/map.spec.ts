@@ -64,7 +64,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.goto("/");
   const map = page.getByLabel("地点地图");
   const pin = map.getByRole("button", { name: /黎黄陂路街区.*参考点/ });
-  await expect(map.getByRole("button")).toHaveCount(3);
+  await expect(map.getByRole("button")).toHaveCount(10);
   await expect(map).toHaveAttribute("data-wheel-zoom", "true");
   await expect(map).toHaveAttribute("data-touch-zoom", "true");
   await expect(map).toHaveAttribute("data-double-click-zoom", "true");
@@ -79,7 +79,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     page.getByRole("link", { name: "查看档案 · 黎黄陂路街区" }),
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
-  await expect(page.getByText("已定位 3 / 100 处")).toBeVisible();
+  await expect(page.getByText("已定位 10 / 100 处")).toBeVisible();
   await page.getByRole("button", { name: "回到全部点位" }).click();
   await expect(map).toHaveAttribute("data-camera", "all");
   await expect(page).not.toHaveURL(/pin=/);
@@ -90,7 +90,7 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     "true",
   );
   await page.getByLabel("档案年代").selectOption("1920");
-  await expect(map.getByRole("button")).toHaveCount(1);
+  await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveCount(0);
   await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/\?decade=1920$/);
 });

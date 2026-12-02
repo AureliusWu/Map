@@ -1485,3 +1485,12 @@ button {
 .evidence-timeline p {
   font-size: 0.82rem;
 }
+
+.map-retry {
+  margin-top: 0.8rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #ffffff60;
+  border-radius: 4px;
+  color: inherit;
+}

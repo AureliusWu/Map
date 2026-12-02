@@ -115,3 +115,23 @@ test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => 
     page.getByRole("heading", { level: 1, name: "黎黄陂路街区" }),
   ).toBeVisible();
 });
+
+test("地图加载失败后可在原页面重试", async ({ page }) => {
+  let attempts = 0;
+  await page.route(sdkUrl, async (route) => {
+    attempts++;
+    if (attempts === 1) await route.abort();
+    else
+      await route.fulfill({
+        contentType: "application/javascript",
+        body: mockSdk,
+      });
+  });
+  await page.goto("/");
+  await expect(page.getByText("地图暂不可用")).toBeVisible();
+  await page.getByRole("button", { name: "重新加载地图" }).click();
+  await expect(
+    page.getByLabel("地点地图").getByRole("button"),
+  ).toHaveCount(10);
+  await expect(page.getByText("地图暂不可用")).toHaveCount(0);
+});

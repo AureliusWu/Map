@@ -1,0 +1,24 @@
+{
+  "id": "august-seven-conference-2012",
+  "placeId": "august-seven-conference",
+  "type": "image",
+  "title": "2012 年八七会议会址外观",
+  "time": {
+    "precision": "exact",
+    "startYear": 2012
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/August_7_meeting_building.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:August_7_meeting_building.jpg",
+  "author": "Howchou",
+  "rightsHolder": "Howchou",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Howchou",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/august-seven-conference-2012.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 857,
+  "sourceIds": ["commons-august-seven-conference-2012"]
+}

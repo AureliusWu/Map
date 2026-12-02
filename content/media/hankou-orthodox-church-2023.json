@@ -1,0 +1,24 @@
+{
+  "id": "hankou-orthodox-church-2023",
+  "placeId": "hankou-orthodox-church",
+  "type": "image",
+  "title": "2023 年汉口东正教堂",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/%E4%BF%84%E5%9B%BD%E4%BE%A8%E6%B0%91%E5%BB%BA%E7%AB%8B%E7%9A%84%E6%B1%89%E5%8F%A3%E4%B8%9C%E6%AD%A3%E6%95%99%E5%A0%82.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%84%E5%9B%BD%E4%BE%A8%E6%B0%91%E5%BB%BA%E7%AB%8B%E7%9A%84%E6%B1%89%E5%8F%A3%E4%B8%9C%E6%AD%A3%E6%95%99%E5%A0%82.jpg",
+  "author": "Zicheng zic",
+  "rightsHolder": "Zicheng zic",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Zicheng zic",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-orthodox-church-2023.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 1280,
+  "sourceIds": ["commons-hankou-orthodox-church-2023"]
+}

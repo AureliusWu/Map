@@ -9,6 +9,7 @@ type AmapMarker = { setzIndex: (value: number) => void };
 type AmapControl = object;
 type AmapMap = {
   addControl: (control: AmapControl) => void;
+  getZoom: () => number;
   add: (markers: AmapMarker[]) => void;
   remove: (markers: AmapMarker[]) => void;
   setFitView: (
@@ -226,6 +227,12 @@ export async function mountAmap(
     }
   }
 
+  const recordZoom = () => {
+    container.dataset.zoom = String(map.getZoom());
+  };
+  map.on("zoomend", recordZoom);
+  recordZoom();
+
   const requests = new Map<string, Promise<Coordinate | undefined>>();
   const markers = new Map<
     string,
@@ -236,6 +243,8 @@ export async function mountAmap(
   signal.addEventListener(
     "abort",
     () => {
+      map.off("zoomend", recordZoom);
+      delete container.dataset.zoom;
       map.destroy();
       markers.clear();
       requests.clear();
@@ -259,7 +268,26 @@ export async function mountAmap(
     return pending;
   }
 
+  function fitVisible() {
+    const all = [...markers.values()];
+    if (all.length === 1 && all[0]) {
+      map.setZoomAndCenter(16, all[0].point, true);
+    } else if (all.length > 1) {
+      map.setFitView(
+        all.map(({ marker }) => marker),
+        true,
+        [52, 72, 32, 72],
+        16,
+      );
+    } else if (config.initialCenter) {
+      map.setZoomAndCenter(12, config.initialCenter, true);
+    }
+  }
+
   return {
+    resetView() {
+      if (!signal.aborted) fitVisible();
+    },
     async showPlaces(places, selectedId) {
       if (signal.aborted) return [];
       const current = ++revision;
@@ -312,16 +340,7 @@ export async function mountAmap(
       if (active && selectedId !== selected) {
         map.setZoomAndCenter(17, active.point, true);
       } else if (!active && (changed || selected !== null)) {
-        const all = [...markers.values()];
-        if (all.length === 1 && all[0])
-          map.setZoomAndCenter(16, all[0].point, true);
-        else if (all.length > 1)
-          map.setFitView(
-            all.map(({ marker }) => marker),
-            true,
-            [52, 72, 32, 72],
-            16,
-          );
+        fitVisible();
       }
       selected = active ? selectedId : null;
       return [...markers.keys()];

@@ -8,6 +8,7 @@ const mockSdk = `
     Map: class {
       constructor(host, options) {
         this.host = host;
+        this.zoom = options.zoom;
         host.dataset.wheelZoom = String(options.scrollWheel);
         host.dataset.touchZoom = String(options.touchZoom);
         host.dataset.doubleClickZoom = String(options.doubleClickZoom);
@@ -26,6 +27,7 @@ const mockSdk = `
         for (const marker of markers) marker.content.remove();
       }
       destroy() { this.host.replaceChildren(); }
+      getZoom() { return this.zoom; }
       setFitView() { this.host.dataset.camera = "all"; }
       setZoomAndCenter(zoom) { this.host.dataset.camera = String(zoom); }
     },
@@ -77,6 +79,10 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     page.getByRole("link", { name: "查看档案 · 黎黄陂路街区" }),
   ).toBeVisible();
   await expect(map).toHaveAttribute("data-camera", "17");
+  await expect(page.getByText("已定位 3 / 100 处")).toBeVisible();
+  await page.getByRole("button", { name: "回到全部点位" }).click();
+  await expect(map).toHaveAttribute("data-camera", "all");
+  await expect(page).not.toHaveURL(/pin=/);
 
   await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
   await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveAttribute(

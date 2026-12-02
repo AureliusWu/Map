@@ -14,7 +14,10 @@
   },
   "historicalNames": [],
   "eventIds": ["huaishan-fortifications-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "huaishan-fortifications-first-2015-archive",
+    "huaishan-fortifications-second-2015-archive"
+  ],
   "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

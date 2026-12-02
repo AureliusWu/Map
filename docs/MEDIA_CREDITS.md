@@ -128,3 +128,9 @@
 - [武昌实验小学内的武汉中央军事政治学校旧址](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻现场报道刊载。
 - [武汉中央军事政治学校历史资料照片](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻刊载，图注未注明原摄影者。
 - [2024 年熊廷弼公园项英铜像](https://commons.wikimedia.org/wiki/File:%E9%A1%B9%E8%8B%B1%E9%93%9C%E5%83%8F_20240312_a.jpg)。Uuongkinghe 摄，Commons 页面记载摄影作品采用 CC BY-SA 4.0。
+- [2018 年叶家田革命旧址文保碑](https://jiangcheng.online/api/v1/media/WUH-000440-N001/original)。江城星忆汇录，图版编号 WUH-000440-N001。
+- [洪山北麓庚子革命先烈墓道牌坊](https://jiangcheng.online/api/v1/media/WUH-000381-N002/original)。江城星忆汇录，图版编号 WUH-000381-N002。
+- [2015 年淮山碉堡群第一处遗存](https://jiangcheng.online/api/v1/media/WUH-000431-O001/original)。江城星忆汇录，图版编号 WUH-000431-O001。
+- [2015 年淮山碉堡群第二处遗存](https://jiangcheng.online/api/v1/media/WUH-000431-O003/original)。江城星忆汇录，图版编号 WUH-000431-O003。
+- [2024 年马投潭碉堡外侧](https://jiangcheng.online/api/v1/media/WUH-000451-N001/original)。江城星忆汇录，图版编号 WUH-000451-N001。
+- [2026 年马投潭碉堡与保护标识](https://jiangcheng.online/api/v1/media/WUH-000451-N002/original)。江城星忆汇录，图版编号 WUH-000451-N002。

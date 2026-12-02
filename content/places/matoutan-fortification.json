@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["matoutan-fortification-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "matoutan-fortification-2024-archive",
+    "matoutan-fortification-2026-archive"
+  ],
   "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

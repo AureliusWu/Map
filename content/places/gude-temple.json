@@ -17,5 +17,11 @@
   "mediaIds": ["gude-temple-2007"],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B1IGH4",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-gude-temple"],
+    "notes": "江岸区工农兵路24号。仅作现代地点参考点，历史范围和精确坐标尚未独立核实。"
+  }
 }

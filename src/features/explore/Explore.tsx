@@ -111,6 +111,18 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
     rawDecade === "undated" && repository.hasUndatedPlaces
       ? "undated"
       : availableDecades.find((year) => String(year) === rawDecade);
+  const timelineOptions: (DecadeFilter | undefined)[] = [
+    undefined,
+    ...availableDecades,
+    ...(repository.hasUndatedPlaces ? (["undated"] as const) : []),
+  ];
+  const timelineIndex = Math.max(0, timelineOptions.indexOf(decade));
+  const timelineLabel =
+    decade === "undated"
+      ? "年代待核实"
+      : decade === undefined
+        ? "全部年代"
+        : formatDecade(decade);
   const districts = repository.listDistricts();
   const district = districts.find((value) => value === params.get("district"));
   const withImages = params.get("images") === "1";
@@ -178,7 +190,30 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           </Link>
         </div>
       </section>
-      <div className="explore-grid">
+      <section className="evidence-timeline" aria-label="档案时间轴">
+        <label htmlFor="evidence-decade">
+          历史档案时间轴 · {timelineLabel}
+        </label>
+        <input
+          id="evidence-decade"
+          type="range"
+          min={0}
+          max={timelineOptions.length - 1}
+          step={1}
+          value={timelineIndex}
+          aria-valuetext={timelineLabel}
+          onChange={(event) =>
+            updateParam(
+              "decade",
+              String(timelineOptions[Number(event.target.value)] ?? ""),
+            )
+          }
+        />
+        <p>按史料记录年代筛选，不代表地点在其他年代不存在。</p>
+      </section>
+      <div
+        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
+      >
         <section className="directory" aria-labelledby="directory-title">
           <div className="directory-header flex items-end justify-between gap-3">
             <h2 id="directory-title">地点档案</h2>

@@ -28,5 +28,11 @@
     "wuhan-yangtze-bridge-anniversary"
   ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0I3CRPN34",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-yangtze-bridge"],
+    "notes": "武昌区桥梁地名参考点，不代表桥梁全线或历史工程边界。"
+  }
 }

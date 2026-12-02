@@ -2,6 +2,7 @@ import { List, MapPin } from "lucide-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
+import { categoryLabels } from "../shared/labels";
 import type { MapAdapter, MapSession } from "./adapter";
 
 type Props = {
@@ -25,6 +26,7 @@ export function MapPanel({
   const canvas = useRef<HTMLDivElement>(null);
   const [session, setSession] = useState<MapSession | "failed" | null>(null);
   const [markers, setMarkers] = useState<string[] | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const selectPlace = useEffectEvent((id: string) => onSelect(id));
   const updateMarkers = useEffectEvent((ids: string[]) => onMarkers(ids));
   const mapEnabled = adapter.mode === "map";
@@ -48,7 +50,7 @@ export function MapPanel({
         },
       );
     return () => controller.abort();
-  }, [adapter]);
+  }, [adapter, attempt]);
 
   const selectedId = selected?.id ?? null;
   const visibleIds = places.map(({ id }) => id).join(",");
@@ -107,6 +109,20 @@ export function MapPanel({
               ? "仍可搜索、筛选和查看地点档案。"
               : "地图需配置高德 Key，当前展示地点列表。"}
           </p>
+          {failed && (
+            <button
+              type="button"
+              className="map-retry"
+              onClick={() => {
+                setSession(null);
+                setMarkers(null);
+                onMarkers([]);
+                setAttempt((previous) => previous + 1);
+              }}
+            >
+              重新加载地图
+            </button>
+          )}
         </div>
       )}
       {mapEnabled && !failed && session && (
@@ -131,6 +147,18 @@ export function MapPanel({
         <div className="map-selection" aria-live="polite">
           {shown ? (
             <>
+              <div className="map-place-summary">
+                <span>{categoryLabels[shown.category]}</span>
+                <h3>{shown.name}</h3>
+                <p>{shown.summary}</p>
+                {shown.address && <p>{shown.address}</p>}
+                <p>
+                  {shown.location?.accuracy === "exact" ||
+                  (!shown.location && shown.amapReference?.accuracy === "exact")
+                    ? "已核验地点"
+                    : "参考点 · 不代表历史边界"}
+                </p>
+              </div>
               <Link
                 to={`/place/${shown.slug}`}
                 state={{ exploreSearch: search }}

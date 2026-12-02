@@ -130,6 +130,7 @@ jobs:
                 text.includes("暂时无法定位") ? "POI lookup failed" : "map or markers not ready";
               throw Error(state + "; SDK HTTP status: " + sdkResponse);
             }
+            await page.waitForFunction(() => document.querySelectorAll(".map-pin").length >= 14, undefined, { timeout: 35000 });
             const pins = await page.locator(".map-pin").count();
             console.log("Live map initialized; visible marker count: " + pins + "; SDK HTTP status: " + sdkResponse);
             const map = page.getByLabel("地点地图");
@@ -155,7 +156,8 @@ jobs:
             await page.getByRole("button", { name: "回到全部点位" }).click();
             await page.setViewportSize({ width: 390, height: 844 });
             await page.getByLabel("地点地图").scrollIntoViewIfNeeded();
-            console.log("Mobile viewport map present: " + await page.getByLabel("地点地图").isVisible());
+            if (!await page.getByLabel("地点地图").isVisible()) throw Error("Mobile map missing");
+            console.log("Mobile viewport map present: true");
           } finally {
             await browser.close();
           }

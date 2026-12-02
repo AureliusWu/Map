@@ -15,5 +15,11 @@
   "mediaIds": ["qingchuan-pavilion-2026"],
   "sourceIds": ["hanyang-cultural-landmarks"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0IZ9U",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-qingchuan-pavilion"],
+    "notes": "汉阳区洗马长街86号。仅作现代地点参考点，历史范围和精确坐标尚未独立核实。"
+  }
 }

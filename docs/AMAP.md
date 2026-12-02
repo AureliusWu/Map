@@ -52,3 +52,9 @@
 - 黎黄陂路街区使用沿江大道 162 号的街头博物馆作为参考点，表示街区沿江入口附近。[高德地图](https://ditu.amap.com/place/B001B0B59E)
 
 高德 POI 结果直接用于同坐标系底图，无需转换。仓库保存 POI ID、位置精度和引用，浏览器在单次地图会话内使用坐标。
+
+## JSAPI Skills 应用与演进
+
+参考[高德官方 JSAPI Skills](https://github.com/AMap-Web/amap-skills)及[官方地图交互指南](https://lbs.amap.com/api/javascript-api-v2/guide/map/map-bind)、[地图控件指南](https://lbs.amap.com/api/javascript-api-v2/guide/overlays/toolbar)。本轮应用滚轮缩放、双击缩放、双指缩放、ToolBar、Scale 和 MapType。保持 SDK 单次加载、按需声明插件及销毁地图实例；控件失败不影响档案浏览。
+
+后续按历史档案用途演进：可信坐标和 POI 校核、LabelMarker 或聚合改善密集标注、经考证的历史范围及路线、自有授权历史地图图层和今昔对照。现代卫星图不能当作历史影像；不凭空添加历史边界、坐标或图层。不额外引入统计埋点或导航功能。

@@ -6,7 +6,9 @@ type AmapPoi = {
   location?: { lng: number; lat: number };
 };
 type AmapMarker = { setzIndex: (value: number) => void };
+type AmapControl = object;
 type AmapMap = {
+  addControl: (control: AmapControl) => void;
   add: (markers: AmapMarker[]) => void;
   remove: (markers: AmapMarker[]) => void;
   setFitView: (
@@ -32,8 +34,17 @@ type AmapSdk = {
       center?: Coordinate;
       zoom: number;
       scrollWheel: boolean;
+      doubleClickZoom: boolean;
+      touchZoom: boolean;
     },
   ) => AmapMap;
+  ToolBar?: new (options: { position: string }) => AmapControl;
+  Scale?: new (options: { position: string }) => AmapControl;
+  MapType?: new (options: {
+    defaultType: number;
+    showRoad: boolean;
+    showTraffic: boolean;
+  }) => AmapControl;
   Marker: new (options: {
     position: Coordinate;
     content: HTMLElement;
@@ -78,7 +89,7 @@ function loadAmap(config: Config): Promise<AmapSdk> {
       v: "2.0",
       key: config.webKey,
       callback: "chronomapAmapReady",
-      plugin: "AMap.PlaceSearch",
+      plugin: "AMap.PlaceSearch,AMap.ToolBar,AMap.Scale,AMap.MapType",
     }).toString();
 
     function finish(sdk?: AmapSdk) {
@@ -182,7 +193,9 @@ export async function mountAmap(
     viewMode: "2D",
     ...(config.initialCenter ? { center: config.initialCenter } : {}),
     zoom: config.initialCenter ? 15 : 12,
-    scrollWheel: false,
+    scrollWheel: true,
+    doubleClickZoom: true,
+    touchZoom: true,
   });
 
   try {
@@ -191,6 +204,26 @@ export async function mountAmap(
   } catch (error) {
     map.destroy();
     throw error;
+  }
+
+  // Optional controls must not prevent archive browsing if a plugin fails.
+  for (const createControl of [
+    () => sdk.ToolBar && new sdk.ToolBar({ position: "RB" }),
+    () => sdk.Scale && new sdk.Scale({ position: "LB" }),
+    () =>
+      sdk.MapType &&
+      new sdk.MapType({
+        defaultType: 0,
+        showRoad: true,
+        showTraffic: false,
+      }),
+  ]) {
+    try {
+      const control = createControl();
+      if (control) map.addControl(control);
+    } catch {
+      // The map remains usable without the optional control.
+    }
   }
 
   const requests = new Map<string, Promise<Coordinate | undefined>>();

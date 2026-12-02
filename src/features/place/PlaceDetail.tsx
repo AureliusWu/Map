@@ -24,11 +24,14 @@ import { PhotoComparisons } from "./PhotoComparisons";
 import { ContributionForm } from "./ContributionForm";
 
 function EvidenceLinks({ sources }: { sources: Source[] }) {
+  const { search, state } = useLocation();
   return (
     <ul className="event-sources" aria-label="事件出处">
       {sources.map((source) => (
         <li key={source.id}>
-          <a href={`#source-${source.id}`}>{source.institution}</a>
+          <Link to={{ search, hash: `#source-${source.id}` }} state={state}>
+            {source.institution}
+          </Link>
         </li>
       ))}
     </ul>
@@ -85,8 +88,10 @@ export default function PlaceDetail({
   const {
     state,
     hash,
+    key,
   }: {
     hash: string;
+    key: string;
     state: {
       exploreSearch?: unknown;
       imageSearch?: unknown;
@@ -100,14 +105,14 @@ export default function PlaceDetail({
     typeof state?.imageSearch === "string" ? state.imageSearch : undefined;
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
   useEffect(() => {
-    if (!place || !/^#(?:event-|media-)/.test(hash)) return;
+    if (!place || !/^#(?:event-|media-|source-)/.test(hash)) return;
     const frame = requestAnimationFrame(() => {
-      const event = document.getElementById(hash.slice(1));
-      event?.focus({ preventScroll: true });
-      event?.scrollIntoView();
+      const target = document.getElementById(hash.slice(1));
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
     });
     return () => cancelAnimationFrame(frame);
-  }, [hash, place]);
+  }, [hash, key, place]);
   if (!place) return <NotFound place />;
 
   const mapPosition =
@@ -340,7 +345,14 @@ export default function PlaceDetail({
             </h2>
             <ol className="source-list">
               {sources.map((source) => (
-                <li id={`source-${source.id}`} key={source.id} tabIndex={-1}>
+                <li
+                  id={`source-${source.id}`}
+                  key={source.id}
+                  tabIndex={-1}
+                  data-active-fragment={
+                    hash === `#source-${source.id}` || undefined
+                  }
+                >
                   <span className="source-type">
                     {sourceLabels[source.type]}
                   </span>

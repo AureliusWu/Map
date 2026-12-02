@@ -618,7 +618,7 @@ button {
 .source-list li:last-child {
   padding-bottom: 0;
 }
-.source-list li:target {
+.source-list li[data-active-fragment] {
   outline: 1px solid var(--rust);
   outline-offset: 4px;
 }

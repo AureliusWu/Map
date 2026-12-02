@@ -16,7 +16,7 @@
     "shanghai-road-cathedral-built",
     "shanghai-road-cathedral-protection"
   ],
-  "mediaIds": [],
+  "mediaIds": ["shanghai-road-cathedral-2013"],
   "sourceIds": ["jiangan-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",

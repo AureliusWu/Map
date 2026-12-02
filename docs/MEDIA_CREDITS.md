@@ -28,3 +28,13 @@
 | [2019 年从首义广场看武昌起义军政府旧址](https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%98%8C%E8%B5%B7%E4%B9%89%E5%86%9B%E6%94%BF%E5%BA%9C%E6%97%A7%E5%9D%80%E6%AD%A3%E9%9D%A22019.jpg) | ScareCriterion12        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2019 年古琴台入口](https://commons.wikimedia.org/wiki/File:Lute_Platform.jpg)                                                                                                               | kiraclyne               | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [约 1871–1872 年的旧黄鹤楼](https://commons.wikimedia.org/wiki/File:HuangHe_Tower2.jpg)                                                                                                      | John Thomson · 公有领域 | [公有领域标记 1.0](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [2024 年亚细亚火油公司汉口分公司旧址外观](https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Asiatic_Petroleum_Company_in_Hankou_01.jpg)                                        | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年武汉国民政府旧址南洋大楼](https://commons.wikimedia.org/wiki/File:20240622_Nanyang_Building_01.jpg)                                                                                  | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2021 年盘龙城遗址博物院外观](https://commons.wikimedia.org/wiki/File:%E7%9B%98%E9%BE%99%E5%9F%8E%E9%81%97%E5%9D%80%E5%8D%9A%E7%89%A9%E9%99%A2.jpg)                                          | Sacha                   | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年平和打包厂旧址外立面](https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Ping_He_Packaging_Factory_01.jpg)                                                              | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2013 年汉口上海路天主堂正面](https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E8%B7%AF%E5%A4%A9%E4%B8%BB%E5%A0%82.jpg)                                                            | Towerman                | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)        |
+| [2012 年洪山公园内的无影塔塔身局部](https://commons.wikimedia.org/wiki/File:Wuhan_Wuying_Ta_2012.11.21_10-45-26.jpg)                                                                         | Zhangzhugang            | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)        |
+
+## 馆藏入口
+
+- [约 1923–1924 年江汉关大楼施工时期的仓库](https://hpcbristol.net/visual/Sw06-010)。G. Warren Swire 摄，馆藏号 Sw06-010。版权归 John Swire & Sons Ltd。项目提供馆藏页链接。

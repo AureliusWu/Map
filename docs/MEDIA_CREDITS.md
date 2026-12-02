@@ -64,7 +64,18 @@
 | [2024 年武昌中共五大会址纪念馆](https://commons.wikimedia.org/wiki/File:20240621_Former_Site_of_5th_National_Congress_of_the_Communist_Party_of_China_01.jpg)                                                   | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2019 年汉口新四军军部旧址](https://commons.wikimedia.org/wiki/File:%E6%B1%89%E5%8F%A3%E6%96%B0%E5%9B%9B%E5%86%9B%E5%86%9B%E9%83%A8%E6%97%A7%E5%9D%80%E4%B8%BB%E4%BD%93.jpg)                                    | Time-137                | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2008 年解放公园苏联空军志愿队烈士墓](https://commons.wikimedia.org/wiki/File:Wuhan-Soviet-Aviators-Tomb-0175.jpg)                                                                                              | Vmenkov                 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)        |
+| [2024 年俯瞰汉口英商电灯公司旧址](https://commons.wikimedia.org/wiki/File:20240519-%E6%B1%89%E5%8F%A3%E8%8B%B1%E5%95%86%E7%94%B5%E7%81%AF%E5%85%AC%E5%8F%B8%E6%97%A7%E5%9D%80-%E6%80%BB%E8%A7%88.png)           | Saigyouji-Noriko        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年远望槐山留云亭](https://commons.wikimedia.org/wiki/File:%E6%A7%90%E5%B1%B1_20240314.jpg)                                                                                                                | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年槐山矶驳岸](https://commons.wikimedia.org/wiki/File:%E6%A7%90%E5%B1%B1%E7%9F%B6%E9%A9%B3%E5%B2%B8_20240314.jpg)                                                                                         | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2018 年明楚王墓正门](https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%A5%9A%E7%8E%8B%E5%A2%9303.jpg)                                                                                                       | 三十三画生              | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2019 年国民政府第六战区受降堂旧址](https://commons.wikimedia.org/wiki/File:%E5%9B%BD%E6%B0%91%E6%94%BF%E5%BA%9C%E7%AC%AC%E5%85%AD%E6%88%98%E5%8C%BA%E5%8F%97%E9%99%8D%E5%A0%82%E6%97%A7%E5%9D%80.jpg)          | Kiraclyne               | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2018 年武汉体育馆](https://commons.wikimedia.org/wiki/File:Wuhan_Gymnasium.jpg)                                                                                                                                | Wuchernchau             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年汉口咸安坊圆拱巷口](https://commons.wikimedia.org/wiki/File:20240622_Xian_An_Fang_03.jpg)                                                                                                               | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年俯瞰汉口俄国领事馆旧址](https://commons.wikimedia.org/wiki/File:20240719-%E4%BF%84%E5%9B%BD%E9%A2%86%E4%BA%8B%E9%A6%86%E6%97%A7%E5%9D%80.jpg)                                                           | Saigyouji-Noriko        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 
 ## 馆藏入口
 
 - [约 1923–1924 年江汉关大楼施工时期的仓库](https://hpcbristol.net/visual/Sw06-010)。G. Warren Swire 摄，馆藏号 Sw06-010。版权归 John Swire & Sons Ltd。项目提供馆藏页链接。
+- [约 1884 年武昌黄鹤楼玻璃幻灯片](https://hpcbristol.net/visual/RA-m122)。Pow Kee 摄 · 皇家亚洲学会馆藏，档案号 RA-m122。
+- [约 1910 年武昌黄鹤楼前的塔与市摊](https://hpcbristol.net/visual/Wr-s030)。Charles Wheeler 藏集，档案号 Wr-s030。
+- [约 1920 年代的砖式黄鹤楼与隔江龟山](https://hpcbristol.net/visual/JS02-127)。Stanfield 家族藏集，档案号 JS02-127。

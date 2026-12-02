@@ -1,0 +1,24 @@
+{
+  "id": "huaishan-revetment-2024",
+  "placeId": "huaishan-revetment",
+  "type": "image",
+  "title": "2024 年槐山矶驳岸",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/%E6%A7%90%E5%B1%B1%E7%9F%B6%E9%A9%B3%E5%B2%B8_20240314.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%A7%90%E5%B1%B1%E7%9F%B6%E9%A9%B3%E5%B2%B8_20240314.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/huaishan-revetment-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 960,
+  "height": 1280,
+  "sourceIds": ["commons-huaishan-revetment-2024"]
+}

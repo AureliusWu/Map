@@ -1,0 +1,20 @@
+{
+  "id": "yellow-crane-site-around-1884-archive",
+  "placeId": "yellow-crane-tower-park",
+  "type": "image",
+  "title": "约 1884 年武昌黄鹤楼玻璃幻灯片",
+  "time": {
+    "precision": "approximate",
+    "startYear": 1884
+  },
+  "originalUrl": "https://hpcbristol.net/visual/RA-m122",
+  "referenceUrl": "https://hpcbristol.net/visual/RA-m122",
+  "author": "Pow Kee",
+  "rightsHolder": null,
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "attribution": "Pow Kee 摄 · 皇家亚洲学会馆藏",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-ra-m122"]
+}

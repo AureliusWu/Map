@@ -1,0 +1,24 @@
+{
+  "id": "ming-chu-princes-tombs-2018",
+  "placeId": "ming-chu-princes-tombs",
+  "type": "image",
+  "title": "2018 年明楚王墓正门",
+  "time": {
+    "precision": "exact",
+    "startYear": 2018
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/%E6%98%8E%E6%A5%9A%E7%8E%8B%E5%A2%9303.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%98%8E%E6%A5%9A%E7%8E%8B%E5%A2%9303.jpg",
+  "author": "三十三画生",
+  "rightsHolder": "三十三画生",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "三十三画生",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/ming-chu-princes-tombs-2018.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 850,
+  "sourceIds": ["commons-ming-chu-princes-tombs-2018"]
+}

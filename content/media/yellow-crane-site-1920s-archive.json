@@ -1,0 +1,21 @@
+{
+  "id": "yellow-crane-site-1920s-archive",
+  "placeId": "yellow-crane-tower-park",
+  "type": "image",
+  "title": "约 1920 年代的砖式黄鹤楼与隔江龟山",
+  "time": {
+    "precision": "range",
+    "startYear": 1920,
+    "endYear": 1929
+  },
+  "originalUrl": "https://hpcbristol.net/visual/JS02-127",
+  "referenceUrl": "https://hpcbristol.net/visual/JS02-127",
+  "author": null,
+  "rightsHolder": null,
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "attribution": "Stanfield 家族藏集",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-js02-127"]
+}

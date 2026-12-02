@@ -1,0 +1,24 @@
+{
+  "id": "wuhan-gymnasium-2018",
+  "placeId": "wuhan-gymnasium",
+  "type": "image",
+  "title": "2018 年武汉体育馆",
+  "time": {
+    "precision": "exact",
+    "startYear": 2018
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Wuhan_Gymnasium.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_Gymnasium.jpg",
+  "author": "Wuchernchau",
+  "rightsHolder": "Wuchernchau",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Wuchernchau",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wuhan-gymnasium-2018.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 1008,
+  "sourceIds": ["commons-wuhan-gymnasium-2018"]
+}

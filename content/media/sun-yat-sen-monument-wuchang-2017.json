@@ -1,0 +1,24 @@
+{
+  "id": "sun-yat-sen-monument-wuchang-2017",
+  "placeId": "sun-yat-sen-monument-wuchang",
+  "type": "image",
+  "title": "2017 年武昌孙中山纪念碑",
+  "time": {
+    "precision": "exact",
+    "startYear": 2017
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/%E5%AD%99%E4%B8%AD%E5%B1%B1%E7%BA%AA%E5%BF%B5%E7%A2%912017.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E7%BA%AA%E5%BF%B5%E7%A2%912017.jpg",
+  "author": "Amarespeco",
+  "rightsHolder": "Amarespeco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Amarespeco",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/sun-yat-sen-monument-wuchang-2017.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 853,
+  "height": 1280,
+  "sourceIds": ["commons-sun-yat-sen-monument-wuchang-2017"]
+}

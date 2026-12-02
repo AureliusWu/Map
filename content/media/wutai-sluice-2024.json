@@ -1,0 +1,24 @@
+{
+  "id": "wutai-sluice-2024",
+  "placeId": "wutai-sluice",
+  "type": "image",
+  "title": "2024 年武泰闸南面",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/%E6%AD%A6%E6%B3%B0%E9%97%B8%E5%8D%97%E9%9D%A2_20240331.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B3%B0%E9%97%B8%E5%8D%97%E9%9D%A2_20240331.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wutai-sluice-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-wutai-sluice-2024"]
+}

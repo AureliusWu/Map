@@ -34,7 +34,11 @@ export default function About() {
         包含地点、事件、影像编目、专题和各条资料的出处。影像文件的复用条件见各自的许可记录。
       </p>
       <p>
-        <a className="text-link" href={`${import.meta.env.BASE_URL}data/${city.id}.json`} download>
+        <a
+          className="text-link"
+          href={`${import.meta.env.BASE_URL}data/${city.id}.json`}
+          download
+        >
           下载{city.name}城市资料（JSON）
         </a>
       </p>

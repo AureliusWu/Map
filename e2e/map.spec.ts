@@ -18,8 +18,11 @@ const mockSdk = `
       }
       on(event, callback) {
         if (event === "complete") queueMicrotask(callback);
+        else this.host.addEventListener("mock-map-" + event, callback);
       }
-      off() {}
+      off(event, callback) {
+        this.host.removeEventListener("mock-map-" + event, callback);
+      }
       add(markers) {
         for (const marker of markers) this.host.append(marker.content);
       }
@@ -105,6 +108,66 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.keyboard.press("Home");
   await expect(page.getByLabel("档案年代")).toHaveValue("");
   await expect(map.getByRole("button")).toHaveCount(14);
+});
+
+test("点位分批加载时可提前选中并保留视图", async ({ page }) => {
+  await page.clock.install();
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: mockSdk,
+    }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const pin = map.getByRole("button", { name: /八七会议会址纪念馆/ });
+  await expect(pin).toBeVisible();
+  await expect(page.getByText(/已定位 .+正在定位/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "在地图查看八七会议会址纪念馆" }),
+  ).toBeVisible();
+  expect(await map.getByRole("button").count()).toBeLessThan(14);
+
+  await pin.focus();
+  await page.keyboard.press("Enter");
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-camera", "17");
+  await page.clock.runFor(7_000);
+  await expect(
+    page.getByText("已定位 14 / 100 处", { exact: true }),
+  ).toBeVisible();
+  await expect(pin).toBeFocused();
+  await expect(map).toHaveAttribute("data-camera", "17");
+});
+
+test("定位途中更换筛选会丢弃旧结果并保留手动视图", async ({ page }) => {
+  await page.clock.install();
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: mockSdk,
+    }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const oldPin = map.getByRole("button", { name: /八七会议会址纪念馆/ });
+  await expect(oldPin).toBeVisible();
+  await page.getByRole("searchbox").fill("汉口水塔");
+  await expect(oldPin).toHaveCount(0);
+  await map.evaluate((element) => {
+    element.dataset.camera = "manual";
+    element.dispatchEvent(new Event("mock-map-movestart"));
+  });
+
+  await page.clock.runFor(7_000);
+  await expect(
+    page.getByText("已定位 1 / 1 处", { exact: true }),
+  ).toBeVisible();
+  await expect(map.getByRole("button")).toHaveCount(1);
+  await expect(map.getByRole("button", { name: "汉口水塔" })).toBeVisible();
+  await expect(map).toHaveAttribute("data-camera", "manual");
+  await page.getByRole("button", { name: "回到全部点位" }).click();
+  await expect(map).toHaveAttribute("data-camera", "16");
 });
 
 test("高德点位查询限流时错开请求并重试", async ({ page }) => {

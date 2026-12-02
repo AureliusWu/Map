@@ -7,12 +7,19 @@ export type MapPlace = Pick<
   "id" | "name" | "location" | "amapReference"
 >;
 
+export interface MapMarkerProgress {
+  ids: string[];
+  loading: boolean;
+}
+
 export interface MapSession {
   resetView: () => void;
+  setSelectedPlace: (id: string | null) => Promise<void>;
   showPlaces: (
     places: readonly MapPlace[],
     selectedId: string | null,
-  ) => Promise<string[]>;
+    onProgress: (progress: MapMarkerProgress) => void,
+  ) => Promise<void>;
 }
 
 export type MapAdapter =

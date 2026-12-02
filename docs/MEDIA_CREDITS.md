@@ -72,6 +72,10 @@
 | [2018 年武汉体育馆](https://commons.wikimedia.org/wiki/File:Wuhan_Gymnasium.jpg)                                                                                                                                | Wuchernchau             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2024 年汉口咸安坊圆拱巷口](https://commons.wikimedia.org/wiki/File:20240622_Xian_An_Fang_03.jpg)                                                                                                               | Windmemories            | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 | [2024 年俯瞰汉口俄国领事馆旧址](https://commons.wikimedia.org/wiki/File:20240719-%E4%BF%84%E5%9B%BD%E9%A2%86%E4%BA%8B%E9%A6%86%E6%97%A7%E5%9D%80.jpg)                                                           | Saigyouji-Noriko        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年雷家咀遗址地表环境](https://commons.wikimedia.org/wiki/File:%E9%9B%B7%E5%AE%B6%E5%92%80%E9%81%97%E5%9D%80_20240502.jpg)                                                                                 | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [寺古墩周遗址陶板瓦（2024 年摄）](https://commons.wikimedia.org/wiki/File:%E5%AF%BA%E5%8F%A4%E5%A2%A9%E5%91%A8%E9%81%97%E5%9D%80_20240427.jpg)                                                                  | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [周家墩遗址陶鼎足（2024 年摄）](https://commons.wikimedia.org/wiki/File:%E5%91%A8%E5%AE%B6%E5%A2%A9_20240427.jpg)                                                                                               | Uuongkinghe             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
+| [2024 年俯瞰李凡诺夫公馆旧址](https://commons.wikimedia.org/wiki/File:20240719-%E6%9D%8E%E5%87%A1%E8%AF%BA%E5%A4%AB%E5%85%AC%E9%A6%86-%E6%80%BB%E8%A7%88.jpg)                                                   | Saigyouji-Noriko        | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)        |
 
 ## 馆藏入口
 

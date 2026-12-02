@@ -68,6 +68,20 @@ jobs:
         with:
           path: dist
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | wc -l) && [ "$count" -eq 1 ]; then
+              echo "Pages artifact is visible to deployment API."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata not available"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
         with:

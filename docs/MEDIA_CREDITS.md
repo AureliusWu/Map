@@ -122,8 +122,8 @@
 - [1956 年 3 月解放公园苏联空军志愿队烈士墓](https://www.dxh.gov.cn/YXLKG_16692/wszl/202502/P020260226545905092588.pdf#page=6)。《武汉文史资料》刊载，原摄影者未标明。
 - [1955 年黄兴拜将台旧影](https://www.chinanews.com/cul/2014/03-12/5938776.shtml)。彭年翻拍，原摄影者未标明。
 - [1938 年 3 月中华全国文艺界抗敌协会成立合影](https://wyb.chinawriter.com.cn/Pad/content/202009/02/content56186.html)。《文艺报》刊载，原摄影者未标明。
-- [下浮山湾浮山桥](https://www.whzx.gov.cn/zxzl/wsl/whwszl/202301/P020240130550439001871.pdf#page=1)。王运良摄，刊于《武汉文史资料》。
-- [武昌涂家岭莲溪寺](https://www.whcbs.com/Upload/BookReadFile/202004/374488c7148346979e2dc3d58c563eb5/OPS/chapter007.html)。刘建林摄，武汉出版社刊载。
+- [下浮山湾浮山桥](https://www.sohu.com/a/142837728_459889)。江夏发布刊载，图注未标明摄影者。
+- [武昌莲溪寺山门](https://www.wuhan.com/travel/20195.html)。武汉生活网刊载，图注未标明摄影者。
 - [2014 年 4 月中北路武重老厂门](https://www.meipian.cn/v6fw91f)。周国献摄，胡扬刊载。
 - [武昌实验小学内的武汉中央军事政治学校旧址](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻现场报道刊载。
 - [武汉中央军事政治学校历史资料照片](https://www.ctdsb.net/c1747_202406/2171081.html)。极目新闻刊载，图注未注明原摄影者。

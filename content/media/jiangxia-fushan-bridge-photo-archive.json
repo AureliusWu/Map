@@ -6,13 +6,16 @@
   "time": {
     "precision": "unknown"
   },
-  "originalUrl": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202301/P020240130550439001871.pdf#page=1",
-  "referenceUrl": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202301/P020240130550439001871.pdf#page=1",
-  "author": "王运良",
+  "originalUrl": "https://img.mp.sohu.com/upload/20170523/f63a296bd2c74242bcab24f761febcfa_th.jpg",
+  "referenceUrl": "https://www.sohu.com/a/142837728_459889",
+  "author": null,
   "rightsHolder": null,
   "license": null,
-  "attribution": "王运良摄，刊于《武汉文史资料》。",
+  "attribution": "江夏发布刊载，图注未标明摄影者。",
   "reuseAllowed": false,
   "viewMatch": "unknown",
-  "sourceIds": ["wuhan-cppcc-fushan-bridge-image"]
+  "sourceIds": [
+    "jiangxia-fushan-bridge-illustrated-report",
+    "wuhan-cppcc-fushan-bridge-image"
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "id": "lianxi-temple-gate-archive",
+  "placeId": "lianxi-temple",
+  "type": "image",
+  "title": "武昌莲溪寺山门",
+  "time": {
+    "precision": "unknown"
+  },
+  "originalUrl": "https://www.wuhan.com/d/file/travel/attractions/2019-07-11/1562808435241866.jpg",
+  "referenceUrl": "https://www.wuhan.com/travel/20195.html",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "武汉生活网刊载，图注未标明摄影者。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": [
+    "wuhan-life-lianxi-temple-gate",
+    "wuhan-press-lianxi-temple-figure-7-5"
+  ]
+}

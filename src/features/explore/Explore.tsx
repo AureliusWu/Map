@@ -191,7 +191,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         </div>
       </section>
       <section className="evidence-timeline" aria-label="档案时间轴">
-        <label htmlFor="evidence-decade">历史档案时间轴 · {timelineLabel}</label>
+        <label htmlFor="evidence-decade">
+          历史档案时间轴 · {timelineLabel}
+        </label>
         <input
           id="evidence-decade"
           type="range"

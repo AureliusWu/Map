@@ -91,7 +91,9 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
     "true",
   );
   await page.getByLabel("档案年代").selectOption("1920");
-  await expect(map.getByRole("button", { name: "汉口水塔" })).toHaveCount(0);
+  await expect(
+    map.getByRole("button", { name: "汉口水塔" }),
+  ).toHaveCount(0);
   await expect(map.getByRole("button", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/\?decade=1920$/);
   await expect(page.locator("#evidence-decade")).toHaveAttribute(

@@ -133,3 +133,22 @@ test("地图加载失败后可在原页面重试", async ({ page }) => {
   await expect(pins).toHaveCount(14);
   await expect(page.getByText("地图暂不可用")).toHaveCount(0);
 });
+
+test("手机端地图位于地点列表之前", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: mockSdk,
+    }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const directory = page.getByRole("heading", { name: "地点档案" });
+  await expect(map).toBeVisible();
+  const mapBounds = await map.boundingBox();
+  const directoryBounds = await directory.boundingBox();
+  expect(mapBounds).not.toBeNull();
+  expect(directoryBounds).not.toBeNull();
+  expect(mapBounds!.y).toBeLessThan(directoryBounds!.y);
+});

@@ -211,9 +211,10 @@ jobs:
             const viewport = page.getByRole("button", { name: "当前视野", exact: true });
             await viewport.click();
             await page.waitForURL(/view=viewport/);
-            if (await viewport.getAttribute("aria-pressed") !== "true") throw Error("Viewport filter did not activate");
+            await page.getByRole("button", { name: "当前视野", exact: true, pressed: true }).waitFor({ timeout: 15000 });
             await page.getByRole("button", { name: "附近档案", exact: true }).click();
             await page.waitForURL(/view=nearby/);
+            await page.getByRole("button", { name: "附近档案", exact: true, pressed: true }).waitFor({ timeout: 15000 });
             await page.getByRole("button", { name: "回到全部点位" }).click();
             await page.getByRole("searchbox").fill("巴公房子");
             await map.getByRole("button", { name: /巴公房子/ }).waitFor({ state: "visible", timeout: 20000 });

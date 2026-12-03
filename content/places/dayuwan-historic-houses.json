@@ -19,5 +19,12 @@
     "huangpi-dayuwan-guest-village-history"
   ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-12-03"
+  "lastVerifiedAt": "2026-12-03",
+  "amapReference": {
+    "poiId": "B001B1HB59",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-dayuwan-historic-houses"],
+    "notes": "高德点位对应黄陂区木兰乡双泉村的大余湾景区，作为古民居建筑群的游览参考点。",
+    "onDemand": true
+  }
 }

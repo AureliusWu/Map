@@ -834,6 +834,23 @@ button {
   background: var(--rust);
 }
 
+.map-cluster {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.map-user-position {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #2162b3;
+  box-shadow: 0 0 0 4px #2162b354;
+}
+
 .map-selection {
   display: flex;
   flex-wrap: wrap;
@@ -1434,11 +1451,52 @@ button {
   font-size: 0.8rem;
 }
 .map-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   min-height: 44px;
   padding: 0.25rem 0.65rem;
   border: 1px solid #ffffff46;
   border-radius: 4px;
   color: inherit;
+}
+
+.map-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.map-actions button[aria-pressed="true"] {
+  border-color: #e3eadb;
+  background: #e3eadb;
+  color: var(--forest);
+}
+
+.map-actions > p {
+  flex-basis: 100%;
+}
+
+.story-visit {
+  display: grid;
+  gap: 0.7rem;
+  margin-block: 1rem;
+}
+
+.story-visit ol {
+  list-style: decimal;
+  padding-inline-start: 1.35rem;
+}
+
+.story-route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.story-route-actions select {
+  margin-inline-start: 0.5rem;
 }
 
 .map-place-summary {

@@ -21,5 +21,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "2011 年纪念区开放"
+  "recordedPeriod": "2011 年纪念区开放",
+  "amapReference": {
+    "poiId": "B001B0K94E",
+    "accuracy": "exact",
+    "sourceIds": ["amap-zhongshan-warship-museum"],
+    "notes": "江夏区金口街道中山舰博物馆的现馆点位。该页面所列开放信息随高德更新。",
+    "onDemand": true
+  }
 }

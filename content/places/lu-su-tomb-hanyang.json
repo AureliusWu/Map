@@ -18,5 +18,12 @@
   "sourceIds": ["hanyang-cultural-heritage-survey"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "清（1658 年）"
+  "recordedPeriod": "清（1658 年）",
+  "amapReference": {
+    "poiId": "B0FFFXZBMV",
+    "accuracy": "exact",
+    "sourceIds": ["amap-lu-su-tomb-hanyang"],
+    "notes": "龟山公园内现存鲁肃纪念墓址的地图点。",
+    "onDemand": true
+  }
 }

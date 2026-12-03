@@ -21,5 +21,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "2003 年新馆落成"
+  "recordedPeriod": "2003 年新馆落成",
+  "amapReference": {
+    "poiId": "B001B09T0W",
+    "accuracy": "exact",
+    "sourceIds": ["amap-cug-yifu-geology-museum"],
+    "notes": "中国地质大学武汉校区鲁磨路 388 号的逸夫博物馆现馆点位。",
+    "onDemand": true
+  }
 }

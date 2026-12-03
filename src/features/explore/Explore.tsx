@@ -15,7 +15,7 @@ import { city } from "../../data/content";
 import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
 import { formatDecade, formatTime } from "../../domain/time";
-import { mapAdapter } from "../../map/adapter";
+import { mapAdapter, type MapScope } from "../../map/adapter";
 import { MapPanel } from "../../map/MapPanel";
 import { categoryLabels, statusLabels } from "../../shared/labels";
 import { PageMeta } from "../../shared/PageMeta";
@@ -104,7 +104,14 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
-  const [markerIds, setMarkerIds] = useState<string[]>([]);
+  const [markerIds, setMarkerIds] = useState<string[] | null>(null);
+  const [mapResults, setMapResults] = useState<{
+    scope: MapScope;
+    ids: string[];
+  } | null>(null);
+  const rawScope = params.get("view");
+  const scope =
+    rawScope === "viewport" || rawScope === "nearby" ? rawScope : undefined;
   const rawCategory = params.get("category");
   const rawDecade = params.get("decade");
   const rawDistrict = params.get("district");
@@ -169,13 +176,22 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         : formatDecade(decade);
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
+  const visiblePlaces = useMemo(() => {
+    if (!mapResults || mapResults.scope !== scope) return places;
+    const byId = new Map(places.map((place) => [place.id, place]));
+    return mapResults.ids.flatMap((id) => {
+      const place = byId.get(id);
+      return place ? [place] : [];
+    });
+  }, [places, mapResults, scope]);
   const hasFilters = Boolean(
     query.trim() ||
     category ||
     district ||
     group ||
     decade !== undefined ||
-    withImages,
+    withImages ||
+    (scope && mapResults),
   );
   const exploreSearch = params.toString();
 
@@ -202,6 +218,20 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         .getElementById("explore-map")
         ?.scrollIntoView({ block: "start" });
     }
+  }
+
+  function updateScope(nextScope?: MapScope) {
+    const next = new URLSearchParams(params);
+    if (nextScope) next.set("view", nextScope);
+    else next.delete("view");
+    setParams(next, { replace: true });
+  }
+
+  function resetMap() {
+    const next = new URLSearchParams(params);
+    next.delete("view");
+    next.delete("pin");
+    setParams(next, { replace: true });
   }
 
   return (
@@ -263,7 +293,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               </a>
             )}
             <span role="status" className="result-count">
-              {places.length} 个地点
+              {visiblePlaces.length} 个地点
             </span>
           </div>
           <div role="search" aria-label="地点搜索" className="search-field">
@@ -359,19 +389,23 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
             />
             只看有影像的地点
           </label>
-          {places.length > 0 ? (
+          {visiblePlaces.length > 0 ? (
             <ul className="place-list">
-              {places.map((place) => (
+              {visiblePlaces.map((place) => (
                 <PlaceCard
                   key={place.id}
                   place={place}
                   repository={repository}
                   exploreSearch={exploreSearch}
                   selected={
-                    selected?.id === place.id && markerIds.includes(place.id)
+                    selected?.id === place.id &&
+                    Boolean(markerIds?.includes(place.id))
                   }
                   locate={
-                    markerIds.includes(place.id) ? () => locate(place) : null
+                    markerIds?.includes(place.id) ||
+                    (markerIds && place.amapReference?.onDemand)
+                      ? () => locate(place)
+                      : null
                   }
                 />
               ))}
@@ -386,11 +420,12 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                     type="button"
                     className="text-link"
                     onClick={() => {
-                      setParams({}, { replace: true });
+                      if (scope && mapResults) updateScope();
+                      else setParams({}, { replace: true });
                       searchInput.current?.focus();
                     }}
                   >
-                    查看全部地点
+                    {scope && mapResults ? "清除地图范围筛选" : "查看全部地点"}
                   </button>
                   。
                 </p>
@@ -403,6 +438,12 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           area={`${city.region} · ${city.name}`}
           places={places}
           selected={selected}
+          scope={scope}
+          onScope={updateScope}
+          onScopeIds={(nextScope, ids) =>
+            setMapResults(ids ? { scope: nextScope, ids } : null)
+          }
+          onReset={resetMap}
           onSelect={(id) => updateParam("pin", id ?? "")}
           onMarkers={setMarkerIds}
         />

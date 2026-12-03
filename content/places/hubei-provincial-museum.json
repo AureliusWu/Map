@@ -26,5 +26,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "20 世纪 50 年代至 1960 年的馆址沿革"
+  "recordedPeriod": "20 世纪 50 年代至 1960 年的馆址沿革",
+  "amapReference": {
+    "poiId": "B001B0JYXS",
+    "accuracy": "exact",
+    "sourceIds": ["amap-hubei-provincial-museum"],
+    "notes": "东湖路 160 号的湖北省博物馆现址点位。",
+    "onDemand": true
+  }
 }

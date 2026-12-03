@@ -20,5 +20,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "districts": ["江汉区", "江岸区"]
+  "districts": ["江汉区", "江岸区"],
+  "amapReference": {
+    "poiId": "B001B0J07F",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-jianghan-road"],
+    "notes": "高德点位在江汉路步行街与铭新街交会处附近，供步行街浏览定位。",
+    "onDemand": true
+  }
 }

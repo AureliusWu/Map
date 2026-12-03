@@ -18,5 +18,15 @@
   "mediaIds": ["eighth-route-army-wuhan-office-2018"],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0FFFTB9XN",
+    "accuracy": "exact",
+    "sourceIds": [
+      "amap-eighth-route-army-wuhan-office",
+      "wuhan-culture-eighth-route-office"
+    ],
+    "notes": "高德点位对应江岸区长春街 57 号的现纪念馆。武汉市文化和旅游局确认该地址为旧址所在地，现馆在旧址修复后设立。",
+    "onDemand": true
+  }
 }

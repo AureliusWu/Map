@@ -78,6 +78,7 @@ export const locationSchema = z.strictObject({
 export const amapReferenceSchema = z.strictObject({
   poiId: z.string().regex(/^[A-Z0-9]{10}$/),
   accuracy: z.enum(["exact", "approximate"]),
+  onDemand: z.literal(true).optional(),
   sourceIds,
   notes: text,
 });

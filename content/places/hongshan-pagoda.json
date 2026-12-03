@@ -18,5 +18,12 @@
   "mediaIds": ["hongshan-pagoda-2012", "hongshan-pagoda-1905-1911-archive"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0IQ9P",
+    "accuracy": "exact",
+    "sourceIds": ["amap-hongshan-pagoda"],
+    "notes": "武珞路 549 号宝通禅寺内东北侧的洪山宝塔点位。",
+    "onDemand": true
+  }
 }

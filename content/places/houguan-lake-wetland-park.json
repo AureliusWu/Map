@@ -16,5 +16,12 @@
   "mediaIds": [],
   "sourceIds": ["caidian-houguan-wetland-overview"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-12-03"
+  "lastVerifiedAt": "2026-12-03",
+  "amapReference": {
+    "poiId": "B0FFHMMSP9",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-houguan-lake-wetland-park"],
+    "notes": "蔡甸区现有湿地公园的参考点，公园及湖泊范围按各自公开资料核对。",
+    "onDemand": true
+  }
 }

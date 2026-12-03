@@ -269,6 +269,16 @@ export default function PlaceDetail({
                     <EvidenceLinks
                       sources={repository.listSources(mapPosition.sourceIds)}
                     />
+                    {place.amapReference && (
+                      <a
+                        className="text-link"
+                        href={`https://www.amap.com/place/${place.amapReference.poiId}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        在高德查看 <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
                   </dd>
                 </div>
               </dl>

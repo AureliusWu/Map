@@ -19,8 +19,9 @@
 
 目前公开站点承载静态档案。启用真地图还需配置生产 HTTPS 代理，并用获准的 Web Key 和代理地址构建。`VITE_AMAP_WEB_KEY` 是浏览器使用的 Key。`AMAP_JS_SECURITY_CODE` 只放在本机 `.env.local` 或生产代理的密钥配置中。
 
-- 从白名单域名打开首页，验收底图及下方三个 POI 标记。
+- 从白名单域名打开首页，验收底图及资料包中已配置的 POI 标记。当前基线为 14 处。
 - 搜索或筛选档案，再点击标记，核对地点选择与结果列表联动。
+- 切换实时路况并检查开关状态。桌面和手机分别触发定位，核对首次授权、拒绝和定位后复位。到访入口核对高德页显示的地点名称和地址。
 - 模拟 SDK 或点位服务失败，确认地点档案、专题、影像和来源仍可浏览。
 
 ## 本机开发
@@ -41,7 +42,7 @@
 
 `npm run build` 生成静态产物。部署方需在站点服务端挂载 `/_AMapService`（或在 `VITE_AMAP_SERVICE_HOST` 指定一个以 `/_AMapService` 结尾的 HTTPS 代理 URL）。参照高德文档，把服务请求发往高德对应主机，并在服务端写入 `jscode`。同源代理可以避免额外的跨域配置。Vite 开发代理面向本机开发，可复用相同的 URL 约定。部署服务端的安全密钥从自身的环境变量或密钥存储读取。
 
-开发与 CI 中的模拟 SDK 覆盖地图初始化、标记、筛选、相机和脚本失败回退。接入真实环境时，用获准域名验证底图和三个点位的可用性。
+开发与 CI 中的模拟 SDK 覆盖地图初始化、标记、筛选、相机、路况开关、主动定位和脚本失败回退。接入真实环境时，用获准域名验证底图、点位及新增操作。
 
 [高德 JS API 安全密钥文档](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode) · [高德地点详情查询示例](https://lbs.amap.com/demo/javascript-api-v2/example/poi-search/details-search)
 
@@ -57,4 +58,8 @@
 
 参考[高德官方 JSAPI Skills](https://github.com/AMap-Web/amap-skills)及[官方地图交互指南](https://lbs.amap.com/api/javascript-api-v2/guide/map/map-bind)、[地图控件指南](https://lbs.amap.com/api/javascript-api-v2/guide/overlays/toolbar)。本轮应用滚轮缩放、双击缩放、双指缩放、ToolBar、Scale 和 MapType。保持 SDK 单次加载、按需声明插件及销毁地图实例；控件失败不影响档案浏览。
 
-后续按历史档案用途演进：可信坐标和 POI 校核、LabelMarker 或聚合改善密集标注、经考证的历史范围及路线、自有授权历史地图图层和今昔对照。现代卫星图不能当作历史影像；不凭空添加历史边界、坐标或图层。不额外引入统计埋点或导航功能。
+## 地图操作与到访入口
+
+- 实时路况默认关闭。开启时添加高德路况图层，关闭时移除。图层表达现代道路交通状态。[高德路况图层](https://lbs.amap.com/api/javascript-api-v2/tutorails/display-a-layer)
+- 「定位到我」在点击后申请浏览器定位。定位点显示在本次地图会话中，复位时清除。拒绝授权或服务失败时仍可浏览档案。定位坐标不写入档案、链接或本地存储。[高德定位](https://lbs.amap.com/api/javascript-api-v2/guide/services/geolocation)
+- 有高德 POI 引用的档案提供「在高德查看」。地图位置一栏继续标注参考点及史料来源，到访路线当前在高德页面继续。后续站内探索、算路和历史图层见[地图体验演进方案](MAP_EVOLUTION.md)。

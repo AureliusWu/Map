@@ -1,6 +1,6 @@
 import { city } from "../data/content";
 import type { Place } from "../domain/schema";
-import { mountAmap } from "./amap";
+import { mountAmap, requestAmapVisit } from "./amap";
 
 export type MapPlace = Pick<
   Place,
@@ -12,8 +12,23 @@ export interface MapMarkerProgress {
   loading: boolean;
 }
 
+export type MapScope = "viewport" | "nearby";
+export type VisitMode = "walk" | "bus";
+export type VisitRoute = {
+  href: string;
+  steps: string[];
+  distance?: number;
+  seconds?: number;
+};
+
 export interface MapSession {
   resetView: () => void;
+  setTraffic?: (enabled: boolean) => void;
+  locate?: () => Promise<"found" | "unavailable" | "canceled">;
+  watchScope?: (
+    scope: MapScope,
+    onChange: (ids: string[]) => void,
+  ) => () => void;
   setSelectedPlace: (id: string | null) => Promise<void>;
   showPlaces: (
     places: readonly MapPlace[],
@@ -31,6 +46,12 @@ export type MapAdapter =
         onSelect: (placeId: string) => void,
         signal: AbortSignal,
       ) => Promise<MapSession>;
+      planVisit: (
+        from: MapPlace,
+        to: MapPlace,
+        mode: VisitMode,
+        signal: AbortSignal,
+      ) => Promise<VisitRoute | null>;
     };
 
 export function createMapAdapter(config: {
@@ -43,23 +64,24 @@ export function createMapAdapter(config: {
   const host = config.serviceHost?.trim().replace(/\/$/, "");
   const securityJsCode = config.securityJsCode?.trim();
   if (!webKey) return { mode: "list-only" };
-  if (!host && securityJsCode) {
+  const withAmap = (
+    security: { serviceHost: string } | { securityJsCode: string },
+  ): MapAdapter => {
+    const settings = {
+      webKey,
+      security,
+      ...(config.initialCenter ? { initialCenter: config.initialCenter } : {}),
+    };
     return {
       mode: "map",
       mount: (container, onSelect, signal) =>
-        mountAmap(
-          {
-            webKey,
-            security: { securityJsCode },
-            ...(config.initialCenter
-              ? { initialCenter: config.initialCenter }
-              : {}),
-          },
-          container,
-          onSelect,
-          signal,
-        ),
+        mountAmap(settings, container, onSelect, signal),
+      planVisit: (from, to, mode, signal) =>
+        requestAmapVisit(settings, from, to, mode, signal),
     };
+  };
+  if (!host && securityJsCode) {
+    return withAmap({ securityJsCode });
   }
   if (!host) return { mode: "list-only" };
   if (!host.startsWith("/") && !host.startsWith("https://"))
@@ -83,22 +105,7 @@ export function createMapAdapter(config: {
   )
     return { mode: "list-only" };
 
-  return {
-    mode: "map",
-    mount: (container, onSelect, signal) =>
-      mountAmap(
-        {
-          webKey,
-          security: { serviceHost: proxy.href },
-          ...(config.initialCenter
-            ? { initialCenter: config.initialCenter }
-            : {}),
-        },
-        container,
-        onSelect,
-        signal,
-      ),
-  };
+  return withAmap({ serviceHost: proxy.href });
 }
 
 export const mapAdapter = createMapAdapter({

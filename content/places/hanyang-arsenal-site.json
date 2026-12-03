@@ -21,5 +21,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "1892 年开建"
+  "recordedPeriod": "1892 年开建",
+  "amapReference": {
+    "poiId": "B001B16QFV",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-hanyang-arsenal-site"],
+    "notes": "以龟山北路1号的汉阳造文创园定位，文创园与历史厂址的范围另见厂史资料。",
+    "onDemand": true
+  }
 }

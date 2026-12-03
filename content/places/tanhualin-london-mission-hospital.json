@@ -23,5 +23,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "清"
+  "recordedPeriod": "清",
+  "amapReference": {
+    "poiId": "B001B1ASK4",
+    "accuracy": "exact",
+    "sourceIds": ["amap-tanhualin-london-mission-hospital"],
+    "notes": "昙华林 120 号的仁济医院旧址点位。",
+    "onDemand": true
+  }
 }

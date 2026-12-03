@@ -6,6 +6,7 @@ import { formatTime } from "../../domain/time";
 import { NotFound } from "../../shared/NotFound";
 import { PageMeta } from "../../shared/PageMeta";
 import { CopyPageLink } from "../../shared/CopyPageLink";
+import { StoryVisit } from "./StoryVisit";
 
 export default function Stories({
   repository,
@@ -39,6 +40,8 @@ export default function Stories({
   }
   const story = repository.findStoryBySlug(slug);
   if (!story) return <NotFound />;
+  const start = repository.findPlaceBySlug("jianghan-customs-museum");
+  const end = repository.findPlaceBySlug("hankou-water-tower");
 
   return (
     <article className="container prose-page story-page">
@@ -52,6 +55,9 @@ export default function Stories({
       <h1>{story.title}</h1>
       <p className="intro-copy">{story.summary}</p>
       <CopyPageLink key={story.slug} path={`/stories/${story.slug}`} />
+      {story.slug === "riverfront-customs-and-banks" && start && end && (
+        <StoryVisit from={start} to={end} />
+      )}
       <ol className="story-list story-steps">
         {story.steps.map((step) => {
           const { place, events } = repository.readStoryStep(step);

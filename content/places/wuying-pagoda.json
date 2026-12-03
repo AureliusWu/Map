@@ -17,5 +17,12 @@
   "mediaIds": ["wuying-pagoda-2012"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0I622",
+    "accuracy": "exact",
+    "sourceIds": ["amap-wuying-pagoda"],
+    "notes": "洪山公园西侧的无影塔现址。高德页面使用武珞路 509 号，文物名录使用武珞路 484 号，两者均指向洪山公园内。",
+    "onDemand": true
+  }
 }

@@ -20,5 +20,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "民国（1928 年）"
+  "recordedPeriod": "民国（1928 年）",
+  "amapReference": {
+    "poiId": "B001B05205",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-xiang-jingyu-tomb"],
+    "notes": "以向警予烈士墓所在的龟山风景区定位。陵园地址为龟山北路84号。",
+    "onDemand": true
+  }
 }

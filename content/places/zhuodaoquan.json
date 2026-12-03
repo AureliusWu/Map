@@ -17,5 +17,12 @@
   "sourceIds": ["hongshan-heritage-zhuodaoquan", "hongshan-zhuodaoquan-2024"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "宋"
+  "recordedPeriod": "宋",
+  "amapReference": {
+    "poiId": "B001B08RA8",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-zhuodaoquan"],
+    "notes": "卓刀泉路 27 号现有寺院的参访参考点。古泉位置以文物档案为准。",
+    "onDemand": true
+  }
 }

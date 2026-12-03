@@ -1,0 +1,14 @@
+{
+  "id": "zhurushan-battle-site-heritage-2023",
+  "placeId": "zhurushan-battle-site",
+  "title": "列入武汉市第六批文物保护单位",
+  "description": "市政府 2023 年 12 月公布的第六批名单第 4 项登记该遗址。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

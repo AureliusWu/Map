@@ -1,0 +1,14 @@
+{
+  "id": "qingshan-first-metallurgical-compound-recorded-era",
+  "placeId": "qingshan-first-metallurgical-compound",
+  "title": "名录记载大院建筑年代",
+  "description": "第三批优秀历史建筑名录第 15 项登记大院年代。",
+  "time": {
+    "precision": "approximate",
+    "startYear": 1956
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-third-historic-buildings-qingshan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

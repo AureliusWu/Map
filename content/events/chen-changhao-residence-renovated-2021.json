@@ -1,0 +1,14 @@
+{
+  "id": "chen-changhao-residence-renovated-2021",
+  "placeId": "chen-changhao-residence",
+  "title": "陈昌浩旧居完成改造升级",
+  "description": "蔡甸区文化和旅游局在年度工作总结中记录了旧居改造升级。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "category": "renewal",
+  "sourceIds": ["caidian-culture-2021-review"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wuhan-botanical-garden-moshan-moshan-preparation",
+  "placeId": "wuhan-botanical-garden-moshan",
+  "title": "植物园筹备委员会进驻磨山",
+  "description": "园史记载磨山园址筹措及 11 月筹备人员进驻。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "category": "relocation",
+  "sourceIds": ["wuhan-botanical-garden-early-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

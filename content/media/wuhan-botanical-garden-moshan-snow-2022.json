@@ -1,0 +1,19 @@
+{
+  "id": "wuhan-botanical-garden-moshan-snow-2022",
+  "placeId": "wuhan-botanical-garden-moshan",
+  "type": "image",
+  "title": "2022 年磨山园区雪后巡查",
+  "time": {
+    "precision": "exact",
+    "startYear": 2022
+  },
+  "originalUrl": "https://wbg.cas.cn/xwdt/zxdt/202202/W020220208551104056121.png",
+  "referenceUrl": "https://wbg.cas.cn/xwdt/zxdt/202202/t20220208_6353034.html",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "中国科学院武汉植物园刊载",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["cas-wuhan-botanical-garden-moshan-snow"]
+}

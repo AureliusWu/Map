@@ -1,0 +1,14 @@
+{
+  "id": "yaojiashan-new-fourth-army-headquarters-museum-2015",
+  "placeId": "yaojiashan-new-fourth-army-headquarters",
+  "title": "姚家山抗战历史陈列馆开馆",
+  "description": "黄陂区政府资料记录 2015 年开馆。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "category": "opening",
+  "sourceIds": ["huangpi-yaojiashan-museum-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "wenjin-academy",
+  "slug": "wenjin-academy",
+  "name": "问津书院",
+  "aliases": ["新洲问津书院"],
+  "summary": "孔子河村保存的传统书院建筑。",
+  "description": "新洲区文旅资料记载问津书院位于旧街街道孔子河村，并于 2002 年列为省级文物保护单位。",
+  "category": "architecture",
+  "districts": ["新洲区"],
+  "address": "武汉市新洲区旧街街道孔子河村",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["wenjin-academy-heritage-2002"],
+  "mediaIds": [],
+  "sourceIds": ["xinzhou-wenjin-academy-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

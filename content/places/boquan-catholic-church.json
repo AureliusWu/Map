@@ -1,0 +1,24 @@
+{
+  "id": "boquan-catholic-church",
+  "slug": "boquan-catholic-church",
+  "name": "柏泉天主堂",
+  "aliases": ["柏泉天主教堂", "圣安多尼小修院"],
+  "summary": "东西湖柏泉保存的近代教堂建筑。",
+  "description": "区文旅名录将柏泉天主堂登记为清代建筑。区政府的文物古迹资料记载其于 1995 年复堂。",
+  "category": "architecture",
+  "districts": ["东西湖区"],
+  "address": "武汉市东西湖区柏泉街道红光社区柏宋路西",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["boquan-catholic-church-reopened-1995"],
+  "mediaIds": ["boquan-catholic-church-2024"],
+  "sourceIds": [
+    "dongxihu-cultural-monuments-boquan",
+    "dongxihu-heritage-inventory-boquan"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清"
+}

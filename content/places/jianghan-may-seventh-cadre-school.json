@@ -1,0 +1,23 @@
+{
+  "id": "jianghan-may-seventh-cadre-school",
+  "slug": "jianghan-may-seventh-cadre-school",
+  "name": "江汉五七干校旧址",
+  "aliases": ["汉南江汉五七干校"],
+  "summary": "湘口街道的近现代文物旧址。",
+  "description": "经开区文博名录列出江汉五七干校旧址，区级保护文件以旧址本体及周边范围为保护对象。",
+  "category": "architecture",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区湘口街道",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["jianghan-may-seventh-cadre-school-scope-2025"],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-development-relic-directory",
+    "wuhan-development-relic-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

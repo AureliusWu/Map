@@ -1,0 +1,14 @@
+{
+  "id": "jiangxia-district-museum-museum-established",
+  "placeId": "jiangxia-district-museum",
+  "title": "江夏区博物馆成立",
+  "description": "区政府资料记载 1985 年成立。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1985
+  },
+  "category": "opening",
+  "sourceIds": ["jiangxia-museum-archive-introduction"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

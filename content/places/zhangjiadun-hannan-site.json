@@ -1,0 +1,20 @@
+{
+  "id": "zhangjiadun-hannan-site",
+  "slug": "zhangjiadun-hannan-site",
+  "name": "张家墩遗址",
+  "aliases": ["汉南张家墩遗址"],
+  "summary": "汉南纱帽街道的古文化遗址。",
+  "description": "经开区公布的文博单位名录将张家墩遗址登记在乌金农场李家湾。遗址年代目前待核实。",
+  "category": "site",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区纱帽街道乌金农场纱帽大队李家湾",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["zhangjiadun-hannan-site-directory-2023"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-development-relic-directory"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

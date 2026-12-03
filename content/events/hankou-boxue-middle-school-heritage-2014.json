@@ -1,0 +1,14 @@
+{
+  "id": "hankou-boxue-middle-school-heritage-2014",
+  "placeId": "hankou-boxue-middle-school",
+  "title": "列为湖北省文物保护单位",
+  "description": "硚口区文保名录第 3 项载省级保护公布时间。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2014
+  },
+  "category": "protection",
+  "sourceIds": ["qiaokou-heritage-zongguan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

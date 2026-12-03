@@ -1,0 +1,25 @@
+{
+  "id": "qingshan-first-metallurgical-compound",
+  "slug": "qingshan-first-metallurgical-compound",
+  "name": "一冶机关大院",
+  "aliases": ["中国一冶机关大院", "青山一冶机关大院"],
+  "summary": "和平大道一带的近现代工业社区建筑群。",
+  "description": "区政府历史资料描述早期宿舍和工人俱乐部，市政府优秀历史建筑名录将大院年代记为约 1956 年。",
+  "category": "architecture",
+  "districts": ["青山区"],
+  "address": "武汉市青山区和平大道 1274 号",
+  "existence": {
+    "precision": "approximate",
+    "startYear": 1956
+  },
+  "historicalNames": [],
+  "eventIds": ["qingshan-first-metallurgical-compound-recorded-era"],
+  "mediaIds": [],
+  "sourceIds": [
+    "qingshan-first-metallurgical-compound-history",
+    "wuhan-third-historic-buildings-qingshan"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "约 1956 年"
+}

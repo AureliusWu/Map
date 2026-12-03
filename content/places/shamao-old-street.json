@@ -1,0 +1,22 @@
+{
+  "id": "shamao-old-street",
+  "slug": "shamao-old-street",
+  "name": "纱帽老街",
+  "aliases": ["汉南纱帽老街"],
+  "summary": "汉南纱帽街道保有较早街巷格局的街区。",
+  "description": "经开区首批保护资料将建街追溯至 1968 年，街区建筑以 20 世纪 70 年代初为主。",
+  "category": "district",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区纱帽街道",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1968
+  },
+  "historicalNames": [],
+  "eventIds": ["shamao-old-street-built"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-development-first-industrial-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1968 年建街"
+}

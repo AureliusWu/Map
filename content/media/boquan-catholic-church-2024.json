@@ -1,0 +1,24 @@
+{
+  "id": "boquan-catholic-church-2024",
+  "placeId": "boquan-catholic-church",
+  "type": "image",
+  "title": "2024 年柏泉天主堂外观",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/20240831-%E6%9F%8F%E6%B3%89%E5%B0%8F%E4%BF%AE%E9%99%A2-%E5%A4%A9%E4%B8%BB%E5%A0%82.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240831-%E6%9F%8F%E6%B3%89%E5%B0%8F%E4%BF%AE%E9%99%A2-%E5%A4%A9%E4%B8%BB%E5%A0%82.jpg",
+  "author": "Saigyouji-Noriko",
+  "rightsHolder": "Saigyouji-Noriko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Saigyouji-Noriko",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/boquan-catholic-church-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 848,
+  "sourceIds": ["commons-boquan-catholic-church-2024"]
+}

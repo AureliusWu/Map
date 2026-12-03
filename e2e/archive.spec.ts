@@ -465,7 +465,12 @@ test("武汉长江大桥可从两个区筛出，专题可跳到通车出处", as
 
 test("公报档案展示原文出处，异说不被当作确定年份", async ({ page }) => {
   await page.goto("/?district=%E6%96%B0%E6%B4%B2%E5%8C%BA");
-  await expect(page.getByRole("status")).toHaveText("3 个地点");
+  const districtPlaces = content.places.filter((place) =>
+    place.districts?.includes("新洲区"),
+  );
+  await expect(page.getByRole("status")).toHaveText(
+    `${districtPlaces.length} 个地点`,
+  );
   await page.getByRole("link", { name: "凤凰墩遗址", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "凤凰墩遗址",

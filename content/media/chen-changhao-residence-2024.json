@@ -1,0 +1,24 @@
+{
+  "id": "chen-changhao-residence-2024",
+  "placeId": "chen-changhao-residence",
+  "type": "image",
+  "title": "2024 年蔡甸陈昌浩旧居正门",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/20240406-%E9%99%88%E6%98%8C%E6%B5%A9%E6%97%A7%E5%B1%85-%E6%AD%A3%E9%97%A8.png",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240406-%E9%99%88%E6%98%8C%E6%B5%A9%E6%97%A7%E5%B1%85-%E6%AD%A3%E9%97%A8.png",
+  "author": "Saigyouji-Noriko",
+  "rightsHolder": "Saigyouji-Noriko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Saigyouji-Noriko",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/chen-changhao-residence-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-chen-changhao-residence-2024"]
+}

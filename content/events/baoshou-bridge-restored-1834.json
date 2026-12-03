@@ -1,0 +1,14 @@
+{
+  "id": "baoshou-bridge-restored-1834",
+  "placeId": "baoshou-bridge",
+  "title": "保寿桥重修",
+  "description": "区政府桥史记载此次重修发生于清道光十四年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1834
+  },
+  "category": "renewal",
+  "sourceIds": ["qiaokou-baoshou-bridge-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

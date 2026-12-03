@@ -1,0 +1,14 @@
+{
+  "id": "jiufengshan-cliff-inscriptions-heritage-1988",
+  "placeId": "jiufengshan-cliff-inscriptions",
+  "title": "九峰山摩崖公布为文物保护单位",
+  "description": "东湖高新区名录第 13 项登记公布年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1988
+  },
+  "category": "protection",
+  "sourceIds": ["east-lake-tech-zone-heritage-jiufeng"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

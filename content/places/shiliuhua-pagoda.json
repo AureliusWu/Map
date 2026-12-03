@@ -1,0 +1,21 @@
+{
+  "id": "shiliuhua-pagoda",
+  "slug": "shiliuhua-pagoda",
+  "name": "石榴花塔",
+  "aliases": ["汉阳公园石榴花塔"],
+  "summary": "汉阳公园内保存的塔式文物。",
+  "description": "文物普查表记载石榴花塔于 1918 年重建，1963 年搬迁至汉阳公园一带。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区建桥街道汉阳大道 78 号汉阳公园",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["shiliuhua-pagoda-rebuilt", "shiliuhua-pagoda-moved"],
+  "mediaIds": ["shiliuhua-pagoda-2021"],
+  "sourceIds": ["hanyang-third-relic-survey-page-three"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1918 年重建"
+}

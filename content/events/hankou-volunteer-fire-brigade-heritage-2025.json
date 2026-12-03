@@ -1,0 +1,14 @@
+{
+  "id": "hankou-volunteer-fire-brigade-heritage-2025",
+  "placeId": "hankou-volunteer-fire-brigade",
+  "title": "列入湖北省第九批文物保护单位",
+  "description": "省政府第九批名录第 89 项登记该建筑。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-ninth-heritage-architecture"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

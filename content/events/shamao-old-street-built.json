@@ -1,0 +1,14 @@
+{
+  "id": "shamao-old-street-built",
+  "placeId": "shamao-old-street",
+  "title": "纱帽老街开始形成",
+  "description": "保护文件附件 4 的街区说明记载 1968 年建街。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1968
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-development-first-industrial-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

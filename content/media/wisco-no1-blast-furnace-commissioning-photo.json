@@ -1,0 +1,19 @@
+{
+  "id": "wisco-no1-blast-furnace-commissioning-photo",
+  "placeId": "wisco-no1-blast-furnace",
+  "type": "image",
+  "title": "武钢一号高炉投产庆典旧影",
+  "time": {
+    "precision": "exact",
+    "startYear": 1958
+  },
+  "originalUrl": "https://www.qingshan.gov.cn/zjqs/mtqs/wlmt/201809/W020180917399480161252.jpg",
+  "referenceUrl": "https://www.qingshan.gov.cn/zjqs/mtqs/wlmt/201809/t20180917_312425.shtml",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "武汉市青山区人民政府刊载",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["qingshan-wisco-commissioning-photo"]
+}

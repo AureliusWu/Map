@@ -1,0 +1,14 @@
+{
+  "id": "qingshan-thermal-power-plant-first-unit-operating",
+  "placeId": "qingshan-thermal-power-plant",
+  "title": "青山热电厂首台机组投产",
+  "description": "市政府工业遗产介绍记录投产年月。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1957
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-qingshan-industrial-heritage-tour"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

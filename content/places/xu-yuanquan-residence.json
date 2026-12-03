@@ -1,0 +1,25 @@
+{
+  "id": "xu-yuanquan-residence",
+  "slug": "xu-yuanquan-residence",
+  "name": "徐源泉旧居",
+  "aliases": ["徐源泉公馆", "徐源泉住宅"],
+  "summary": "仓埠街道保存的近代住宅建筑。",
+  "description": "省级名录采用徐源泉旧居之名并记载 1931 年。新洲区资料介绍公馆的位置与建成历史。",
+  "category": "architecture",
+  "districts": ["新洲区"],
+  "address": "武汉市新洲区仓埠街道新洲二中校内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1931
+  },
+  "historicalNames": [],
+  "eventIds": ["xu-yuanquan-residence-built"],
+  "mediaIds": [],
+  "sourceIds": [
+    "xinzhou-xu-yuanquan-residence-overview",
+    "hubei-sixth-heritage-xinzhou-huangpi"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1931 年"
+}

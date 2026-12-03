@@ -1,0 +1,20 @@
+{
+  "id": "xianglushan-site-caidian",
+  "slug": "xianglushan-site-caidian",
+  "name": "香炉山遗址",
+  "aliases": ["蔡甸香炉山遗址"],
+  "summary": "沉湖湿地附近的考古遗址，记录了从新石器时代晚期到明清的多层活动。",
+  "description": "香炉山位于沉湖湿地一带。公开考古资料显示此处有不同时期的遗存，1985 年发现后于 1989 年进行发掘。现代山顶景观与考古遗存分别记录。",
+  "category": "site",
+  "districts": ["蔡甸区"],
+  "address": "武汉市蔡甸区沉湖湿地畔、九真山南约6公里",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [],
+  "mediaIds": [],
+  "sourceIds": ["caidian-xianglushan-excavations"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

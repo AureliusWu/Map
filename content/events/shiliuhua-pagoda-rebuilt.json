@@ -1,0 +1,14 @@
+{
+  "id": "shiliuhua-pagoda-rebuilt",
+  "placeId": "shiliuhua-pagoda",
+  "title": "石榴花塔重建",
+  "description": "汉阳区第三次文物普查编号 420105-0007 记载 1918 年重建。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1918
+  },
+  "category": "renewal",
+  "sourceIds": ["hanyang-third-relic-survey-page-three"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

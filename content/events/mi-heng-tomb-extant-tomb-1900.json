@@ -1,0 +1,14 @@
+{
+  "id": "mi-heng-tomb-extant-tomb-1900",
+  "placeId": "mi-heng-tomb",
+  "title": "现存祢衡墓登记年代为 1900 年",
+  "description": "汉阳区文物资料将龟山南麓现存墓的年代登记为清 1900 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1900
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-relic-survey-gui-shan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

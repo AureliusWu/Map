@@ -1,0 +1,25 @@
+{
+  "id": "hanyang-yongfeng-sluice",
+  "slug": "hanyang-yongfeng-sluice",
+  "name": "汉阳永丰闸",
+  "aliases": ["永丰闸"],
+  "summary": "三眼桥附近的汉阳水利遗存。",
+  "description": "汉阳区名录将永丰闸的营建年代记为 1839 年，并记载 1955 年重修。",
+  "category": "infrastructure",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区永丰街道汉蔡公路三眼桥旁",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1839
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "hanyang-yongfeng-sluice-built",
+    "hanyang-yongfeng-sluice-restored"
+  ],
+  "mediaIds": [],
+  "sourceIds": ["hanyang-relic-survey-public"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清（1839 年）"
+}

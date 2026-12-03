@@ -1,0 +1,14 @@
+{
+  "id": "dayuwan-historic-houses-heritage-2002",
+  "placeId": "dayuwan-historic-houses",
+  "title": "列为湖北省文物保护单位",
+  "description": "黄陂区名录第 2 项记载省级文保公布年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2002
+  },
+  "category": "protection",
+  "sourceIds": ["huangpi-cultural-heritage-main-register"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

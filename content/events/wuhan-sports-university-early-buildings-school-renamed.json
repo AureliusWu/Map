@@ -1,0 +1,14 @@
+{
+  "id": "wuhan-sports-university-early-buildings-school-renamed",
+  "placeId": "wuhan-sports-university-early-buildings",
+  "title": "学校更名为武汉体育学院",
+  "description": "校章沿革记录校名变更年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "category": "renaming",
+  "sourceIds": ["whsu-charter-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

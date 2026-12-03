@@ -1,0 +1,14 @@
+{
+  "id": "cug-yifu-geology-museum-yifu-building-completed",
+  "placeId": "cug-yifu-geology-museum",
+  "title": "逸夫博物馆新馆落成并更名",
+  "description": "馆方简介将新馆落成与更名记在 2003 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2003
+  },
+  "category": "construction",
+  "sourceIds": ["cug-yifu-geology-museum-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

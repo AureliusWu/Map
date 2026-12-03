@@ -1,0 +1,23 @@
+{
+  "id": "zhurushan-battle-site",
+  "slug": "zhurushan-battle-site",
+  "name": "侏儒山战役遗址",
+  "aliases": ["侏儒山抗战遗址"],
+  "summary": "横跨蔡甸两处地点的抗战遗址。",
+  "description": "武汉市第六批文保单位名录将遗址年代记为 1941—1942 年，登记桐山头和傅家山两处地址。",
+  "category": "site",
+  "districts": ["蔡甸区"],
+  "address": "武汉市蔡甸区永安街道桐山头、侏儒山街道傅家山",
+  "existence": {
+    "precision": "range",
+    "startYear": 1941,
+    "endYear": 1942
+  },
+  "historicalNames": [],
+  "eventIds": ["zhurushan-battle-site-heritage-2023"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1941—1942 年"
+}

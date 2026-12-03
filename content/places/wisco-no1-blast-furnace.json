@@ -1,0 +1,25 @@
+{
+  "id": "wisco-no1-blast-furnace",
+  "slug": "wisco-no1-blast-furnace",
+  "name": "武钢一号高炉",
+  "aliases": ["武钢第一高炉", "武钢一号高炉遗址"],
+  "summary": "青山武钢厂区保留的首座高炉。",
+  "description": "武汉市政府资料记载，工程于 1957 年 7 月 1 日开工、1958 年 9 月 13 日建成投产。区景区介绍将一号高炉列为武钢文化旅游区的核心遗存。",
+  "category": "infrastructure",
+  "districts": ["青山区"],
+  "address": "武汉市青山区冶金大道 417 号武钢文化旅游区内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1958
+  },
+  "historicalNames": [],
+  "eventIds": ["wisco-no1-blast-furnace-commissioned"],
+  "mediaIds": ["wisco-no1-blast-furnace-commissioning-photo"],
+  "sourceIds": [
+    "wuhan-qingshan-industrial-heritage-tour",
+    "qingshan-wisco-tour-location"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1958 年建成投产"
+}

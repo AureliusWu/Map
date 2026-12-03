@@ -1,0 +1,25 @@
+{
+  "id": "hankou-volunteer-fire-brigade",
+  "slug": "hankou-volunteer-fire-brigade",
+  "name": "汉口义勇消防联合会旧址",
+  "aliases": ["汉口义勇消防联合会", "汉口消防钟楼"],
+  "summary": "原在安徽街的近代民间消防建筑。",
+  "description": "区地方资料列安徽街 5 号为原址。武汉市城管资料记载建筑经两次向东平移，现保存在消防主题公园。",
+  "category": "architecture",
+  "districts": ["硚口区"],
+  "address": "武汉市硚口区云尚·武汉国际时尚中心旁消防主题公园",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-volunteer-fire-brigade-heritage-2025"],
+  "mediaIds": ["hankou-volunteer-fire-brigade-2024"],
+  "sourceIds": [
+    "qiaokou-volunteer-fire-brigade-history",
+    "wuhan-fire-brigade-building-relocation",
+    "hubei-ninth-heritage-architecture"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "民国早期"
+}

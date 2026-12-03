@@ -1,0 +1,24 @@
+{
+  "id": "baoshou-bridge-2021",
+  "placeId": "baoshou-bridge",
+  "type": "image",
+  "title": "2021 年汉正街保寿桥",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/%E4%BF%9D%E5%AF%BF%E6%A1%A5_20211006.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BF%9D%E5%AF%BF%E6%A1%A5_20211006.jpg",
+  "author": "红渡厨",
+  "rightsHolder": "红渡厨",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "红渡厨",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/baoshou-bridge-2021.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-baoshou-bridge-2021"]
+}

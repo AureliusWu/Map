@@ -1,0 +1,14 @@
+{
+  "id": "baiquan-ancient-well-heritage-1983",
+  "placeId": "baiquan-ancient-well",
+  "title": "列为武汉市文物保护单位",
+  "description": "东西湖区政府《文物古迹》第一节记载保护年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1983
+  },
+  "category": "protection",
+  "sourceIds": ["dongxihu-cultural-monuments-boquan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

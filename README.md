@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉的城市历史档案，收录地点和逐条带出处的历史时间轴。地点档案和影像馆可按汉口、武昌、汉阳三镇分区与所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。[浏览武汉档案](https://chronomap-wuhan.dazzlingmodel.chatgpt.site/)
+武汉的城市历史档案，收录地点和逐条带出处的历史时间轴。地点档案和影像馆可按汉口、武昌、汉阳三镇分区与所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。[GitHub Pages](https://aureliuswu.github.io/Map/) · [ChatGPT Sites](https://chronomap-wuhan.dazzlingmodel.chatgpt.site/)
 
 ## 本地运行
 
@@ -33,6 +33,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 
 ## 网站部署
+
+两个公开入口独立发布。GitHub Pages 版可用 [deployment.json](https://aureliuswu.github.io/Map/deployment.json) 核对线上版本和提交，不能据此推断 Sites 版的版本。
 
 Release 的 `-pages.zip` 可直接上传至 Cloudflare Pages，使用平台分配的 `.pages.dev` 网址。详见[部署说明](docs/DEPLOYMENT.md)。
 

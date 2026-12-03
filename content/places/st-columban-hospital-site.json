@@ -23,5 +23,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "民国时期"
+  "recordedPeriod": "民国时期",
+  "amapReference": {
+    "poiId": "B001B071CZ",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-st-columban-hospital-site"],
+    "notes": "以旧址所在的武汉市第五医院院区定位，旧址建筑在院内。",
+    "onDemand": true
+  }
 }

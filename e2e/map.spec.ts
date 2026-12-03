@@ -25,31 +25,93 @@ const mockSdk = `
       off(event, callback) {
         this.host.removeEventListener("mock-map-" + event, callback);
       }
-      add(markers) {
-        for (const marker of markers) this.host.append(marker.content);
+      add(overlays) {
+        for (const overlay of [overlays].flat()) {
+          if (overlay.content) this.host.append(overlay.content);
+          else overlay.setMap(this);
+        }
       }
-      remove(markers) {
-        for (const marker of markers) marker.content.remove();
+      remove(overlays) {
+        for (const overlay of [overlays].flat()) {
+          if (overlay.content) overlay.content.remove();
+          else overlay.setMap(null);
+        }
       }
       destroy() { this.host.replaceChildren(); }
-      getZoom() { return this.zoom; }
+      getZoom() { return Number(this.host.dataset.mockZoom || this.zoom); }
+      lngLatToContainer(point) { return { x: (point.lng - 114) * 200, y: (point.lat - 30) * 200 }; }
+      getCenter() { return { lng: Number(this.host.dataset.scopeLng || 114), lat: 30 }; }
+      getBounds() {
+        const { lng } = this.getCenter();
+        return {
+          getSouthWest: () => ({ lng: lng - 0.01, lat: 29.99 }),
+          getNorthEast: () => ({ lng: lng + 0.01, lat: 30.01 })
+        };
+      }
       setFitView() { this.host.dataset.camera = "all"; }
-      setZoomAndCenter(zoom) { this.host.dataset.camera = String(zoom); }
+      setCenter(center) { this.host.dataset.center = String(center); }
+      setZoomAndCenter(zoom, center) {
+        this.host.dataset.camera = String(zoom);
+        this.zoom = zoom;
+        delete this.host.dataset.mockZoom;
+        this.setCenter(center);
+        this.host.dispatchEvent(new Event("mock-map-zoomend"));
+      }
     },
     ToolBar: class { name = "toolbar"; },
     Scale: class { name = "scale"; },
     MapType: class { name = "maptype"; },
+    LngLat: class { constructor(lng, lat) { this.lng = lng; this.lat = lat; } },
+    Walking: class {
+      search(_from, _to, done) {
+        done("complete", { routes: [{ distance: 1200, time: 1020, steps: [{ instruction: "沿步行街前行" }] }] });
+      }
+    },
+    Transfer: class {
+      search(_from, _to, done) { done("no_data", null); }
+    },
+    TileLayer: {
+      Traffic: class {
+        setMap(map) {
+          if (this.map && !map) delete this.map.host.dataset.traffic;
+          this.map = map;
+          if (map) this.show();
+        }
+        show() { if (this.map) this.map.host.dataset.traffic = "on"; }
+        hide() { if (this.map) delete this.map.host.dataset.traffic; }
+      }
+    },
+    plugin(names, callback) {
+      if ([names].flat().includes("AMap.Geolocation")) {
+        const state = document.documentElement.dataset;
+        state.geoPlugin = "loaded";
+        window.AMap.Geolocation = class {
+          constructor(options) { state.geoNoIpLocate = String(options.noIpLocate); }
+          getCurrentPosition(done) {
+            state.geoRequests = String(Number(state.geoRequests ?? 0) + 1);
+            queueMicrotask(() => {
+              if (state.geoResult === "denied") done("error", { message: "permission denied" });
+              else done("complete", { position: { lng: 114.31, lat: 30.61 } });
+            });
+          }
+        };
+      }
+      queueMicrotask(callback);
+    },
     Marker: class {
       constructor({ content }) { this.content = content; }
       setzIndex() {}
+      hide() { this.content.hidden = true; }
+      show() { this.content.hidden = false; }
     },
     PlaceSearch: class {
       getDetails(id, callback) {
         const error = window.mockPoiError?.(id);
+        const location = window.mockPoiLocation?.(id) ?? { lng: 114, lat: 30 };
         setTimeout(() => {
           if (error) callback("error", error);
           else callback("complete", {
-            poiList: { pois: [{ id, location: { lng: 114, lat: 30 } }] }
+            poiList: { pois: [{ id, location }] }
           });
         }, 25);
       }
@@ -57,6 +119,98 @@ const mockSdk = `
   };
   window.chronomapAmapReady();
 `;
+
+test("延迟点位按需定位，视野和附近筛选随地图更新", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      mockPoiLocation: (id: string) => ({
+        lng: id === "B0FFK4IHIB" ? 114.2 : 114,
+        lat: 30,
+      }),
+    });
+  });
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const archive = page.getByRole("region", { name: "地点档案" });
+  await expect(map.getByRole("button")).toHaveCount(14, { timeout: 10_000 });
+  await expect(map.getByRole("button", { name: /巴公房子/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "在地图查看巴公房子" }).click();
+  await expect(map.getByRole("button", { name: /巴公房子/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByRole("button", { name: "当前视野" }).click();
+  await expect(page).toHaveURL(/view=viewport/);
+  await expect(
+    archive.getByRole("link", { name: "巴公房子", exact: true }),
+  ).toHaveCount(0);
+  await map.evaluate((element) => {
+    element.dataset.scopeLng = "114.2";
+    element.dispatchEvent(new Event("mock-map-moveend"));
+  });
+  await expect(archive.getByRole("status")).toHaveText("1 个地点");
+  await expect(
+    archive.getByRole("link", { name: "巴公房子", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "附近档案" }).click();
+  await expect(page).toHaveURL(/view=nearby/);
+  await expect(archive.getByRole("status")).toHaveText("1 个地点");
+  await page.getByRole("button", { name: "回到全部点位" }).click();
+  await expect(page).not.toHaveURL(/[?&](?:pin|view)=/);
+  await expect(archive.getByRole("status")).toHaveText(`${placeCount} 个地点`);
+});
+
+test("低缩放聚合批量加载的点位，点击后重新展示单点", async ({ page }) => {
+  await page.clock.install();
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  const more = page.getByRole("button", { name: "定位更多地点" });
+  await expect(more).toBeVisible();
+  await page.clock.runFor(7_000);
+  await expect(map.getByRole("button")).toHaveCount(14);
+  await more.click();
+  await page.clock.runFor(5_000);
+  await expect(map.getByRole("button")).toHaveCount(22);
+  await map.evaluate((element) => {
+    element.dataset.mockZoom = "12";
+    element.dispatchEvent(new Event("mock-map-zoomend"));
+  });
+  const cluster = map.getByRole("button", { name: "放大查看 22 个地点" });
+  await expect(cluster).toBeVisible();
+  await cluster.click();
+  await expect(cluster).toHaveCount(0);
+  await expect(map.getByRole("button")).toHaveCount(22);
+});
+
+test("专题按需计算步行，公交无结果时可交给高德", async ({ page }) => {
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/stories/riverfront-customs-and-banks");
+  const itinerary = page.getByRole("region", { name: "沿江到访路线" });
+  await expect(
+    itinerary.getByRole("link", { name: "江汉关博物馆 · 高德地点页" }),
+  ).toHaveAttribute("href", /B001B08BC3$/);
+  await itinerary.getByRole("button", { name: "查询到访路线" }).click();
+  await expect(itinerary.getByRole("status")).toContainText("约 17 分钟");
+  await expect(itinerary.getByText("沿步行街前行")).toBeVisible();
+  await expect(
+    itinerary.getByRole("link", { name: "在高德打开路线" }),
+  ).toHaveAttribute("href", /mode=walk/);
+  await itinerary.getByLabel("交通方式").selectOption("bus");
+  await expect(itinerary.getByText("沿步行街前行")).toHaveCount(0);
+  await itinerary.getByRole("button", { name: "查询到访路线" }).click();
+  await expect(itinerary.getByRole("status")).toContainText("站内路线暂不可用");
+  await expect(
+    itinerary.getByRole("link", { name: "在高德打开路线" }),
+  ).toHaveAttribute("href", /mode=bus/);
+});
 
 test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.route(sdkUrl, async (route) => {
@@ -113,6 +267,55 @@ test("已配置地图时定位、选中和筛选同步", async ({ page }) => {
   await page.keyboard.press("Home");
   await expect(page.getByLabel("档案年代")).toHaveValue("");
   await expect(map.getByRole("button")).toHaveCount(14);
+});
+
+test("实时路况和按需定位保留档案筛选和选中点位", async ({ page }) => {
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/?town=hankou&q=汉口水塔&pin=hankou-water-tower");
+  const map = page.getByLabel("地点地图");
+  const pin = map.getByRole("button", { name: "汉口水塔", exact: true });
+  const traffic = page.getByRole("button", { name: "实时路况", exact: true });
+  const locate = page.getByRole("button", { name: "定位到我", exact: true });
+  const state = page.locator("html");
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  const filteredUrl = page.url();
+
+  await expect(traffic).toHaveAttribute("aria-pressed", "false");
+  await expect(map).not.toHaveAttribute("data-traffic");
+  await expect(state).not.toHaveAttribute("data-geo-plugin");
+  await expect(state).not.toHaveAttribute("data-geo-requests");
+  await traffic.click();
+  await expect(traffic).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-traffic", "on");
+  await traffic.click();
+  await expect(traffic).toHaveAttribute("aria-pressed", "false");
+  await expect(map).not.toHaveAttribute("data-traffic");
+  await expect(state).not.toHaveAttribute("data-geo-requests");
+
+  await state.evaluate((element) => (element.dataset.geoResult = "denied"));
+  await locate.click();
+  await expect(state).toHaveAttribute("data-geo-requests", "1");
+  await expect(state).toHaveAttribute("data-geo-no-ip-locate", "3");
+  await expect(page.getByText("定位失败，仍可浏览档案。")).toBeVisible();
+  await expect(map).toHaveAttribute("data-center", "114,30");
+
+  await state.evaluate((element) => delete element.dataset.geoResult);
+  await locate.click();
+  await expect(state).toHaveAttribute("data-geo-requests", "2");
+  await expect(page.getByText("定位成功", { exact: false })).toBeVisible();
+  await expect(map).toHaveAttribute("data-center", "114.31,30.61");
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("档案分区")).toHaveValue("hankou");
+  await expect(page.getByRole("searchbox")).toHaveValue("汉口水塔");
+  await expect(page).toHaveURL(filteredUrl);
+
+  await page.getByRole("link", { name: "查看档案 · 汉口水塔" }).click();
+  await expect(page.getByRole("link", { name: "在高德查看" })).toHaveAttribute(
+    "href",
+    "https://www.amap.com/place/B001B18OIZ",
+  );
 });
 
 test("点位分批加载时可提前选中并保留视图", async ({ page }) => {

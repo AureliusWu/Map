@@ -21,6 +21,10 @@ Pages 包内只有浏览站静态文件。编辑台和 SQLite 通过仓库源码
 
 ## GitHub Pages
 
-公开仓库可在 Settings → Pages 将 Source 设置为 GitHub Actions。`pages.yml` 在主分支更新时构建并发布 `/Map/` 子路径版本。测试地图可使用仓库 Actions secrets `AMAP_WEB_KEY` 和 `AMAP_TEST_SECURITY_CODE`，两者均未配置时站点保持档案列表模式。直连测试凭据会进入公开网页构建产物，测试结束后必须注销 Key、移除 secrets 并重新部署。高德域名白名单为 `aureliuswu.github.io`。
+公开仓库可在 Settings → Pages 将 Source 设置为 GitHub Actions。`pages.yml` 在主分支更新时构建并发布 `/Map/` 子路径版本。高德域名白名单为 `aureliuswu.github.io`。
 
-部署后可通过 `/Map/deployment.json` 核对版本和提交。主分支 CI 通过后会保留两份下载包及其 SHA-256 校验文件，供发布 GitHub Release 使用。
+- 正式代理使用仓库 Actions variable `AMAP_SERVICE_HOST` 与 secret `AMAP_WEB_KEY`。变量填写已部署的 HTTPS 绝对地址，以 `/_AMapService` 结尾。配套安全密钥由代理运行环境保存。部署工作流将读取代理地址并检查构建产物。
+- 临时直连使用 `AMAP_WEB_KEY` 和 `AMAP_TEST_SECURITY_CODE`，会把测试安全码写进可读的前端包。代理配置后优先使用代理，联调结束后轮换测试凭据。
+- 无地图配置时发布档案列表模式。
+
+部署后可通过 `/Map/deployment.json` 核对版本、提交和 `mapMode`。主分支 CI 通过后会保留两份下载包及其 SHA-256 校验文件，供发布 GitHub Release 使用。

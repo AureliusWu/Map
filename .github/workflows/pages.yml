@@ -31,14 +31,51 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: actions/configure-pages@v5
+      - name: Resolve map configuration
+        id: map_config
+        env:
+          AMAP_KEY: ${{ secrets.AMAP_WEB_KEY }}
+          AMAP_TEST_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+          AMAP_SERVICE_HOST: ${{ vars.AMAP_SERVICE_HOST }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from "node:fs";
+          const key = process.env.AMAP_KEY?.trim();
+          const testCode = process.env.AMAP_TEST_CODE?.trim();
+          const configuredHost = process.env.AMAP_SERVICE_HOST?.trim() || "";
+          let mode = "list-only";
+          let serviceHost = "";
+          if (configuredHost) {
+            if (!key) throw Error("AMap proxy requires AMAP_WEB_KEY");
+            const parsed = URL.canParse(configuredHost) ? new URL(configuredHost) : null;
+            if (
+              !parsed || !configuredHost.startsWith("https://") ||
+              /[\s?#]/u.test(configuredHost) || parsed.username || parsed.password ||
+              !parsed.pathname.endsWith("/_AMapService")
+            ) {
+              throw Error("AMAP_SERVICE_HOST must be an absolute HTTPS URL ending in /_AMapService without credentials, query or fragment");
+            }
+            mode = "proxy";
+            serviceHost = parsed.href;
+          } else if (key && testCode) {
+            mode = "test-direct";
+          } else if (key || testCode) {
+            throw Error("Configure AMAP_SERVICE_HOST with AMAP_WEB_KEY for production, or both test-direct credentials for temporary testing");
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nenabled=${mode !== "list-only"}\nservice_host=${serviceHost}\n`);
+          console.log("Pages map mode: " + mode);
+          if (mode === "test-direct") console.log("::warning::Temporary test-direct map. The test security code is browser-visible.");
+          NODE
       - name: Build website
         env:
           CHRONOMAP_BASE: /Map/
-          VITE_AMAP_WEB_KEY: ${{ secrets.AMAP_WEB_KEY }}
-          VITE_AMAP_TEST_SECURITY_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
-          VITE_AMAP_SERVICE_HOST: ""
+          VITE_AMAP_WEB_KEY: ${{ steps.map_config.outputs.enabled == 'true' && secrets.AMAP_WEB_KEY || '' }}
+          VITE_AMAP_TEST_SECURITY_CODE: ${{ steps.map_config.outputs.mode == 'test-direct' && secrets.AMAP_TEST_SECURITY_CODE || '' }}
+          VITE_AMAP_SERVICE_HOST: ${{ steps.map_config.outputs.service_host }}
         run: npm run build
       - name: Check deployable files
+        env:
+          AMAP_MODE: ${{ steps.map_config.outputs.mode }}
         run: |
           test -s dist/index.html
           test -s dist/404.html
@@ -47,28 +84,36 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
           const { version } = JSON.parse(readFileSync("package.json", "utf8"));
-          const deployment = { commit: process.env.GITHUB_SHA, version };
+          const deployment = { commit: process.env.GITHUB_SHA, version, mapMode: process.env.AMAP_MODE };
           writeFileSync("dist/deployment.json", JSON.stringify(deployment) + "\n");
           NODE
       - name: Verify map configuration in compiled assets
-        id: map_config
         env:
+          AMAP_MODE: ${{ steps.map_config.outputs.mode }}
           AMAP_KEY: ${{ secrets.AMAP_WEB_KEY }}
-          AMAP_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+          AMAP_TEST_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
+          AMAP_SERVICE_HOST: ${{ steps.map_config.outputs.service_host }}
         run: |
           node --input-type=module <<'NODE'
-          import { readdirSync, readFileSync, appendFileSync } from "node:fs";
+          import { readdirSync, readFileSync } from "node:fs";
+          const mode = process.env.AMAP_MODE;
           const key = process.env.AMAP_KEY?.trim();
-          const code = process.env.AMAP_CODE?.trim();
-          if (Boolean(key) !== Boolean(code)) throw Error("Incomplete AMap configuration");
-          const enabled = Boolean(key && code);
-          if (enabled) {
-            const js = readdirSync("dist/assets").filter((name) => name.endsWith(".js"))
-              .map((name) => readFileSync("dist/assets/" + name, "utf8")).join("\n");
-            if (!js.includes(key) || !js.includes(code)) throw Error("AMap configuration missing from browser bundle");
+          const testCode = process.env.AMAP_TEST_CODE?.trim();
+          const host = process.env.AMAP_SERVICE_HOST;
+          const js = readdirSync("dist/assets").filter((name) => name.endsWith(".js"))
+            .map((name) => readFileSync("dist/assets/" + name, "utf8")).join("\n");
+          if (mode !== "list-only" && (!key || !js.includes(key))) {
+            throw Error("AMap Web Key missing from the browser bundle");
           }
-          appendFileSync(process.env.GITHUB_OUTPUT, "enabled=" + enabled + "\n");
-          console.log("AMap configuration embedded: " + enabled);
+          if (mode === "test-direct") {
+            if (!testCode || !js.includes(testCode)) throw Error("AMap test code missing from the browser bundle");
+          } else if (testCode && js.includes(testCode)) {
+            throw Error("AMap test code found in the browser bundle outside test-direct mode");
+          }
+          if (mode === "proxy" && (!host || !js.includes(host))) {
+            throw Error("AMap service host missing from the browser bundle");
+          }
+          console.log("Compiled map configuration verified for " + mode);
           NODE
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -99,6 +144,7 @@ jobs:
         if: steps.map_config.outputs.enabled == 'true'
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          AMAP_MODE: ${{ steps.map_config.outputs.mode }}
         run: |
           node --input-type=module <<'NODE'
           import { readFile } from "node:fs/promises";
@@ -111,7 +157,7 @@ jobs:
             try {
               const response = await fetch(base + "deployment.json?v=" + expected, { cache: "no-store" });
               const deployment = response.ok ? await response.json() : null;
-              published = deployment?.commit === expected && deployment.version === version;
+              published = deployment?.commit === expected && deployment.version === version && deployment.mapMode === process.env.AMAP_MODE;
             } catch {}
             if (published) break;
             await new Promise((resolve) => setTimeout(resolve, 5000));
@@ -162,6 +208,16 @@ jobs:
             }
             console.log("Live wheel zoom out: passed; before=" + initialZoom + "; after=" + await map.getAttribute("data-zoom"));
             await page.getByRole("button", { name: "回到全部点位" }).click();
+            const viewport = page.getByRole("button", { name: "当前视野", exact: true });
+            await viewport.click();
+            await page.waitForURL(/view=viewport/);
+            if (await viewport.getAttribute("aria-pressed") !== "true") throw Error("Viewport filter did not activate");
+            await page.getByRole("button", { name: "附近档案", exact: true }).click();
+            await page.waitForURL(/view=nearby/);
+            await page.getByRole("button", { name: "回到全部点位" }).click();
+            await page.getByRole("searchbox").fill("巴公房子");
+            await map.getByRole("button", { name: /巴公房子/ }).waitFor({ state: "visible", timeout: 20000 });
+            console.log("Live viewport filters and on-demand point: passed");
             await page.setViewportSize({ width: 390, height: 844 });
             await page.getByLabel("地点地图").scrollIntoViewIfNeeded();
             if (!await page.getByLabel("地点地图").isVisible()) throw Error("Mobile map missing");

@@ -17,5 +17,12 @@
   "sourceIds": ["jiangan-heritage-register", "wuhan-lihuangpi-protection"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",
-  "districts": ["江岸区"]
+  "districts": ["江岸区"],
+  "amapReference": {
+    "poiId": "B0FFK4IHIB",
+    "accuracy": "exact",
+    "sourceIds": ["amap-banov-mansion"],
+    "notes": "高德点位对应江岸区洞庭街 73 号的巴公房子。",
+    "onDemand": true
+  }
 }

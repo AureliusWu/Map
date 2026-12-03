@@ -18,5 +18,12 @@
   "sourceIds": ["hanyang-cultural-heritage-survey"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "清（1812 年）"
+  "recordedPeriod": "清（1812 年）",
+  "amapReference": {
+    "poiId": "B0FFIJP0UN",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-dabieshan-cliff-inscriptions"],
+    "notes": "高德标注龟山风景区内的汉阳大别山摩崖，作为现存石刻的参考点。",
+    "onDemand": true
+  }
 }

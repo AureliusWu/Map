@@ -22,5 +22,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",
-  "address": "武汉市江汉区中山大道708号"
+  "address": "武汉市江汉区中山大道708号",
+  "amapReference": {
+    "poiId": "B001B1C4PA",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-national-government-site"],
+    "notes": "高德点位指向江汉区中山大道 708 号南洋大楼内的旧址，公开页面的地址细化为三层。",
+    "onDemand": true
+  }
 }

@@ -17,5 +17,12 @@
   "mediaIds": ["changchun-temple-2011"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0J0B9",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-changchun-temple"],
+    "notes": "武珞路 269 号长春观建筑群的参访参考点。",
+    "onDemand": true
+  }
 }

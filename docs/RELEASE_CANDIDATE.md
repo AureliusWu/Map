@@ -1,14 +1,14 @@
-# ChronoMap v3.1.0
+# ChronoMap v3.2.0-alpha.1
 
-- 高德返回点位后即可在地图上定位和打开档案，未完成的查询继续在后台处理。切换筛选时，地图同步切换到当前档案组。
-- 从搜索或筛选结果进入地点详情，跳转页内史料出处后返回，仍保留此前的筛选。来源、事件和影像的片段链接可直接打开。
-- GitHub Pages 提供当前版本及部署提交。两份 ZIP 由主分支 CI 构建，并附有 SHA-256 校验文件。
-- 更新 ESLint 使用的开发依赖 `cross-spawn` 至 7.1.2。[GitHub 安全公告](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+- 武汉 154 处地点中已有 42 处配置高德 POI 参考。新补的 28 处附高德详情来源，按需查询。
+- 探索页支持当前视野、附近档案、低缩放聚合、实时路况及主动定位。地点详情可打开高德地点页。
+- 「江岸上的海关与银行」增加江汉关博物馆至汉口水塔的现代到访查询，支持步行、公交及高德地图交接。
+- GitHub Pages 根据配置选择安全代理、临时直连或列表模式，通过 `deployment.json` 公开报告版本、提交与地图模式。[部署说明](DEPLOYMENT.md)
 
-武汉档案包括 100 处地点、124 条事件、31 项影像资料、75 项来源和 6 个专题。其中 24 张授权照片可在站内浏览，真实地图配置了 14 个点位。公开站点的高德接入仍处于测试阶段。[高德接入](https://github.com/AureliusWu/Map/blob/v3.1.0/docs/AMAP.md)
+包内有 154 处地点、185 条事件、174 项影像、310 条来源和 7 篇专题。正式代理、真实设备到访验收及武汉历史图层的许可与配准见[下一轮更新方案](MAP_EVOLUTION.md#下一轮更新方案2026-12-03)。
 
-## 下载
+## 下载包
 
-- `ChronoMap-v3.1.0-pages.zip` 可上传至 Cloudflare Pages。[部署说明](https://github.com/AureliusWu/Map/blob/v3.1.0/docs/DEPLOYMENT.md)
-- `ChronoMap-v3.1.0.zip` 支持离线检索、浏览图谱和下载关系数据。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs`，打开 <http://127.0.0.1:4174>。原始出处外链需联网。
-- `SHA256SUMS.txt` 记录两份 ZIP 的摘要。
+- `ChronoMap-v3.2.0-alpha.1-pages.zip` 为静态站点包，默认可浏览档案。[部署说明](DEPLOYMENT.md)
+- `ChronoMap-v3.2.0-alpha.1.zip` 支持离线检索。解压后用 Node.js 24 运行 `node scripts/serve-preview.mjs`，打开 <http://127.0.0.1:4174>。
+- `SHA256SUMS.txt` 由主分支 CI 为两份 ZIP 生成。

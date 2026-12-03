@@ -19,5 +19,12 @@
   "sourceIds": ["wuhan-culture-central-office"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",
-  "districts": ["江岸区"]
+  "districts": ["江岸区"],
+  "amapReference": {
+    "poiId": "B0FFIZQD7F",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-cpc-central-office"],
+    "notes": "高德点位对应江岸区胜利街 163 号的纪念馆。馆方旧址群跨多个门牌，地图以该点作为参访参考。",
+    "onDemand": true
+  }
 }

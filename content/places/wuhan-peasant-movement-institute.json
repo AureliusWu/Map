@@ -18,5 +18,12 @@
   "mediaIds": ["wuhan-peasant-movement-institute-2019"],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0FFG28LQ0",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-peasant-movement-institute"],
+    "notes": "红巷 13 号的武昌农民运动讲习所旧址纪念馆参访参考点。",
+    "onDemand": true
+  }
 }

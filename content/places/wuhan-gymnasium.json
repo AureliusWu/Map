@@ -18,5 +18,12 @@
   "mediaIds": ["wuhan-gymnasium-2018"],
   "sourceIds": ["wuhan-municipal-heritage-sixth-gazette"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0J02C",
+    "accuracy": "exact",
+    "sourceIds": ["amap-wuhan-gymnasium"],
+    "notes": "高德点位对应硚口区解放大道 612 号的武汉体育馆。",
+    "onDemand": true
+  }
 }

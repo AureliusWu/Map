@@ -17,5 +17,12 @@
   "mediaIds": ["mi-heng-tomb-2024"],
   "sourceIds": ["hanyang-relic-survey-gui-shan"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-12-03"
+  "lastVerifiedAt": "2026-12-03",
+  "amapReference": {
+    "poiId": "B0FFFYY2KE",
+    "accuracy": "exact",
+    "sourceIds": ["amap-mi-heng-tomb"],
+    "notes": "龟山南麓现存祢衡墓的位置。",
+    "onDemand": true
+  }
 }

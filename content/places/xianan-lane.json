@@ -20,5 +20,12 @@
     "wuhan-xianan-lane-renewal-report"
   ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B0FFIPHLDP",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-xianan-lane"],
+    "notes": "高德点位对应江岸区鄱阳街 21 号的咸安坊，作为里分建筑群的游览参考点。",
+    "onDemand": true
+  }
 }

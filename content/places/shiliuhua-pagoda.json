@@ -17,5 +17,12 @@
   "sourceIds": ["hanyang-third-relic-survey-page-three"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "1918 年重建"
+  "recordedPeriod": "1918 年重建",
+  "amapReference": {
+    "poiId": "B001B0J04R",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-shiliuhua-pagoda"],
+    "notes": "以石榴花塔现所在的汉阳公园定位，公园点位供到访参考。",
+    "onDemand": true
+  }
 }

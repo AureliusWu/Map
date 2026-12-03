@@ -21,5 +21,12 @@
   ],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-12-03",
-  "recordedPeriod": "1956 年筹建"
+  "recordedPeriod": "1956 年筹建",
+  "amapReference": {
+    "poiId": "B001B0IRKH",
+    "accuracy": "approximate",
+    "sourceIds": ["amap-wuhan-botanical-garden-moshan"],
+    "notes": "鲁磨路北端特 1 号的磨山园区参考点。",
+    "onDemand": true
+  }
 }

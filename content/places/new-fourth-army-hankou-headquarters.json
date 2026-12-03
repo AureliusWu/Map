@@ -18,5 +18,15 @@
   "mediaIds": ["new-fourth-army-hankou-headquarters-2019"],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-11-21",
+  "amapReference": {
+    "poiId": "B001B0IK9M",
+    "accuracy": "approximate",
+    "sourceIds": [
+      "amap-new-fourth-army-hankou-headquarters",
+      "wuhan-heroes-road-historical-sites"
+    ],
+    "notes": "高德点位在江岸区胜利街 332 至 352 号的旧址相关建筑范围内。武汉市政府门户报道指明其中胜利街 332 号为历史地址。",
+    "onDemand": true
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "id": "zhongshan-warship-museum",
+  "slug": "zhongshan-warship-museum",
+  "name": "武汉市中山舰博物馆",
+  "aliases": ["中山舰博物馆", "中山舰纪念区"],
+  "summary": "江夏金口以中山舰及出水文物为主题的纪念博物馆。",
+  "description": "市文旅局介绍博物馆的文物与基本陈列。中国新闻网记录 2011 年 9 月 26 日纪念区对外开放。",
+  "category": "museum",
+  "districts": ["江夏区"],
+  "address": "武汉市江夏区金口街中山舰路特 1 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "historicalNames": [],
+  "eventIds": ["zhongshan-warship-museum-memorial-site-opened"],
+  "mediaIds": [],
+  "sourceIds": [
+    "wuhan-zhongshan-warship-museum-profile",
+    "chinanews-zhongshan-memorial-opening"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "2011 年纪念区开放"
+}

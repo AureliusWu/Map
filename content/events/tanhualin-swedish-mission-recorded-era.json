@@ -1,0 +1,14 @@
+{
+  "id": "tanhualin-swedish-mission-recorded-era",
+  "placeId": "tanhualin-swedish-mission",
+  "title": "瑞典教区旧址名录记载年代",
+  "description": "武汉市优秀历史建筑名录登记的年代为 1890 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1890
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-second-historic-buildings-swedish"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

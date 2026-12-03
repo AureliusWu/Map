@@ -1,0 +1,25 @@
+{
+  "id": "cug-yifu-geology-museum",
+  "slug": "cug-yifu-geology-museum",
+  "name": "中国地质大学逸夫博物馆",
+  "aliases": ["地大逸夫博物馆", "中国地质大学（武汉）逸夫博物馆"],
+  "summary": "中国地质大学（武汉）的地质学专题博物馆。",
+  "description": "馆方介绍前身武汉地质学院博物馆于 1982 年对外开放，2003 年新馆落成并更名，现址见馆方联系方式。",
+  "category": "museum",
+  "districts": ["洪山区"],
+  "address": "武汉市洪山区鲁磨路 388 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 2003
+  },
+  "historicalNames": [],
+  "eventIds": ["cug-yifu-geology-museum-yifu-building-completed"],
+  "mediaIds": ["cug-yifu-geology-museum-2008"],
+  "sourceIds": [
+    "cug-yifu-geology-museum-history",
+    "cug-yifu-geology-museum-address"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "2003 年新馆落成"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "wuhan-cpc-central-office-2018",
+  "placeId": "wuhan-cpc-central-office",
+  "type": "image",
+  "title": "2018 年武汉中共中央机关旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2018
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80.jpg",
+  "author": "霧島聖",
+  "rightsHolder": "霧島聖",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "霧島聖",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wuhan-cpc-central-office-2018.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-wuhan-cpc-central-office-2018"]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "jiufengshan-cliff-inscriptions",
+  "slug": "jiufengshan-cliff-inscriptions",
+  "name": "九峰山摩崖",
+  "aliases": ["九峰山摩崖石刻"],
+  "summary": "九峰山保存的明代摩崖题刻。",
+  "description": "高新区名录记年代为明代，1988 年公布为文物保护单位。市政府保护范围通知列明摩崖所在地。",
+  "category": "architecture",
+  "districts": ["东湖高新区"],
+  "address": "武汉东湖高新区九峰街道九峰山革命公墓内",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["jiufengshan-cliff-inscriptions-heritage-1988"],
+  "mediaIds": [],
+  "sourceIds": [
+    "east-lake-tech-zone-heritage-jiufeng",
+    "wuhan-heritage-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "明"
+}

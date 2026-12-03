@@ -1,0 +1,14 @@
+{
+  "id": "baiquan-ancient-well-restored-2015",
+  "placeId": "baiquan-ancient-well",
+  "title": "柏泉古井修缮",
+  "description": "区政府资料记录了 2015 年的古井修缮。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "category": "renewal",
+  "sourceIds": ["dongxihu-cultural-monuments-boquan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

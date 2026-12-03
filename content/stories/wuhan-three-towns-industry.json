@@ -1,0 +1,28 @@
+{
+  "id": "wuhan-three-towns-industry",
+  "slug": "wuhan-three-towns-industry",
+  "title": "三镇的工业与城市生活",
+  "summary": "从汉阳铁厂矿砂码头、汉口近代供水到青山工人住宅，读三镇不同年代的工业档案。",
+  "steps": [
+    {
+      "placeId": "hanyang-ironworks-ore-wharf",
+      "eventIds": ["hanyang-ironworks-ore-wharf-registered-era"],
+      "prompt": "先看汉阳铁厂沿江运输留下的码头遗存及其名录纪年。"
+    },
+    {
+      "placeId": "zongguan-waterworks",
+      "eventIds": ["zongguan-waterworks-opened"],
+      "prompt": "追溯宗关水厂正式通水的记录。"
+    },
+    {
+      "placeId": "hankou-water-tower",
+      "eventIds": ["water-tower-completed"],
+      "prompt": "在汉口水塔档案中核对配水设施的建成年份。"
+    },
+    {
+      "placeId": "qingshan-red-house-neighborhood",
+      "eventIds": ["qingshan-red-house-neighborhood-eighth-block-protection"],
+      "prompt": "查阅青山八街坊的保护档案，观察钢城工人住宅如何保存。"
+    }
+  ]
+}

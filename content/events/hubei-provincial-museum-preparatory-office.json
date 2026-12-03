@@ -1,0 +1,14 @@
+{
+  "id": "hubei-provincial-museum-preparatory-office",
+  "placeId": "hubei-provincial-museum",
+  "title": "成立建馆筹备处",
+  "description": "馆方大事记记录了建馆筹备处的设立。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1953
+  },
+  "category": "opening",
+  "sourceIds": ["hubei-museum-chronicle"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

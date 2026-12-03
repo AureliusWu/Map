@@ -1,0 +1,28 @@
+{
+  "id": "hankou-former-us-consulate",
+  "slug": "hankou-former-us-consulate",
+  "name": "汉口美国领事馆旧址",
+  "aliases": ["汉口美领馆旧址"],
+  "summary": "车站路与沿江大道街口的近代领事馆建筑。",
+  "description": "江岸区文保名录第 21 项登记年代为 1905 年。江汉关博物馆的老武汉影像展第 9 幅展示原美国领事馆。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "address": "武汉市江岸区车站路 1 号（沿江大道 170 号）",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1905
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-former-us-consulate-heritage-2008"],
+  "mediaIds": [
+    "hankou-us-consulate-2024",
+    "hankou-us-consulate-museum-archive"
+  ],
+  "sourceIds": [
+    "jiangan-listed-cultural-relics",
+    "jianghan-customs-museum-wuhan-2021-photo-exhibition"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1905 年"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "zongguan-waterworks-early-archive",
+  "placeId": "zongguan-waterworks",
+  "type": "image",
+  "title": "20 世纪初宗关水厂旧貌",
+  "time": {
+    "precision": "approximate",
+    "startYear": 1909
+  },
+  "originalUrl": "https://www.cnr.cn/hubei/jiaodian/20190104/W020190104328582622536.jpg",
+  "referenceUrl": "https://www.cnr.cn/hubei/jiaodian/20190104/t20190104_524470817.shtml",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "武汉市水务集团供图，央广网刊载。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["cnr-zongguan-waterworks-old-photo"]
+}

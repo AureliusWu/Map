@@ -1,0 +1,19 @@
+{
+  "id": "huaishan-fortifications-first-2015-archive",
+  "placeId": "huaishan-fortifications",
+  "type": "image",
+  "title": "2015 年淮山碉堡群第一处遗存",
+  "time": {
+    "precision": "exact",
+    "startYear": 2015
+  },
+  "originalUrl": "https://jiangcheng.online/api/v1/media/WUH-000431-O001/original",
+  "referenceUrl": "https://jiangcheng.online/api/v1/media/WUH-000431-O001/original",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "江城星忆汇录，图版编号 WUH-000431-O001。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["jiangcheng-wuh-000431"]
+}

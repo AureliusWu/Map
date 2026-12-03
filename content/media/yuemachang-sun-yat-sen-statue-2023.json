@@ -1,0 +1,24 @@
+{
+  "id": "yuemachang-sun-yat-sen-statue-2023",
+  "placeId": "yuemachang-sun-yat-sen-statue",
+  "type": "image",
+  "title": "2023 年阅马场孙中山铜像",
+  "time": {
+    "precision": "exact",
+    "startYear": 2023
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/20231125_Statue_of_Sun_Yat-sen_in_front_of_the_1911_Revolution_Museum.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20231125_Statue_of_Sun_Yat-sen_in_front_of_the_1911_Revolution_Museum.jpg",
+  "author": "Yumeto",
+  "rightsHolder": "Yumeto",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Yumeto",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yuemachang-sun-yat-sen-statue-2023.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 960,
+  "height": 1280,
+  "sourceIds": ["commons-yuemachang-sun-yat-sen-statue-2023"]
+}

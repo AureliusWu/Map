@@ -1,6 +1,6 @@
 # 时光地图 ChronoMap
 
-武汉的城市历史档案。收录 100 处地点和逐条带出处的历史时间轴。影像馆可按拍摄年代、所在区和地点查阅照片与馆藏原图。高德地图可选，基础浏览无需账号或地图凭据。[浏览武汉档案](https://chronomap-wuhan.dazzlingmodel.chatgpt.site/)
+武汉的城市历史档案，收录地点和逐条带出处的历史时间轴。地点档案和影像馆可按汉口、武昌、汉阳三镇分区与所在区筛选。高德地图可选，基础浏览无需账号或地图凭据。[浏览武汉档案](https://chronomap-wuhan.dazzlingmodel.chatgpt.site/)
 
 ## 本地运行
 

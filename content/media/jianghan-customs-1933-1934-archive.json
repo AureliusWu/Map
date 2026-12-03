@@ -1,0 +1,20 @@
+{
+  "id": "jianghan-customs-1933-1934-archive",
+  "placeId": "jianghan-customs-museum",
+  "type": "image",
+  "title": "约 1933–1934 年长江上的江汉关远景",
+  "time": {
+    "precision": "range",
+    "startYear": 1933,
+    "endYear": 1934
+  },
+  "originalUrl": "https://hpcbristol.net/visual/Sw08-058",
+  "referenceUrl": "https://hpcbristol.net/visual/Sw08-058",
+  "author": "G. Warren Swire",
+  "rightsHolder": "John Swire & Sons Ltd",
+  "license": null,
+  "attribution": "G. Warren Swire 摄。版权归 John Swire & Sons Ltd，档号 Sw08-058。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-sw08-058"]
+}

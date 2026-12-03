@@ -1,0 +1,27 @@
+{
+  "id": "tanhualin-london-mission-hospital",
+  "slug": "tanhualin-london-mission-hospital",
+  "name": "仁济医院旧址",
+  "aliases": ["昙华林仁济医院", "伦敦会仁济医院"],
+  "summary": "昙华林的近代医疗建筑旧址。",
+  "description": "武昌区文保名录登记年代为清。湖北日报资料记载诊所于 1883 年命名为仁济医院，1895 年扩建。",
+  "category": "architecture",
+  "districts": ["武昌区"],
+  "address": "武汉市武昌区粮道街昙华林",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "tanhualin-london-mission-hospital-renamed",
+    "tanhualin-london-mission-hospital-expanded"
+  ],
+  "mediaIds": ["tanhualin-renji-hospital-2021"],
+  "sourceIds": [
+    "hubei-daily-renji-hospital-history",
+    "wuchang-relic-directory"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清"
+}

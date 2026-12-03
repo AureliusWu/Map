@@ -1,0 +1,24 @@
+{
+  "id": "shiliuhua-pagoda-2021",
+  "placeId": "shiliuhua-pagoda",
+  "type": "image",
+  "title": "2021 年汉阳公园石榴花塔",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/%E7%9F%B3%E6%A6%B4%E8%8A%B1%E5%A1%94.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E6%A6%B4%E8%8A%B1%E5%A1%94.jpg",
+  "author": "Augustokremo",
+  "rightsHolder": "Augustokremo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Augustokremo",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/shiliuhua-pagoda-2021.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 851,
+  "sourceIds": ["commons-shiliuhua-pagoda-2021"]
+}

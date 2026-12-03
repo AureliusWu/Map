@@ -1,0 +1,24 @@
+{
+  "id": "wuying-pagoda-2012",
+  "placeId": "wuying-pagoda",
+  "type": "image",
+  "title": "2012 年洪山公园内的无影塔塔身局部",
+  "time": {
+    "precision": "exact",
+    "startYear": 2012
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Wuhan_Wuying_Ta_2012.11.21_10-45-26.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_Wuying_Ta_2012.11.21_10-45-26.jpg",
+  "author": "Zhangzhugang",
+  "rightsHolder": "Zhangzhugang",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Zhangzhugang",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/wuying-pagoda-2012.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-wuying-pagoda-2012"]
+}

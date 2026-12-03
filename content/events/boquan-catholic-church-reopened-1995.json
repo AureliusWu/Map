@@ -1,0 +1,14 @@
+{
+  "id": "boquan-catholic-church-reopened-1995",
+  "placeId": "boquan-catholic-church",
+  "title": "柏泉天主堂复堂",
+  "description": "区政府《文物古迹》第二节记载了复堂年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1995
+  },
+  "category": "opening",
+  "sourceIds": ["dongxihu-cultural-monuments-boquan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

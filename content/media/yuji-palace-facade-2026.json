@@ -1,0 +1,24 @@
+{
+  "id": "yuji-palace-facade-2026",
+  "placeId": "yuji-palace",
+  "type": "image",
+  "title": "2026 年禹稷行宫正面",
+  "time": {
+    "precision": "exact",
+    "startYear": 2026
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/%E7%A6%B9%E7%A8%B7%E8%A1%8C%E5%AE%AB_20260920.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E7%A6%B9%E7%A8%B7%E8%A1%8C%E5%AE%AB_20260920.jpg",
+  "author": "Huangchinhsu",
+  "rightsHolder": "Huangchinhsu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Huangchinhsu",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/yuji-palace-facade-2026.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 852,
+  "sourceIds": ["commons-yuji-palace-facade-2026"]
+}

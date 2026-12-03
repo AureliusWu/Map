@@ -1,0 +1,22 @@
+{
+  "id": "dongjing-shibajia-water-tower",
+  "slug": "dongjing-shibajia-water-tower",
+  "name": "东荆街十八家水塔",
+  "aliases": ["十八家水塔", "东城垸农场水塔"],
+  "summary": "原东城垸农场场部附近的供水遗存。",
+  "description": "经开区首批保护资料记载水塔 1979 年竣工，1997 年水网改造后停用。",
+  "category": "infrastructure",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区东荆街道通顺河边",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1979
+  },
+  "historicalNames": [],
+  "eventIds": ["dongjing-shibajia-water-tower-completed"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-development-first-industrial-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1979 年"
+}

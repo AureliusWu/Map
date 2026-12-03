@@ -1,0 +1,24 @@
+{
+  "id": "huaishan-liuyun-pavilion-2024",
+  "placeId": "huaishan-liuyun-pavilion",
+  "type": "image",
+  "title": "2024 年远望槐山留云亭",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/%E6%A7%90%E5%B1%B1_20240314.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%A7%90%E5%B1%B1_20240314.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/huaishan-liuyun-pavilion-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-huaishan-liuyun-pavilion-2024"]
+}

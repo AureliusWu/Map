@@ -1,0 +1,24 @@
+{
+  "id": "jiangxia-district-museum",
+  "slug": "jiangxia-district-museum",
+  "name": "武汉市江夏区博物馆",
+  "aliases": ["江夏区博物馆"],
+  "summary": "江夏区的地方历史博物馆。",
+  "description": "区政府资料追溯博物馆成立于 1985 年。现馆地址采用区文旅部门较新的公告。",
+  "category": "museum",
+  "districts": ["江夏区"],
+  "address": "武汉市江夏区北华街 14 号荆楚大厦",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["jiangxia-district-museum-museum-established"],
+  "mediaIds": ["jiangxia-district-museum-overview-photo"],
+  "sourceIds": [
+    "jiangxia-museum-archive-introduction",
+    "jiangxia-museum-current-address"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1985 年设馆"
+}

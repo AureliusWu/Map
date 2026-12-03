@@ -1,0 +1,24 @@
+{
+  "id": "hongshan-cliff-inscriptions-2024",
+  "placeId": "hongshan-cliff-inscriptions",
+  "type": "image",
+  "title": "2024 年洪山摩崖题刻文保标志",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/20240622_Hongshan_Cliff_Incriptions_01.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_Hongshan_Cliff_Incriptions_01.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hongshan-cliff-inscriptions-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-hongshan-cliff-inscriptions-2024"]
+}

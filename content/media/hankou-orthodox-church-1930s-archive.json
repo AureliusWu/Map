@@ -1,0 +1,20 @@
+{
+  "id": "hankou-orthodox-church-1930s-archive",
+  "placeId": "hankou-orthodox-church",
+  "type": "image",
+  "title": "约 20 世纪 30 年代的汉口东正教堂",
+  "time": {
+    "precision": "range",
+    "startYear": 1930,
+    "endYear": 1939
+  },
+  "originalUrl": "https://digitalcommons.whitworth.edu/cmh_orthodox/19/",
+  "referenceUrl": "https://digitalcommons.whitworth.edu/cmh_orthodox/19/",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "收藏目录标明受版权保护并允许教育用途。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["whitworth-cmh-orthodox-19"]
+}

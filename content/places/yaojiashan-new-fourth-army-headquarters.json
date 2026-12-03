@@ -1,0 +1,27 @@
+{
+  "id": "yaojiashan-new-fourth-army-headquarters",
+  "slug": "yaojiashan-new-fourth-army-headquarters",
+  "name": "姚家山新四军第五师司政机关旧址",
+  "aliases": ["姚家山新四军第五师机关旧址", "姚家山抗战旧址"],
+  "summary": "姚家山村保存的抗战时期机关旧址群。",
+  "description": "黄陂区资料记载 1940 年到达姚家山的是新四军第五师的前身鄂豫挺进纵队。省级名录将司政机关旧址的年代列为 1941—1944 年。",
+  "category": "site",
+  "districts": ["黄陂区"],
+  "address": "武汉市黄陂区蔡店街道姚家山村",
+  "existence": {
+    "precision": "range",
+    "startYear": 1941,
+    "endYear": 1944
+  },
+  "historicalNames": [],
+  "eventIds": ["yaojiashan-new-fourth-army-headquarters-museum-2015"],
+  "mediaIds": [],
+  "sourceIds": [
+    "huangpi-cultural-heritage-main-register",
+    "huangpi-yaojiashan-museum-history",
+    "hubei-sixth-heritage-xinzhou-huangpi"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1941—1944 年"
+}

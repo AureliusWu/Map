@@ -1,0 +1,14 @@
+{
+  "id": "lu-su-tomb-hanyang-registered-era",
+  "placeId": "lu-su-tomb-hanyang",
+  "title": "普查记录现列墓址年代",
+  "description": "汉阳区文物普查记载现列墓址最早的营建年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1658
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-cultural-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

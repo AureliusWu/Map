@@ -1,0 +1,21 @@
+{
+  "id": "jiangxia-fushan-bridge-photo-archive",
+  "placeId": "jiangxia-fushan-bridge",
+  "type": "image",
+  "title": "下浮山湾浮山桥",
+  "time": {
+    "precision": "unknown"
+  },
+  "originalUrl": "https://img.mp.sohu.com/upload/20170523/f63a296bd2c74242bcab24f761febcfa_th.jpg",
+  "referenceUrl": "https://www.sohu.com/a/142837728_459889",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "江夏发布刊载，图注未标明摄影者。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": [
+    "jiangxia-fushan-bridge-illustrated-report",
+    "wuhan-cppcc-fushan-bridge-image"
+  ]
+}

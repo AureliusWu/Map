@@ -1,0 +1,19 @@
+{
+  "id": "matoutan-fortification-2026-archive",
+  "placeId": "matoutan-fortification",
+  "type": "image",
+  "title": "2026 年马投潭碉堡与保护标识",
+  "time": {
+    "precision": "exact",
+    "startYear": 2026
+  },
+  "originalUrl": "https://jiangcheng.online/api/v1/media/WUH-000451-N002/original",
+  "referenceUrl": "https://jiangcheng.online/api/v1/media/WUH-000451-N002/original",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "江城星忆汇录，图版编号 WUH-000451-N002。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["jiangcheng-wuh-000451"]
+}

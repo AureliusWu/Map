@@ -1,0 +1,20 @@
+{
+  "id": "hankou-new-market-1990s-archive",
+  "placeId": "hankou-new-market",
+  "type": "image",
+  "title": "20 世纪 90 年代民众乐园一隅",
+  "time": {
+    "precision": "range",
+    "startYear": 1990,
+    "endYear": 1999
+  },
+  "originalUrl": "https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699302.shtml",
+  "referenceUrl": "https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699302.shtml",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "武汉市档案馆刊载。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["wuhan-archives-hankou-new-market"]
+}

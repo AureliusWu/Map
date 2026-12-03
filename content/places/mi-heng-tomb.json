@@ -1,0 +1,21 @@
+{
+  "id": "mi-heng-tomb",
+  "slug": "mi-heng-tomb",
+  "name": "祢衡墓",
+  "aliases": ["龟山祢衡墓"],
+  "summary": "龟山南麓的祢衡墓，现存墓葬建筑在区级名录中登记为清末。",
+  "description": "龟山南麓的祢衡墓与龟山步道相邻。本条目的 1900 年对应现存墓的文物登记年代，祢衡生平和早期墓地沿革另待考证。",
+  "category": "site",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区建桥街道龟山南麓",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1900
+  },
+  "historicalNames": [],
+  "eventIds": ["mi-heng-tomb-extant-tomb-1900"],
+  "mediaIds": ["mi-heng-tomb-2024"],
+  "sourceIds": ["hanyang-relic-survey-gui-shan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

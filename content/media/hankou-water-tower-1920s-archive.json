@@ -1,0 +1,20 @@
+{
+  "id": "hankou-water-tower-1920s-archive",
+  "placeId": "hankou-water-tower",
+  "type": "image",
+  "title": "约 20 世纪 20 年代的汉口水塔与马路",
+  "time": {
+    "precision": "range",
+    "startYear": 1920,
+    "endYear": 1929
+  },
+  "originalUrl": "https://hpcbristol.net/visual/JS02-130",
+  "referenceUrl": "https://hpcbristol.net/visual/JS02-130",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "Stanfield 家族藏集，档号 JS02-130。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-js02-130"]
+}

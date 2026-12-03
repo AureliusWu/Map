@@ -1,0 +1,27 @@
+{
+  "id": "baiquan-ancient-well",
+  "slug": "baiquan-ancient-well",
+  "name": "柏泉古井",
+  "aliases": ["柏泉古井遗址"],
+  "summary": "柏泉月塘村的古井。",
+  "description": "区政府资料引用明代地方文献中的柏泉古井记述，并记录 2015 年对古井的修缮。",
+  "category": "infrastructure",
+  "districts": ["东西湖区"],
+  "address": "武汉市东西湖区柏泉街道月塘村",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": [
+    "baiquan-ancient-well-heritage-1983",
+    "baiquan-ancient-well-restored-2015"
+  ],
+  "mediaIds": [],
+  "sourceIds": [
+    "dongxihu-cultural-monuments-boquan",
+    "dongxihu-boquan-place-plan"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "明代文献已有记载"
+}

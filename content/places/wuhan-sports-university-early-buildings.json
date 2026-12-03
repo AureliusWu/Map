@@ -1,0 +1,23 @@
+{
+  "id": "wuhan-sports-university-early-buildings",
+  "slug": "wuhan-sports-university-early-buildings",
+  "name": "武汉体院乒乓球馆、排球馆、教学楼",
+  "aliases": ["武汉体育学院早期建筑", "武汉体院早期建筑"],
+  "summary": "武汉体育学院校园内三座列入同一保护条目的早期建筑。",
+  "description": "文保表将建筑年代记为 20 世纪 50 年代。校章沿革说明学校于 1955 年迁武汉，1956 年更为现名。",
+  "category": "architecture",
+  "districts": ["洪山区"],
+  "address": "武汉市洪山区珞瑜路 461 号武汉体育学院内",
+  "existence": {
+    "precision": "range",
+    "startYear": 1950,
+    "endYear": 1959
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-sports-university-early-buildings-school-renamed"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-sports-university-listing", "whsu-charter-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "20 世纪 50 年代"
+}

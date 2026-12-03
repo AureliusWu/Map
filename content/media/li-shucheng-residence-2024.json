@@ -1,0 +1,24 @@
+{
+  "id": "li-shucheng-residence-2024",
+  "placeId": "li-shucheng-residence",
+  "type": "image",
+  "title": "2024 年李书诚旧居",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/%E6%9D%8E%E4%B9%A6%E8%AF%9A%E6%97%A7%E5%B1%85_20240415.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E4%B9%A6%E8%AF%9A%E6%97%A7%E5%B1%85_20240415.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/li-shucheng-residence-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-li-shucheng-residence-2024"]
+}

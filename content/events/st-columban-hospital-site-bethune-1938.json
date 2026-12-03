@@ -1,0 +1,14 @@
+{
+  "id": "st-columban-hospital-site-bethune-1938",
+  "placeId": "st-columban-hospital-site",
+  "title": "白求恩在圣科隆伴医院救治伤员",
+  "description": "1938 年 2 月，白求恩抵达武汉，随后在圣科隆伴医院为伤员诊治。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1938
+  },
+  "category": "meeting",
+  "sourceIds": ["wuhan-local-history-bethune"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

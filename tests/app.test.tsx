@@ -7,6 +7,8 @@ import { loadRepository } from "../src/data/content";
 import { Explore } from "../src/features/explore/Explore";
 import { createMapAdapter } from "../src/map/adapter";
 
+const placeCount = loadRepository().listPlaces().length;
+
 function go(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -50,7 +52,7 @@ describe("档案页面", () => {
     expect(
       await screen.findByText("地图需配置高德 Key，当前展示地点列表。"),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(100);
+    expect(screen.getAllByRole("article")).toHaveLength(placeCount);
     for (const name of ["江汉关博物馆", "汉口水塔", "黎黄陂路街区"]) {
       expect(screen.getByRole("link", { name })).toHaveAttribute(
         "href",
@@ -73,7 +75,7 @@ describe("档案页面", () => {
     await user.type(input, "missing");
     expect(screen.getByText("没有找到匹配的地点")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "清空搜索" }));
-    expect(screen.getAllByRole("article")).toHaveLength(100);
+    expect(screen.getAllByRole("article")).toHaveLength(placeCount);
     expect(input).toHaveFocus();
   });
 

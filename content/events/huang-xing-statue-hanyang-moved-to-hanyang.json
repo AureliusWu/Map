@@ -1,0 +1,14 @@
+{
+  "id": "huang-xing-statue-hanyang-moved-to-hanyang",
+  "placeId": "huang-xing-statue-hanyang",
+  "title": "黄兴铜像迁至汉阳龟山",
+  "description": "辛亥革命博物院的馆藏资料确认铜像 1985 年迁至汉阳龟山东麓。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1985
+  },
+  "category": "relocation",
+  "sourceIds": ["1911-museum-huang-xing-statue"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

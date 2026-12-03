@@ -1,0 +1,14 @@
+{
+  "id": "hankou-xinhua-daily-office-first-issue",
+  "placeId": "hankou-xinhua-daily-office",
+  "title": "《新华日报》在武汉创刊",
+  "description": "湖北日报报道记载创刊日期为 1 月 11 日。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1938
+  },
+  "category": "opening",
+  "sourceIds": ["hubei-daily-wuhan-xinhua-office"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

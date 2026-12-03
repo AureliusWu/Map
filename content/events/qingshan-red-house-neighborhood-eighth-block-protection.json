@@ -1,0 +1,14 @@
+{
+  "id": "qingshan-red-house-neighborhood-eighth-block-protection",
+  "placeId": "qingshan-red-house-neighborhood",
+  "title": "八街坊列入武汉优秀历史建筑保护名录",
+  "description": "市住更局答复登记了名录批次与等级。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2006
+  },
+  "category": "protection",
+  "sourceIds": ["wuhan-red-house-conservation"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

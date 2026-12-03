@@ -1,0 +1,17 @@
+{
+  "id": "hankou-banque-de-lindochine-heritage-2025",
+  "placeId": "hankou-banque-de-lindochine",
+  "title": "列入湖北省第九批文物保护单位",
+  "description": "湖北省政府名单第 84 项登记该支行旧址。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "protection",
+  "sourceIds": [
+    "hubei-ninth-heritage-architecture",
+    "jianghan-customs-museum-wuhan-2021-photo-exhibition"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

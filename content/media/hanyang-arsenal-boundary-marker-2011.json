@@ -1,0 +1,24 @@
+{
+  "id": "hanyang-arsenal-boundary-marker-2011",
+  "placeId": "hanyang-arsenal-site",
+  "type": "image",
+  "title": "汉阳兵工厂界碑（2011 年摄）",
+  "time": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Wuchang_Uprising_Memorial_-_Hanyang_Arsenal_boundary_marker_-_P1040985.JPG",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuchang_Uprising_Memorial_-_Hanyang_Arsenal_boundary_marker_-_P1040985.JPG",
+  "author": "Vmenkov",
+  "rightsHolder": "Vmenkov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Vmenkov",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hanyang-arsenal-boundary-marker-2011.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-hanyang-arsenal-boundary-marker-2011"]
+}

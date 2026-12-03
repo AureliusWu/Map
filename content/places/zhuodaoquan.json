@@ -1,0 +1,21 @@
+{
+  "id": "zhuodaoquan",
+  "slug": "zhuodaoquan",
+  "name": "卓刀泉",
+  "aliases": ["卓刀泉寺", "古卓刀泉寺"],
+  "summary": "伏虎山一带的古泉与寺院，是洪山区的市级文物保护单位。",
+  "description": "洪山区文物名录登记卓刀泉为宋代。现有寺院山门可由影像核对，区政府答复记录了在寺内开展的文化活动。",
+  "category": "architecture",
+  "districts": ["洪山区"],
+  "address": "武汉市洪山区卓刀泉路 27 号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["zhuodaoquan-culture-2024"],
+  "mediaIds": ["zhuodaoquan-gate-2021"],
+  "sourceIds": ["hongshan-heritage-zhuodaoquan", "hongshan-zhuodaoquan-2024"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "宋"
+}

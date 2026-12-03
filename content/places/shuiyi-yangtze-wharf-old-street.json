@@ -1,0 +1,23 @@
+{
+  "id": "shuiyi-yangtze-wharf-old-street",
+  "slug": "shuiyi-yangtze-wharf-old-street",
+  "name": "水一村长江码头老街",
+  "aliases": ["水一村码头老街", "水洪老街"],
+  "summary": "长江码头附近保留的村镇商业街段。",
+  "description": "经开区首批历史文化资源保护文件将码头老街列为历史风貌街区，保留的沿街商住建筑反映了 20 世纪 60 年代水洪片区的商贸活动。",
+  "category": "district",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区邓南街道水洪片区水一村与水二村交界处",
+  "existence": {
+    "precision": "range",
+    "startYear": 1960,
+    "endYear": 1969
+  },
+  "historicalNames": [],
+  "eventIds": ["shuiyi-yangtze-wharf-old-street-listed-2016"],
+  "mediaIds": [],
+  "sourceIds": ["wuhan-development-first-industrial-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "20 世纪 60 年代"
+}

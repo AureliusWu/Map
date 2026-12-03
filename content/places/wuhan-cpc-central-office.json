@@ -15,7 +15,7 @@
     "central-office-moves-to-hankou",
     "central-office-museum-opened"
   ],
-  "mediaIds": [],
+  "mediaIds": ["wuhan-cpc-central-office-2018"],
   "sourceIds": ["wuhan-culture-central-office"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",

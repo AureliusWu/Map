@@ -1,0 +1,22 @@
+{
+  "id": "lu-su-tomb-hanyang",
+  "slug": "lu-su-tomb-hanyang",
+  "name": "鲁肃墓",
+  "aliases": ["汉阳鲁肃墓", "龟山鲁肃墓"],
+  "summary": "龟山东侧的鲁肃纪念墓址。",
+  "description": "汉阳区第四次全国文物普查记载现列文物清顺治十五年（1658 年）建，同治、光绪年间重建。",
+  "category": "site",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区晴川街道龟山东侧",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1658
+  },
+  "historicalNames": [],
+  "eventIds": ["lu-su-tomb-hanyang-registered-era"],
+  "mediaIds": ["lu-su-tomb-hanyang-2024"],
+  "sourceIds": ["hanyang-cultural-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清（1658 年）"
+}

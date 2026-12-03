@@ -1,0 +1,22 @@
+{
+  "id": "hankou-bank-of-china-branch",
+  "slug": "hankou-bank-of-china-branch",
+  "name": "中国银行汉口分行旧址",
+  "aliases": ["汉口中国银行大楼"],
+  "summary": "江岸区文保名录所列的近代银行建筑。",
+  "description": "江岸区文保名录第 35 项登记年代为 1915 年，2014 年列为省级文物保护单位。",
+  "category": "architecture",
+  "districts": ["江岸区"],
+  "address": "武汉市江岸区中山大道 593 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1915
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-bank-of-china-branch-heritage-2014"],
+  "mediaIds": ["hankou-bank-of-china-2024"],
+  "sourceIds": ["jiangan-listed-cultural-relics"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1915 年"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "chuwangtai-2017",
+  "placeId": "chuwangtai",
+  "type": "image",
+  "title": "2017 年楚望台现址亭阁",
+  "time": {
+    "precision": "exact",
+    "startYear": 2017
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/%E6%A5%9A%E6%9C%9B%E5%8F%B0_1.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%A5%9A%E6%9C%9B%E5%8F%B0_1.jpg",
+  "author": "Antolavoasio",
+  "rightsHolder": "Antolavoasio",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Antolavoasio",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/chuwangtai-2017.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-chuwangtai-2017"]
+}

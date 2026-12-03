@@ -1,0 +1,14 @@
+{
+  "id": "dongjing-shibajia-water-tower-completed",
+  "placeId": "dongjing-shibajia-water-tower",
+  "title": "十八家水塔竣工",
+  "description": "保护文件附件 3 的水塔说明记载竣工年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1979
+  },
+  "category": "construction",
+  "sourceIds": ["wuhan-development-first-industrial-landmarks"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

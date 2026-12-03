@@ -1,0 +1,20 @@
+{
+  "id": "houguan-lake-wetland-park",
+  "slug": "houguan-lake-wetland-park",
+  "name": "后官湖国家湿地公园",
+  "aliases": ["后官湖", "后官湖湿地公园"],
+  "summary": "蔡甸城区附近的浅水湖泊与湿地公园。",
+  "description": "蔡甸区资料记载后官湖于 2016 年获批国家级湿地公园，沿湖设有步行和骑行空间。",
+  "category": "site",
+  "districts": ["蔡甸区"],
+  "address": "武汉市蔡甸区后官湖一带",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["houguan-lake-wetland-park-national-park-2016"],
+  "mediaIds": [],
+  "sourceIds": ["caidian-houguan-wetland-overview"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

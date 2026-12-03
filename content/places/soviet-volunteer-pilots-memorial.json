@@ -14,7 +14,10 @@
   },
   "historicalNames": [],
   "eventIds": ["soviet-volunteer-pilots-memorial-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "soviet-volunteer-pilots-memorial-2008",
+    "soviet-volunteer-pilots-memorial-1956-archive"
+  ],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

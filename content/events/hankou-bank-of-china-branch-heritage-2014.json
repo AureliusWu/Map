@@ -1,0 +1,14 @@
+{
+  "id": "hankou-bank-of-china-branch-heritage-2014",
+  "placeId": "hankou-bank-of-china-branch",
+  "title": "列为湖北省文物保护单位",
+  "description": "江岸区文保名录记录了这座建筑的保护批次。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2014
+  },
+  "category": "protection",
+  "sourceIds": ["jiangan-listed-cultural-relics"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

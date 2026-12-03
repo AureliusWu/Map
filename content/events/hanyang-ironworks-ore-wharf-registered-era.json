@@ -1,0 +1,14 @@
+{
+  "id": "hanyang-ironworks-ore-wharf-registered-era",
+  "placeId": "hanyang-ironworks-ore-wharf",
+  "title": "矿砂码头文物名录纪年",
+  "description": "汉阳区第四次全国文物普查登记的年代为 1892 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1892
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-cultural-heritage-survey"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

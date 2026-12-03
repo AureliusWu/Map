@@ -1,0 +1,24 @@
+{
+  "id": "hongshan-pagoda-2012",
+  "placeId": "hongshan-pagoda",
+  "type": "image",
+  "title": "2012 年洪山宝塔",
+  "time": {
+    "precision": "exact",
+    "startYear": 2012
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Wuhan_Hongshan_Baota_2012.11.21_12-00-38.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:Wuhan_Hongshan_Baota_2012.11.21_12-00-38.jpg",
+  "author": "Zhangzhugang",
+  "rightsHolder": "Zhangzhugang",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution": "Zhangzhugang",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hongshan-pagoda-2012.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 853,
+  "height": 1280,
+  "sourceIds": ["commons-hongshan-pagoda-2012"]
+}

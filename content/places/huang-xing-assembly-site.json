@@ -15,7 +15,10 @@
   },
   "historicalNames": [],
   "eventIds": ["huang-xing-assembly-site-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "huang-xing-assembly-memorial-stele-archive",
+    "huang-xing-assembly-1955-archive"
+  ],
   "sourceIds": ["wuchang-immovable-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

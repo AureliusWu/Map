@@ -1,0 +1,14 @@
+{
+  "id": "hankou-yokohama-specie-bank-completed",
+  "placeId": "hankou-yokohama-specie-bank",
+  "title": "横滨正金银行大楼建成",
+  "description": "江汉关博物馆展览第 5 幅图注记载建成年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1921
+  },
+  "category": "construction",
+  "sourceIds": ["jianghan-customs-museum-wuhan-2021-photo-exhibition"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

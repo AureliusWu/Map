@@ -1,0 +1,24 @@
+{
+  "id": "hankou-citibank-building-2024",
+  "placeId": "hankou-citibank-building",
+  "type": "image",
+  "title": "2024 年汉口花旗银行大楼旧址正面",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/20240622_Former_Site_of_The_National_City_Bank_of_New_York%2C_Hankow_Branch.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_The_National_City_Bank_of_New_York%2C_Hankow_Branch.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-citibank-building-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-hankou-citibank-building-2024"]
+}

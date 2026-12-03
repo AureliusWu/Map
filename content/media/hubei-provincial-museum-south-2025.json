@@ -1,0 +1,24 @@
+{
+  "id": "hubei-provincial-museum-south-2025",
+  "placeId": "hubei-provincial-museum",
+  "type": "image",
+  "title": "2025 年湖北省博物馆南馆大厅",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E7%9A%84%E5%8D%97%E9%A6%86%E5%A4%A7%E5%8E%85.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E7%9A%84%E5%8D%97%E9%A6%86%E5%A4%A7%E5%8E%85.jpg",
+  "author": "Liuxingy",
+  "rightsHolder": "Liuxingy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Liuxingy",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hubei-provincial-museum-south-2025.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 960,
+  "sourceIds": ["commons-hubei-provincial-museum-south-2025"]
+}

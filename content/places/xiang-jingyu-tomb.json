@@ -1,0 +1,24 @@
+{
+  "id": "xiang-jingyu-tomb",
+  "slug": "xiang-jingyu-tomb",
+  "name": "向警予烈士墓",
+  "aliases": ["向警予陵园"],
+  "summary": "龟山风景区的向警予烈士纪念墓址。",
+  "description": "汉阳区历史文化遗址名录将向警予烈士墓登记在龟山，文物年代记为民国 1928 年。",
+  "category": "site",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区晴川街道龟山风景区",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["xiang-jingyu-tomb-registered-era"],
+  "mediaIds": ["xiang-jingyu-tomb-2021-archive"],
+  "sourceIds": [
+    "hanyang-xiang-jingyu-directory",
+    "hanyang-xiang-jingyu-survey"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "民国（1928 年）"
+}

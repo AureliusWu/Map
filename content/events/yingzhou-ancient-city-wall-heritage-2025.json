@@ -1,0 +1,14 @@
+{
+  "id": "yingzhou-ancient-city-wall-heritage-2025",
+  "placeId": "yingzhou-ancient-city-wall",
+  "title": "列入湖北省第九批文物保护单位",
+  "description": "湖北省政府古遗址名单第 1 项登记郢州城遗址。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-ninth-heritage-archaeology"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

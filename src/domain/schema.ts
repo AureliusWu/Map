@@ -99,17 +99,46 @@ export const districtSchema = z.enum([
   "东湖高新区",
 ]);
 
-export const citySchema = z.strictObject({
-  id,
-  name: text,
-  region: text,
-  districts: z
-    .array(text)
-    .refine(
-      (values) => new Set(values).size === values.length,
-      "城市行政区不能重复",
-    ),
-});
+export const citySchema = z
+  .strictObject({
+    id,
+    name: text,
+    region: text,
+    districts: z
+      .array(text)
+      .refine(
+        (values) => new Set(values).size === values.length,
+        "城市行政区不能重复",
+      ),
+    districtGroups: z
+      .array(
+        z.strictObject({ id, name: text, districts: z.array(text).min(1) }),
+      )
+      .optional(),
+  })
+  .superRefine((city, ctx) => {
+    const districts = new Set(city.districts);
+    const grouped = new Set<string>();
+    const groups = new Set<string>();
+    city.districtGroups?.forEach((group, groupIndex) => {
+      if (groups.has(group.id))
+        ctx.addIssue({
+          code: "custom",
+          path: ["districtGroups", groupIndex, "id"],
+          message: "档案分区 ID 不能重复",
+        });
+      groups.add(group.id);
+      group.districts.forEach((district, districtIndex) => {
+        if (!districts.has(district) || grouped.has(district))
+          ctx.addIssue({
+            code: "custom",
+            path: ["districtGroups", groupIndex, "districts", districtIndex],
+            message: `档案分区行政区须已登记且只能分配一次：${district}`,
+          });
+        grouped.add(district);
+      });
+    });
+  });
 export type City = z.infer<typeof citySchema>;
 
 const comparisonSchema = z.strictObject({

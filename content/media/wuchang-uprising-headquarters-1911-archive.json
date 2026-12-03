@@ -1,0 +1,19 @@
+{
+  "id": "wuchang-uprising-headquarters-1911-archive",
+  "placeId": "wuchang-uprising-headquarters",
+  "type": "image",
+  "title": "1911 年 10 月武昌军政府大楼",
+  "time": {
+    "precision": "exact",
+    "startYear": 1911
+  },
+  "originalUrl": "https://hpcbristol.net/visual/WS01-010",
+  "referenceUrl": "https://hpcbristol.net/visual/WS01-010",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "Stanley Wyatt-Smith 藏集，档号 WS01-010。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-ws01-010"]
+}

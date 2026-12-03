@@ -16,7 +16,7 @@
     "yuantai-trading-house-built",
     "yuantai-trading-house-protection"
   ],
-  "mediaIds": [],
+  "mediaIds": ["yuantai-trading-house-2024"],
   "sourceIds": ["jiangan-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21",

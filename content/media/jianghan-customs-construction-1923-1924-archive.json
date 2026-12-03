@@ -1,0 +1,21 @@
+{
+  "id": "jianghan-customs-construction-1923-1924-archive",
+  "placeId": "jianghan-customs-museum",
+  "type": "image",
+  "title": "约 1923–1924 年江汉关大楼施工时期的仓库",
+  "time": {
+    "precision": "range",
+    "startYear": 1923,
+    "endYear": 1924
+  },
+  "originalUrl": "https://hpcbristol.net/visual/Sw06-010",
+  "referenceUrl": "https://hpcbristol.net/visual/Sw06-010",
+  "author": "G. Warren Swire",
+  "rightsHolder": "John Swire & Sons Ltd",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "attribution": "G. Warren Swire 摄 · © John Swire & Sons Ltd",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["bristol-sw06-010"]
+}

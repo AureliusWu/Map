@@ -1,0 +1,25 @@
+{
+  "id": "wuhan-botanical-garden-moshan",
+  "slug": "wuhan-botanical-garden-moshan",
+  "name": "中国科学院武汉植物园（磨山园区）",
+  "aliases": ["武汉植物园", "武汉植物园磨山园区"],
+  "summary": "武汉植物园早期建设所在的磨山园区。",
+  "description": "园方称 1956 年开始筹建、1958 年正式成立。园史资料记载了磨山园址的获得和筹备人员进驻。",
+  "category": "site",
+  "districts": ["洪山区"],
+  "address": "武汉市洪山区鲁磨路特 1 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "historicalNames": [],
+  "eventIds": ["wuhan-botanical-garden-moshan-moshan-preparation"],
+  "mediaIds": ["wuhan-botanical-garden-moshan-snow-2022"],
+  "sourceIds": [
+    "wuhan-botanical-garden-official-introduction",
+    "wuhan-botanical-garden-early-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1956 年筹建"
+}

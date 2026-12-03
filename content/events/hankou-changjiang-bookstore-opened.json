@@ -1,0 +1,14 @@
+{
+  "id": "hankou-changjiang-bookstore-opened",
+  "placeId": "hankou-changjiang-bookstore",
+  "title": "长江书店在汉口正式营业",
+  "description": "江汉区政府资料记载书店于 11 月正式营业。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1926
+  },
+  "category": "opening",
+  "sourceIds": ["jianghan-bookstore-cooperation"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

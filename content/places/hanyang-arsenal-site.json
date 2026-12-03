@@ -1,0 +1,25 @@
+{
+  "id": "hanyang-arsenal-site",
+  "slug": "hanyang-arsenal-site",
+  "name": "汉阳兵工厂历史厂址",
+  "aliases": ["汉阳兵工厂", "汉阳造文创园旧厂区"],
+  "summary": "龟北片的近代工业旧址，现可沿汉阳造文创园查阅厂史。",
+  "description": "厂史资料记载，原湖北枪炮厂的枪厂于 1892 年动工、1894 年投产。今天的文创园范围包含多个时期的工业遗存。",
+  "category": "infrastructure",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区龟北片鹦鹉大道与知音大道交会处东南侧",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1892
+  },
+  "historicalNames": [],
+  "eventIds": ["hanyang-arsenal-site-gun-works-opened"],
+  "mediaIds": ["hanyang-arsenal-boundary-marker-2011"],
+  "sourceIds": [
+    "wuhan-hanyang-arsenal-site-history",
+    "hubei-hanyang-arsenal-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1892 年开建"
+}

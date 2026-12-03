@@ -16,15 +16,20 @@
     "water-tower-in-service",
     "water-tower-reopened"
   ],
-  "mediaIds": ["hankou-water-tower-2024"],
-  "sourceIds": ["wuhan-water-1909", "changjiang-daily-water-tower"],
+  "mediaIds": ["hankou-water-tower-2024", "hankou-water-tower-1920s-archive"],
+  "sourceIds": [
+    "wuhan-water-1909",
+    "changjiang-daily-water-tower",
+    "wuhan-jianghan-historic-route"
+  ],
   "verificationStatus": "verified",
-  "lastVerifiedAt": "2026-11-20",
+  "lastVerifiedAt": "2026-12-03",
   "address": "武汉市汉口中山大道与前进五路交会处",
   "amapReference": {
     "poiId": "B001B18OIZ",
     "accuracy": "exact",
     "sourceIds": ["amap-hankou-water-tower"],
     "notes": "中山大道与前进五路交会处的水塔点位。地图开启时由高德返回 GCJ-02 坐标。"
-  }
+  },
+  "districts": ["江汉区"]
 }

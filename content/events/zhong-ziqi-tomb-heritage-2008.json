@@ -1,0 +1,14 @@
+{
+  "id": "zhong-ziqi-tomb-heritage-2008",
+  "placeId": "zhong-ziqi-tomb",
+  "title": "列为湖北省文物保护单位",
+  "description": "蔡甸区历史人文资料记载省级文保认定年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2008
+  },
+  "category": "protection",
+  "sourceIds": ["caidian-zhong-ziqi-cultural-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dayuwan-historic-houses",
+  "slug": "dayuwan-historic-houses",
+  "name": "大余湾古民居建筑群",
+  "aliases": ["大余湾古民居", "大余湾村"],
+  "summary": "双泉村大余湾的传统民居建筑群。",
+  "description": "黄陂区旅游资料介绍村落的由来和建筑风貌。区文保名录登记了古民居建筑群的保护层级。",
+  "category": "district",
+  "districts": ["黄陂区"],
+  "address": "武汉市黄陂区木兰乡双泉村大余湾",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["dayuwan-historic-houses-heritage-2002"],
+  "mediaIds": ["dayuwan-historic-houses-village-photo"],
+  "sourceIds": [
+    "huangpi-cultural-heritage-main-register",
+    "huangpi-dayuwan-guest-village-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

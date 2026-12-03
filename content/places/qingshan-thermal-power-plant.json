@@ -1,0 +1,25 @@
+{
+  "id": "qingshan-thermal-power-plant",
+  "slug": "qingshan-thermal-power-plant",
+  "name": "青山热电厂",
+  "aliases": ["武汉青山热电厂"],
+  "summary": "青山区的电力工业遗产。",
+  "description": "市政府资料记载青山热电厂首台机组于 1957 年 8 月投产。国家工业遗产名录列出生产办公楼、厂区铁路和首台汽轮机转子等物项。",
+  "category": "infrastructure",
+  "districts": ["青山区"],
+  "address": "武汉市青山区国能长源武汉青山热电有限公司厂区",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1957
+  },
+  "historicalNames": [],
+  "eventIds": ["qingshan-thermal-power-plant-first-unit-operating"],
+  "mediaIds": ["qingshan-thermal-power-plant-rotor-photo"],
+  "sourceIds": [
+    "wuhan-qingshan-industrial-heritage-tour",
+    "national-industrial-heritage-qingshan-thermal"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1957 年首台机组投产"
+}

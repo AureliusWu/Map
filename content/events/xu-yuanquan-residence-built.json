@@ -1,0 +1,17 @@
+{
+  "id": "xu-yuanquan-residence-built",
+  "placeId": "xu-yuanquan-residence",
+  "title": "徐源泉旧居建成",
+  "description": "省级文保单位名录与新洲区资料均记载 1931 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1931
+  },
+  "category": "construction",
+  "sourceIds": [
+    "xinzhou-xu-yuanquan-residence-overview",
+    "hubei-sixth-heritage-xinzhou-huangpi"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

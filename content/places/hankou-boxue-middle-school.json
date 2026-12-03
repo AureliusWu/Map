@@ -1,0 +1,22 @@
+{
+  "id": "hankou-boxue-middle-school",
+  "slug": "hankou-boxue-middle-school",
+  "name": "博学中学旧址",
+  "aliases": ["汉口博学中学", "武汉四中旧校舍"],
+  "summary": "硚口区保存在学校校园内的近代校舍。",
+  "description": "市政府公报名录登记博学中学旧址的年代为 1907 年，硚口区文保名单列明旧址现位于武汉市第四中学校内。",
+  "category": "architecture",
+  "districts": ["硚口区"],
+  "address": "武汉市硚口区解放大道 347 号武汉市第四中学校内",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1907
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-boxue-middle-school-heritage-2014"],
+  "mediaIds": ["hankou-boxue-middle-school-2024"],
+  "sourceIds": ["qiaokou-boxue-heritage-gazette", "qiaokou-heritage-zongguan"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1907 年"
+}

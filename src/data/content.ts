@@ -42,5 +42,5 @@ export function loadRepository() {
     city.districts,
   );
 
-  return createRepository(content, city.districts);
+  return createRepository(content, city.districts, city.districtGroups);
 }

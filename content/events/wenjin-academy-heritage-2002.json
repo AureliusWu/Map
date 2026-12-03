@@ -1,0 +1,14 @@
+{
+  "id": "wenjin-academy-heritage-2002",
+  "placeId": "wenjin-academy",
+  "title": "列为湖北省文物保护单位",
+  "description": "新洲区文旅资料记载了省级文保认定年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2002
+  },
+  "category": "protection",
+  "sourceIds": ["xinzhou-wenjin-academy-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

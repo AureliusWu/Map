@@ -1,0 +1,24 @@
+{
+  "id": "panlongcheng-museum-2021",
+  "placeId": "panlongcheng-site",
+  "type": "image",
+  "title": "2021 年盘龙城遗址博物院外观",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/%E7%9B%98%E9%BE%99%E5%9F%8E%E9%81%97%E5%9D%80%E5%8D%9A%E7%89%A9%E9%99%A2.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E7%9B%98%E9%BE%99%E5%9F%8E%E9%81%97%E5%9D%80%E5%8D%9A%E7%89%A9%E9%99%A2.jpg",
+  "author": "Sacha",
+  "rightsHolder": "Sacha",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Sacha",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/panlongcheng-museum-2021.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 720,
+  "sourceIds": ["commons-panlongcheng-museum-2021"]
+}

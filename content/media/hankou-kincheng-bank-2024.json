@@ -1,0 +1,24 @@
+{
+  "id": "hankou-kincheng-bank-2024",
+  "placeId": "hankou-kincheng-bank",
+  "type": "image",
+  "title": "2024 年金城银行汉口分行旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/20240622_Former_Site_of_Kincheng_Banking_Corporation%2C_Hankow_Branch_01.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Kincheng_Banking_Corporation%2C_Hankow_Branch_01.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-kincheng-bank-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-hankou-kincheng-bank-2024"]
+}

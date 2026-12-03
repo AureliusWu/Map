@@ -1,0 +1,14 @@
+{
+  "id": "hanyang-arsenal-site-gun-works-opened",
+  "placeId": "hanyang-arsenal-site",
+  "title": "近代厂区开始生产",
+  "description": "湖北省委军民融合办的厂史记载，早期枪厂于 1894 年 5 月建成投产。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1894
+  },
+  "category": "opening",
+  "sourceIds": ["hubei-hanyang-arsenal-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

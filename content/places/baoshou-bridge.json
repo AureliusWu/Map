@@ -1,0 +1,24 @@
+{
+  "id": "baoshou-bridge",
+  "slug": "baoshou-bridge",
+  "name": "保寿桥",
+  "aliases": ["汉正街保寿桥"],
+  "summary": "汉正街一带留下的古桥遗存。",
+  "description": "硚口区桥史资料记载保寿桥于 1834 年重修。市政府保护范围资料列明旧址在长堤街 967 号。",
+  "category": "architecture",
+  "districts": ["硚口区"],
+  "address": "武汉市硚口区汉正街道长堤街 967 号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["baoshou-bridge-restored-1834"],
+  "mediaIds": ["baoshou-bridge-2021"],
+  "sourceIds": [
+    "qiaokou-baoshou-bridge-history",
+    "wuhan-heritage-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清（1834 年重修）"
+}

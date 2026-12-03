@@ -1,0 +1,14 @@
+{
+  "id": "hanyang-yongfeng-sluice-restored",
+  "placeId": "hanyang-yongfeng-sluice",
+  "title": "永丰闸重修",
+  "description": "名录注明永丰闸于 1955 年重修。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1955
+  },
+  "category": "renewal",
+  "sourceIds": ["hanyang-relic-survey-public"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

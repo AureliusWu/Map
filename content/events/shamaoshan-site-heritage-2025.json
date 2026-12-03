@@ -1,0 +1,14 @@
+{
+  "id": "shamaoshan-site-heritage-2025",
+  "placeId": "shamaoshan-site",
+  "title": "列入湖北省第九批文物保护单位",
+  "description": "湖北省政府古遗址名单第 6 项登记纱帽山遗址。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2025
+  },
+  "category": "protection",
+  "sourceIds": ["hubei-ninth-heritage-archaeology"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

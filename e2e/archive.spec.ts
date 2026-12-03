@@ -31,7 +31,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   await expect(
     page.getByText("地图需配置高德 Key，当前展示地点列表。"),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(100);
+  await expect(page.getByRole("article")).toHaveCount(content.places.length);
   for (const { name, slug, events } of cases) {
     await page.getByRole("link", { name }).click();
     await expect(page).toHaveURL(`/place/${slug}`);
@@ -71,7 +71,37 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
   await page.getByRole("button", { name: "清空搜索" }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole("article")).toHaveCount(100);
+  await expect(page.getByRole("article")).toHaveCount(content.places.length);
+});
+
+test("三镇分区可分享，跨江地点在两岸都能查到", async ({ page }) => {
+  await page.goto("/?town=hanyang");
+  const town = page.getByLabel("档案分区");
+  const district = page.getByLabel("所在区");
+  const bridge = page.getByRole("link", { name: "武汉长江大桥", exact: true });
+  await expect(town).toHaveValue("hanyang");
+  await expect(bridge).toBeVisible();
+  await expect(page.getByRole("link", { name: "湖北省博物馆" })).toHaveCount(0);
+  await district.selectOption("蔡甸区");
+  await page.getByRole("link", { name: "钟子期墓", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "钟子期墓", level: 1 }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "返回地点档案" }).click();
+  await expect(town).toHaveValue("hanyang");
+  await expect(district).toHaveValue("蔡甸区");
+  await district.selectOption("");
+  await town.selectOption("wuchang");
+  await expect(bridge).toBeVisible();
+  await expect(page.getByRole("link", { name: "湖北省博物馆" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "钟子期墓", exact: true }),
+  ).toHaveCount(0);
+  await town.selectOption("hankou");
+  await expect(bridge).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "既济水电公司宗关水厂旧址" }),
+  ).toBeVisible();
 });
 
 test("生产构建支持深链、刷新和事件到来源跳转", async ({ page }) => {
@@ -200,6 +230,8 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("地点类别")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByLabel("档案分区")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByLabel("所在区")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(
@@ -222,7 +254,8 @@ test("年代和类别筛选可分享，详情返回保留筛选", async ({ page 
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeVisible();
   await expect(page).toHaveURL(/decade=1920/);
   await category.selectOption("infrastructure");
-  await expect(page.getByText("没有找到匹配的地点")).toBeVisible();
+  await expect(page.getByRole("link", { name: "汉口水塔" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "江汉关博物馆" })).toHaveCount(0);
   await page.reload();
   await expect(category).toHaveValue("infrastructure");
   await category.selectOption("museum");
@@ -432,7 +465,12 @@ test("武汉长江大桥可从两个区筛出，专题可跳到通车出处", as
 
 test("公报档案展示原文出处，异说不被当作确定年份", async ({ page }) => {
   await page.goto("/?district=%E6%96%B0%E6%B4%B2%E5%8C%BA");
-  await expect(page.getByRole("status")).toHaveText("3 个地点");
+  const districtPlaces = content.places.filter((place) =>
+    place.districts?.includes("新洲区"),
+  );
+  await expect(page.getByRole("status")).toHaveText(
+    `${districtPlaces.length} 个地点`,
+  );
   await page.getByRole("link", { name: "凤凰墩遗址", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "凤凰墩遗址",

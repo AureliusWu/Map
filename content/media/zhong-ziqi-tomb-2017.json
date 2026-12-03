@@ -1,0 +1,24 @@
+{
+  "id": "zhong-ziqi-tomb-2017",
+  "placeId": "zhong-ziqi-tomb",
+  "type": "image",
+  "title": "2017 年蔡甸钟子期墓",
+  "time": {
+    "precision": "exact",
+    "startYear": 2017
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/%E9%92%9F%E5%AD%90%E6%9C%9F%E5%A2%932017.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E9%92%9F%E5%AD%90%E6%9C%9F%E5%A2%932017.jpg",
+  "author": "Amarespeco",
+  "rightsHolder": "Amarespeco",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Amarespeco",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/zhong-ziqi-tomb-2017.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-zhong-ziqi-tomb-2017"]
+}

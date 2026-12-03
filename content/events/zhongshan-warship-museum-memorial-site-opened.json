@@ -1,0 +1,14 @@
+{
+  "id": "zhongshan-warship-museum-memorial-site-opened",
+  "placeId": "zhongshan-warship-museum",
+  "title": "中山舰纪念区对外开放",
+  "description": "见 2011 年 9 月 26 日的现场报道。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2011
+  },
+  "category": "opening",
+  "sourceIds": ["chinanews-zhongshan-memorial-opening"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

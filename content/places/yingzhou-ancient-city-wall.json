@@ -1,0 +1,25 @@
+{
+  "id": "yingzhou-ancient-city-wall",
+  "slug": "yingzhou-ancient-city-wall",
+  "name": "郢州城遗址",
+  "aliases": ["郢州古城垣", "古郢州城垣"],
+  "summary": "蛇山上保存的南朝宋城垣遗迹。",
+  "description": "省文旅厅介绍，1983 年重建黄鹤楼时发现残垣，南朝宋土城上叠压唐代砖墙。省级名录登记年代为南朝宋。",
+  "category": "site",
+  "districts": ["武昌区"],
+  "address": "武汉市武昌区黄鹤楼公园蛇山",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["yingzhou-ancient-city-wall-heritage-2025"],
+  "mediaIds": ["yingzhou-ancient-wall-baiyunge-2024"],
+  "sourceIds": [
+    "hubei-yingzhou-wall",
+    "hubei-ninth-heritage-archaeology",
+    "wuhan-heritage-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "南朝宋"
+}

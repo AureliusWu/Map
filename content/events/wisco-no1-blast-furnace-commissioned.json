@@ -1,0 +1,14 @@
+{
+  "id": "wisco-no1-blast-furnace-commissioned",
+  "placeId": "wisco-no1-blast-furnace",
+  "title": "武钢一号高炉建成投产",
+  "description": "市政府资料明确记载 1958 年 9 月 13 日建成投产。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1958
+  },
+  "category": "opening",
+  "sourceIds": ["wuhan-qingshan-industrial-heritage-tour"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

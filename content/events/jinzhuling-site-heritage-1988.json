@@ -1,0 +1,14 @@
+{
+  "id": "jinzhuling-site-heritage-1988",
+  "placeId": "jinzhuling-site",
+  "title": "列为武汉市文物保护单位",
+  "description": "《汉南地名寻踪》记载市级文保公布于 1988 年 12 月 25 日。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1988
+  },
+  "category": "protection",
+  "sourceIds": ["hannan-jinzhuling-local-history"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

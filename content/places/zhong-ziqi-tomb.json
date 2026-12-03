@@ -1,0 +1,23 @@
+{
+  "id": "zhong-ziqi-tomb",
+  "slug": "zhong-ziqi-tomb",
+  "name": "钟子期墓",
+  "aliases": ["凤凰嘴钟子期墓"],
+  "summary": "马鞍山南麓的知音文化地标。",
+  "description": "蔡甸区资料记载墓址位于凤凰嘴、面向南湖。墓前保留可核对的立碑记录，2008 年被确定为湖北省文物保护单位。",
+  "category": "site",
+  "districts": ["蔡甸区"],
+  "address": "武汉市蔡甸区蔡甸街道马鞍山南麓凤凰嘴",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["zhong-ziqi-tomb-stele-1986", "zhong-ziqi-tomb-heritage-2008"],
+  "mediaIds": ["zhong-ziqi-tomb-2017"],
+  "sourceIds": [
+    "caidian-zhong-ziqi-inscription",
+    "caidian-zhong-ziqi-cultural-history"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

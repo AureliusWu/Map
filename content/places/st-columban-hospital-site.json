@@ -1,0 +1,27 @@
+{
+  "id": "st-columban-hospital-site",
+  "slug": "st-columban-hospital-site",
+  "name": "圣科隆伴医院旧址",
+  "aliases": ["汉阳圣科隆伴医院旧址"],
+  "summary": "显正街上的民国医院建筑，留存武汉抗战救护的历史。",
+  "description": "区级名录记载旧址在武汉市第五医院院内。区级名录列 1923 年，武汉市档案馆研究人员将现存老楼建成年代记为 1931 年，条目暂按民国时期收录。1938 年白求恩在圣科隆伴医院参与救治伤员。",
+  "category": "architecture",
+  "districts": ["汉阳区"],
+  "address": "武汉市汉阳区建桥街道显正街122号武汉市第五医院内",
+  "existence": {
+    "precision": "range",
+    "startYear": 1912,
+    "endYear": 1949
+  },
+  "historicalNames": [],
+  "eventIds": ["st-columban-hospital-site-bethune-1938"],
+  "mediaIds": [],
+  "sourceIds": [
+    "hanyang-relic-survey-public",
+    "wuhan-local-history-bethune",
+    "wuhan-archives-columban-hospital"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "民国时期"
+}

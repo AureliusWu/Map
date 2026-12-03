@@ -1,0 +1,24 @@
+{
+  "id": "jinzhuling-site",
+  "slug": "jinzhuling-site",
+  "name": "金竹岭遗址",
+  "aliases": ["汉南金竹岭遗址"],
+  "summary": "汉南邓南一带的古文化遗址。",
+  "description": "《汉南地名寻踪》记载金竹岭有石家河文化遗存。武汉经开区文博名录保留了遗址的地理位置。",
+  "category": "site",
+  "districts": ["汉南区"],
+  "address": "武汉市汉南区邓南街道塘江村一带",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["jinzhuling-site-heritage-1988"],
+  "mediaIds": [],
+  "sourceIds": [
+    "hannan-jinzhuling-local-history",
+    "wuhan-development-relic-directory"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "石家河文化"
+}

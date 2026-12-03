@@ -108,32 +108,53 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const rawCategory = params.get("category");
   const rawDecade = params.get("decade");
   const rawDistrict = params.get("district");
+  const rawGroup = params.get("town");
+  const districtGroups = repository.listDistrictGroups();
   const withImages = params.get("images") === "1";
-  const { places, category, decade, district, availableDecades, districts } =
-    useMemo(() => {
-      const category = categories.find((value) => value === rawCategory);
-      const availableDecades = repository.listDecades();
-      const decade: DecadeFilter | undefined =
-        rawDecade === "undated" && repository.hasUndatedPlaces
-          ? "undated"
-          : availableDecades.find((year) => String(year) === rawDecade);
-      const districts = repository.listDistricts();
-      const district = districts.find((value) => value === rawDistrict);
-      const places = repository.searchPlaces(query, {
-        ...(district ? { district } : {}),
-        ...(category ? { category } : {}),
-        ...(decade === undefined ? {} : { decade }),
-        withImages,
-      });
-      return {
-        places,
-        category,
-        decade,
-        district,
-        availableDecades,
-        districts,
-      };
-    }, [repository, query, rawCategory, rawDecade, rawDistrict, withImages]);
+  const {
+    places,
+    category,
+    decade,
+    district,
+    group,
+    availableDecades,
+    districts,
+  } = useMemo(() => {
+    const category = categories.find((value) => value === rawCategory);
+    const availableDecades = repository.listDecades();
+    const decade: DecadeFilter | undefined =
+      rawDecade === "undated" && repository.hasUndatedPlaces
+        ? "undated"
+        : availableDecades.find((year) => String(year) === rawDecade);
+    const districts = repository.listDistricts();
+    const district = districts.find((value) => value === rawDistrict);
+    const group = districtGroups.find(({ id }) => id === rawGroup);
+    const places = repository.searchPlaces(query, {
+      ...(district ? { district } : {}),
+      ...(group ? { districtGroup: group.id } : {}),
+      ...(category ? { category } : {}),
+      ...(decade === undefined ? {} : { decade }),
+      withImages,
+    });
+    return {
+      places,
+      category,
+      decade,
+      district,
+      group,
+      availableDecades,
+      districts,
+    };
+  }, [
+    repository,
+    query,
+    rawCategory,
+    rawDecade,
+    rawDistrict,
+    rawGroup,
+    districtGroups,
+    withImages,
+  ]);
   const timelineOptions: (DecadeFilter | undefined)[] = [
     undefined,
     ...availableDecades,
@@ -149,12 +170,17 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const pin = params.get("pin");
   const selected = places.find((place) => place.id === pin);
   const hasFilters = Boolean(
-    query.trim() || category || district || decade !== undefined || withImages,
+    query.trim() ||
+    category ||
+    district ||
+    group ||
+    decade !== undefined ||
+    withImages,
   );
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "district" | "images" | "pin",
+    name: "q" | "decade" | "category" | "district" | "town" | "images" | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -290,6 +316,22 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                 ))}
               </select>
             </label>
+            {districtGroups.length > 0 && (
+              <label>
+                档案分区
+                <select
+                  value={group?.id ?? ""}
+                  onChange={(event) => updateParam("town", event.target.value)}
+                >
+                  <option value="">全部分区</option>
+                  {districtGroups.map(({ id, name }) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               所在区
               <select

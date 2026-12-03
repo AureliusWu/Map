@@ -1,0 +1,24 @@
+{
+  "id": "hankou-jingming-building-2024",
+  "placeId": "hankou-jingming-building",
+  "type": "image",
+  "title": "2024 年汉口景明大楼旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/20240622_The_Building_of_Hemmings_%EF%BC%86_Berkley_Co._01.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240622_The_Building_of_Hemmings_%EF%BC%86_Berkley_Co._01.jpg",
+  "author": "Windmemories",
+  "rightsHolder": "Windmemories",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Windmemories",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-jingming-building-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-hankou-jingming-building-2024"]
+}

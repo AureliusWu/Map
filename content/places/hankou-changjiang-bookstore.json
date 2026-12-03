@@ -1,0 +1,28 @@
+{
+  "id": "hankou-changjiang-bookstore",
+  "slug": "hankou-changjiang-bookstore",
+  "name": "汉口长江书店旧址",
+  "aliases": ["长江书店"],
+  "summary": "江汉区中山大道的近代书店旧址。",
+  "description": "江汉区政府资料记载，长江书店于 1926 年 11 月正式营业。武汉市公布的保护范围把中山大道 371 号旧址单独列出。",
+  "category": "architecture",
+  "districts": ["江汉区"],
+  "address": "武汉市江汉区中山大道 371 号",
+  "existence": {
+    "precision": "exact",
+    "startYear": 1926
+  },
+  "historicalNames": [],
+  "eventIds": ["hankou-changjiang-bookstore-opened"],
+  "mediaIds": [
+    "hankou-changjiang-bookstore-edition-archive",
+    "hankou-changjiang-bookstore-front-archive"
+  ],
+  "sourceIds": [
+    "jianghan-bookstore-cooperation",
+    "wuhan-heritage-boundaries-2025"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "1926 年"
+}

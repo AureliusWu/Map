@@ -1,0 +1,19 @@
+{
+  "id": "qingshan-red-house-neighborhood-2021-archive",
+  "placeId": "qingshan-red-house-neighborhood",
+  "type": "image",
+  "title": "2021 年青山红房子片区",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "originalUrl": "https://sw.wuhan.gov.cn/xwdt/gzdt/202310/t20231016_2279851.shtml",
+  "referenceUrl": "https://sw.wuhan.gov.cn/xwdt/gzdt/202310/t20231016_2279851.shtml",
+  "author": "玩摄堂",
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "玩摄堂摄，武汉市商务局刊载。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["wuhan-commerce-qingshan-red-houses-photos"]
+}

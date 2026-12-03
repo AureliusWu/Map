@@ -1,0 +1,24 @@
+{
+  "id": "hankou-new-tai-building-2024",
+  "placeId": "hankou-new-tai-building",
+  "type": "image",
+  "title": "2024 年汉口新泰大楼旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/20240519-%E6%96%B0%E6%B3%B0%E5%A4%A7%E6%A5%BC-%E6%80%BB%E8%A7%88.png",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:20240519-%E6%96%B0%E6%B3%B0%E5%A4%A7%E6%A5%BC-%E6%80%BB%E8%A7%88.png",
+  "author": "Saigyouji-Noriko",
+  "rightsHolder": "Saigyouji-Noriko",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Saigyouji-Noriko",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/hankou-new-tai-building-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1236,
+  "height": 1280,
+  "sourceIds": ["commons-hankou-new-tai-building-2024"]
+}

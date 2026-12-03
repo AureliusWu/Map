@@ -1,0 +1,14 @@
+{
+  "id": "hanyang-yongfeng-sluice-built",
+  "placeId": "hanyang-yongfeng-sluice",
+  "title": "永丰闸建成",
+  "description": "汉阳区名录第 1 项载营建年代为 1839 年。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1839
+  },
+  "category": "construction",
+  "sourceIds": ["hanyang-relic-survey-public"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

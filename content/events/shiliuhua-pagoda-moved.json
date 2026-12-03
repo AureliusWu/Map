@@ -1,0 +1,14 @@
+{
+  "id": "shiliuhua-pagoda-moved",
+  "placeId": "shiliuhua-pagoda",
+  "title": "石榴花塔搬址",
+  "description": "同一普查条目记载 1963 年搬址。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1963
+  },
+  "category": "relocation",
+  "sourceIds": ["hanyang-third-relic-survey-page-three"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

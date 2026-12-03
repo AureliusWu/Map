@@ -1,0 +1,14 @@
+{
+  "id": "chen-youliang-tomb-heritage-1956",
+  "placeId": "chen-youliang-tomb",
+  "title": "列入第一批湖北省文物保护单位",
+  "description": "保护批次和年份见武昌区不可移动文物名录。",
+  "time": {
+    "precision": "exact",
+    "startYear": 1956
+  },
+  "category": "protection",
+  "sourceIds": ["wuchang-relic-directory"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

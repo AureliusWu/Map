@@ -1,0 +1,18 @@
+{
+  "id": "hankou-yokohama-specie-bank-museum-archive",
+  "placeId": "hankou-yokohama-specie-bank",
+  "type": "image",
+  "title": "汉口横滨正金银行旧影",
+  "time": {
+    "precision": "unknown"
+  },
+  "originalUrl": "https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/W020210518562747578857.png",
+  "referenceUrl": "https://www.jianghan.gov.cn/xwzx/gzdt/jddt/202105/t20210518_1700108.shtml",
+  "author": null,
+  "rightsHolder": null,
+  "license": null,
+  "attribution": "江汉关博物馆老武汉影像展第 5 幅。",
+  "reuseAllowed": false,
+  "viewMatch": "unknown",
+  "sourceIds": ["jianghan-customs-museum-wuhan-2021-photo-exhibition"]
+}

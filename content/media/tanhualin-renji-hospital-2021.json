@@ -1,0 +1,24 @@
+{
+  "id": "tanhualin-renji-hospital-2021",
+  "placeId": "tanhualin-london-mission-hospital",
+  "type": "image",
+  "title": "2021 年昙华林仁济医院旧址",
+  "time": {
+    "precision": "exact",
+    "startYear": 2021
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%E6%98%99%E5%8D%8E%E6%9E%97%E4%BB%81%E6%B5%8E%E5%8C%BB%E9%99%A2%E6%97%A7%E5%9D%80.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E6%98%99%E5%8D%8E%E6%9E%97%E4%BB%81%E6%B5%8E%E5%8C%BB%E9%99%A2%E6%97%A7%E5%9D%80.jpg",
+  "author": "Augustokremo",
+  "rightsHolder": "Augustokremo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Augustokremo",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/tanhualin-renji-hospital-2021.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-tanhualin-renji-hospital-2021"]
+}

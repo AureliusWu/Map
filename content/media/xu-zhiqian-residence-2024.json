@@ -1,0 +1,24 @@
+{
+  "id": "xu-zhiqian-residence-2024",
+  "placeId": "xu-zhiqian-residence",
+  "type": "image",
+  "title": "2024 年徐旨乾公馆南面",
+  "time": {
+    "precision": "exact",
+    "startYear": 2024
+  },
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/%E5%BE%90%E6%97%A8%E4%B9%BE%E5%85%AC%E9%A6%86%E5%8D%97_20240412.jpg",
+  "referenceUrl": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E6%97%A8%E4%B9%BE%E5%85%AC%E9%A6%86%E5%8D%97_20240412.jpg",
+  "author": "Uuongkinghe",
+  "rightsHolder": "Uuongkinghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Uuongkinghe",
+  "reuseAllowed": true,
+  "viewMatch": "unknown",
+  "localPath": "/media/xu-zhiqian-residence-2024.webp",
+  "modifications": "缩放并转为 WebP，保留完整画面。",
+  "width": 1280,
+  "height": 853,
+  "sourceIds": ["commons-xu-zhiqian-residence-2024"]
+}

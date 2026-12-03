@@ -16,7 +16,10 @@
     "hankou-citibank-building-construction",
     "hankou-citibank-building-protection"
   ],
-  "mediaIds": ["hankou-citibank-1923-1924-archive"],
+  "mediaIds": [
+    "hankou-citibank-1923-1924-archive",
+    "hankou-citibank-building-2024"
+  ],
   "sourceIds": [
     "wuhan-archives-citibank",
     "jiangan-heritage-register",

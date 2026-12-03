@@ -1,0 +1,24 @@
+{
+  "id": "chen-changhao-residence",
+  "slug": "chen-changhao-residence",
+  "name": "陈昌浩旧居",
+  "aliases": ["陈昌浩故居"],
+  "summary": "奓山街道保存的清代旧居。",
+  "description": "武汉市第五批文保名单将旧居的年代记为清代。蔡甸区文化和旅游局报告了 2021 年的改造工作。",
+  "category": "architecture",
+  "districts": ["蔡甸区"],
+  "address": "武汉市蔡甸区奓山街道长新村一组代家庄 6 号",
+  "existence": {
+    "precision": "unknown"
+  },
+  "historicalNames": [],
+  "eventIds": ["chen-changhao-residence-renovated-2021"],
+  "mediaIds": ["chen-changhao-residence-2024"],
+  "sourceIds": [
+    "caidian-chen-changhao-municipal-register",
+    "caidian-culture-2021-review"
+  ],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03",
+  "recordedPeriod": "清"
+}

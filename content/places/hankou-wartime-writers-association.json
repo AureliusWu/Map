@@ -14,7 +14,10 @@
   },
   "historicalNames": [],
   "eventIds": ["hankou-wartime-writers-association-designation"],
-  "mediaIds": [],
+  "mediaIds": [
+    "hankou-wartime-writers-association-2019",
+    "hankou-wartime-writers-association-founding-1938-archive"
+  ],
   "sourceIds": ["hubei-national-heritage-register"],
   "verificationStatus": "verified",
   "lastVerifiedAt": "2026-11-21"

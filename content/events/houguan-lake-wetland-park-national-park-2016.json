@@ -1,0 +1,14 @@
+{
+  "id": "houguan-lake-wetland-park-national-park-2016",
+  "placeId": "houguan-lake-wetland-park",
+  "title": "后官湖获批国家级湿地公园",
+  "description": "蔡甸区公开的景区资料记录了国家级湿地公园认定年份。",
+  "time": {
+    "precision": "exact",
+    "startYear": 2016
+  },
+  "category": "protection",
+  "sourceIds": ["caidian-houguan-wetland-overview"],
+  "verificationStatus": "verified",
+  "lastVerifiedAt": "2026-12-03"
+}

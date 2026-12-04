@@ -13,4 +13,5 @@
 - Node.js 24.x；安装用 `npm ci`，本地运行用 `npm run dev`。依赖改变需一并更新 `package-lock.json`。
 - 基础检查：`npm run check`、`npm run test`、`npm run build`；发行候选再跑 `npm run check:release`。
 - 浏览器回归：`npx playwright install chromium`、`npm run e2e`。模拟地图测试与授权域上实测分开报告；不把模拟通过当成线上地图验收。
+- CI 门禁见 `.github/workflows/ci.yml`，默认以列表模式构建并打包，无需地图凭据。预览包发行和 Pages 站点部署各有独立条件。
 - `dist/` 是生成物，`.chronomap/` 是本地编辑状态，不提交。其中资料公开前核对原始链接、署名和可复用权限。

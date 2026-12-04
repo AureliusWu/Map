@@ -32,6 +32,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run e2e
 
 发布候选可通过 `npm run check:release` 验证内容下限。私有预览包与使用说明见 [发布候选说明](docs/RELEASE_CANDIDATE.md)。
 
+维护前先读 [AGENTS.md](AGENTS.md)。[CI](.github/workflows/ci.yml) 使用锁文件安装依赖，并检查资料、构建产物与 Chromium 回归。
+
 ## 网站部署
 
 两个公开入口独立发布。GitHub Pages 版可用 [deployment.json](https://aureliuswu.github.io/Map/deployment.json) 核对线上版本和提交，不能据此推断 Sites 版的版本。

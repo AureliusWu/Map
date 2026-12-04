@@ -1,4 +1,4 @@
-import { Clock3 } from "lucide-react";
+import { Compass } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { city } from "../data/content";
@@ -28,7 +28,7 @@ export function Layout() {
             aria-label="时光地图首页"
           >
             <span className="brand-icon">
-              <Clock3 size={20} strokeWidth={1.65} aria-hidden="true" />
+              <Compass size={22} strokeWidth={1.45} aria-hidden="true" />
             </span>
             <span className="brand-text">
               时光地图<span lang="en">ChronoMap</span>

@@ -1,4 +1,14 @@
-import { List, LocateFixed, MapPin } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Focus,
+  Layers,
+  List,
+  LocateFixed,
+  MapPin,
+  Radar,
+  ScanLine,
+} from "lucide-react";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
@@ -147,15 +157,34 @@ export function MapPanel({
   }, [session, selectedId]);
 
   return (
-    <aside className="map-panel" id="explore-map" aria-labelledby="map-title">
+    <aside
+      className="map-panel"
+      id="explore-map"
+      aria-labelledby="map-title"
+      tabIndex={-1}
+    >
       <div className="map-panel-header flex items-center justify-between gap-3">
-        <h2 id="map-title" className="flex items-center gap-2">
-          <MapPin size={18} aria-hidden="true" /> 地图视图
-        </h2>
-        <span className="mode-indicator">
-          <span aria-hidden="true" />
-          {mapEnabled && !failed ? "高德地图" : "列表模式"}
-        </span>
+        <div className="map-panel-heading">
+          <MapPin size={19} strokeWidth={1.65} aria-hidden="true" />
+          <div>
+            <h2 id="map-title">档案地图</h2>
+            <span>{area}</span>
+          </div>
+        </div>
+        <div className="map-panel-meta">
+          <span className="mode-indicator">
+            <span
+              data-active={(mapEnabled && !failed) || undefined}
+              aria-hidden="true"
+            />
+            {mapEnabled && !failed ? "高德地图" : "列表模式"}
+          </span>
+          {mapEnabled && !failed && (
+            <a className="map-directory-jump" href="#explore-directory">
+              地点目录 <ArrowDown size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
       {mapEnabled && (
         <div className="map-stage" hidden={failed}>
@@ -210,7 +239,7 @@ export function MapPanel({
                 if (locationStatus !== "locating") setLocationStatus("idle");
               }}
             >
-              回到全部点位
+              <Focus size={15} aria-hidden="true" /> 回到全部点位
             </button>
             {session.watchScope && (
               <>
@@ -221,7 +250,7 @@ export function MapPanel({
                     onScope(scope === "viewport" ? undefined : "viewport")
                   }
                 >
-                  当前视野
+                  <ScanLine size={15} aria-hidden="true" /> 当前视野
                 </button>
                 <button
                   type="button"
@@ -230,7 +259,7 @@ export function MapPanel({
                     onScope(scope === "nearby" ? undefined : "nearby")
                   }
                 >
-                  附近档案
+                  <Radar size={15} aria-hidden="true" /> 附近档案
                 </button>
               </>
             )}
@@ -256,7 +285,7 @@ export function MapPanel({
                   }
                 }}
               >
-                实时路况
+                <Layers size={15} aria-hidden="true" /> 实时路况
               </button>
             )}
             {session.locate && (
@@ -309,14 +338,15 @@ export function MapPanel({
                   {shown.location?.accuracy === "exact" ||
                   (!shown.location && shown.amapReference?.accuracy === "exact")
                     ? "已核验地点"
-                    : "参考点 · 不代表历史边界"}
+                    : "参考点 · 表示地点的大致位置"}
                 </p>
               </div>
               <Link
                 to={`/place/${shown.slug}`}
                 state={{ exploreSearch: search }}
               >
-                查看档案 · {shown.name}
+                查看档案 · {shown.name}{" "}
+                <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
               <button type="button" onClick={() => onSelect(null)}>
                 查看全部点位
@@ -330,15 +360,11 @@ export function MapPanel({
                   ? "正在定位地点…"
                   : markers.length === 0
                     ? "该组地点暂时无法定位，仍可浏览档案。"
-                    : `${markers.length} 处可定位地点 · 选择点位查看档案`}
+                    : "点选地图标记，打开地点档案。"}
             </p>
           )}
         </div>
       )}
-      <div className="map-panel-footer flex justify-between gap-3">
-        <span>当前范围</span>
-        <strong>{area}</strong>
-      </div>
     </aside>
   );
 }

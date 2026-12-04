@@ -22,6 +22,14 @@ import { CopyPageLink } from "../../shared/CopyPageLink";
 import { ArchiveImage, ArchiveReference } from "../media/ArchiveImage";
 import { PhotoComparisons } from "./PhotoComparisons";
 import { ContributionForm } from "./ContributionForm";
+import "../../../styles/place-detail.css";
+
+const detailSections = [
+  { id: "overview-heading", label: "地点概况" },
+  { id: "timeline-heading", label: "历史时间轴" },
+  { id: "media-heading", label: "资料影像" },
+  { id: "sources-heading", label: "资料来源" },
+];
 
 function EvidenceLinks({ sources }: { sources: Source[] }) {
   const { search, state } = useLocation();
@@ -87,9 +95,11 @@ export default function PlaceDetail({
   const { slug } = useParams();
   const {
     state,
+    search,
     hash,
     key,
   }: {
+    search: string;
     hash: string;
     key: string;
     state: {
@@ -105,11 +115,17 @@ export default function PlaceDetail({
     typeof state?.imageSearch === "string" ? state.imageSearch : undefined;
   const place = slug ? repository.findPlaceBySlug(slug) : undefined;
   useEffect(() => {
-    if (!place || !/^#(?:event-|media-|source-)/.test(hash)) return;
+    const id = hash.slice(1);
+    if (
+      !place ||
+      (!/^(?:event-|media-|source-)/.test(id) &&
+        !detailSections.some((section) => section.id === id))
+    )
+      return;
     const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(hash.slice(1));
+      const target = document.getElementById(id);
       target?.focus({ preventScroll: true });
-      target?.scrollIntoView();
+      target?.scrollIntoView({ block: "start" });
     });
     return () => cancelAnimationFrame(frame);
   }, [hash, key, place]);
@@ -145,6 +161,9 @@ export default function PlaceDetail({
   }
   const events = repository.listEvents(place);
   const media = repository.listMedia(place);
+  const cover = media.find(
+    (entry) => entry.type === "image" && entry.reuseAllowed && entry.localPath,
+  );
   const districtGroups = repository.listPlaceGroups(place);
   const sources = repository.listSources([
     ...new Set([
@@ -169,41 +188,80 @@ export default function PlaceDetail({
       <Link className="back-link text-link" to={back.to}>
         <ArrowLeft size={17} aria-hidden="true" /> {back.label}
       </Link>
-      <section className="detail-hero" aria-labelledby="place-title">
-        <p className="section-kicker">{categoryLabels[place.category]}</p>
-        <h1 id="place-title">{place.name}</h1>
-        <p className="detail-summary">{place.summary}</p>
-        <div className="detail-meta">
+      <section
+        className="detail-hero archive-cover"
+        data-has-cover={Boolean(cover) || undefined}
+        aria-labelledby="place-title"
+      >
+        <div className="archive-cover-copy">
+          <p className="section-kicker">
+            {[
+              ...districtGroups.map(({ name }) => name),
+              categoryLabels[place.category],
+            ].join(" · ")}
+          </p>
+          <h1 id="place-title">{place.name}</h1>
+          <p className="detail-summary">{place.summary}</p>
           {place.address && (
-            <span>
+            <p className="archive-cover-address">
               <MapPin size={16} aria-hidden="true" />
               {place.address}
-            </span>
+            </p>
           )}
-          <span className="verification">
-            <span
-              className={`dot dot-${place.verificationStatus}`}
-              aria-hidden="true"
-            />
-            {statusLabels[place.verificationStatus]}
-          </span>
-          {place.lastVerifiedAt && (
-            <span>
-              核阅日期{" "}
-              <time dateTime={place.lastVerifiedAt}>
-                {place.lastVerifiedAt}
-              </time>
+          <div className="detail-meta">
+            <span className="verification">
+              <span
+                className={`dot dot-${place.verificationStatus}`}
+                aria-hidden="true"
+              />
+              {statusLabels[place.verificationStatus]}
             </span>
-          )}
+            {place.lastVerifiedAt && (
+              <span>
+                核阅日期{" "}
+                <time dateTime={place.lastVerifiedAt}>
+                  {place.lastVerifiedAt}
+                </time>
+              </span>
+            )}
+          </div>
         </div>
-      </section>
-      <div className="detail-actions">
-        <CopyPageLink key={place.slug} path={`/place/${place.slug}`} />
-        {place.verificationStatus === "verified" && (
-          <Link className="text-link" to={`/research?record=${place.id}`}>
-            查看关联资料 <ArrowUpRight size={16} aria-hidden="true" />
+        {cover?.localPath && (
+          <Link
+            className="archive-cover-image"
+            to={{ search, hash: `#media-${cover.id}` }}
+            state={state}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${cover.localPath.replace(/^\//, "")}`}
+              width={cover.width}
+              height={cover.height}
+              alt=""
+              decoding="async"
+            />
+            <span>
+              {cover.title}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
           </Link>
         )}
+      </section>
+      <div className="archive-detail-bar">
+        <nav className="archive-detail-nav" aria-label="本档案目录">
+          {detailSections.map(({ id, label }) => (
+            <Link key={id} to={{ search, hash: `#${id}` }} state={state}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="detail-actions">
+          <CopyPageLink key={place.slug} path={`/place/${place.slug}`} />
+          {place.verificationStatus === "verified" && (
+            <Link className="text-link" to={`/research?record=${place.id}`}>
+              查看关联资料 <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       </div>
       {story && (
         <StoryRouteNav
@@ -218,10 +276,12 @@ export default function PlaceDetail({
             className="place-overview"
             aria-labelledby="overview-heading"
           >
-            <h2 id="overview-heading">地点概况</h2>
+            <h2 id="overview-heading" tabIndex={-1}>
+              地点概况
+            </h2>
             <p>{place.description}</p>
             {(place.districts || place.recordedPeriod) && (
-              <dl className="historical-names">
+              <dl className="historical-names archive-facts">
                 {districtGroups.length > 0 && (
                   <div>
                     <dt>档案分区</dt>
@@ -285,8 +345,15 @@ export default function PlaceDetail({
             )}
           </section>
           <PhotoComparisons comparisons={repository.readComparisons(place)} />
-          <section aria-labelledby="timeline-heading">
-            <h2 className="detail-section-title" id="timeline-heading">
+          <section
+            className="archive-chronology"
+            aria-labelledby="timeline-heading"
+          >
+            <h2
+              className="detail-section-title"
+              id="timeline-heading"
+              tabIndex={-1}
+            >
               <Clock3 size={22} aria-hidden="true" /> 历史时间轴
             </h2>
             {events.length ? (
@@ -294,34 +361,36 @@ export default function PlaceDetail({
                 {events.map((event) => (
                   <li key={event.id} id={`event-${event.id}`} tabIndex={-1}>
                     <p className="timeline-date">{formatTime(event.time)}</p>
-                    <h3>{event.title}</h3>
-                    {event.verificationStatus !== "verified" && (
-                      <span className="verification">
-                        {statusLabels[event.verificationStatus]}
-                      </span>
-                    )}
-                    <p className="event-description">{event.description}</p>
-                    <EvidenceLinks
-                      sources={repository.listSources(event.sourceIds)}
-                    />
-                    {repository.listEventRelations(event).map((relation) => (
-                      <div className="event-relation" key={relation.eventId}>
-                        <p>
-                          关联事件 ·{" "}
-                          <Link
-                            className="text-link"
-                            to={`/place/${relation.place.slug}#event-${relation.eventId}`}
-                            state={state}
-                          >
-                            {relation.event.title}
-                          </Link>
-                        </p>
-                        <p>{relation.note}</p>
-                        <EvidenceLinks
-                          sources={repository.listSources(relation.sourceIds)}
-                        />
-                      </div>
-                    ))}
+                    <div className="archive-event-copy">
+                      <h3>{event.title}</h3>
+                      {event.verificationStatus !== "verified" && (
+                        <span className="verification">
+                          {statusLabels[event.verificationStatus]}
+                        </span>
+                      )}
+                      <p className="event-description">{event.description}</p>
+                      <EvidenceLinks
+                        sources={repository.listSources(event.sourceIds)}
+                      />
+                      {repository.listEventRelations(event).map((relation) => (
+                        <div className="event-relation" key={relation.eventId}>
+                          <p>
+                            关联事件 ·{" "}
+                            <Link
+                              className="text-link"
+                              to={`/place/${relation.place.slug}#event-${relation.eventId}`}
+                              state={state}
+                            >
+                              {relation.event.title}
+                            </Link>
+                          </p>
+                          <p>{relation.note}</p>
+                          <EvidenceLinks
+                            sources={repository.listSources(relation.sourceIds)}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -331,33 +400,15 @@ export default function PlaceDetail({
           </section>
         </div>
         <aside className="detail-aside" aria-label="影像与来源">
-          <section className="paper-panel" aria-labelledby="media-heading">
-            <h2 id="media-heading" tabIndex={-1}>
-              资料影像
-            </h2>
-            {media.length ? (
-              <div className="media-grid">
-                {media.map((image) =>
-                  image.reuseAllowed && image.localPath ? (
-                    <ArchiveImage key={image.id} image={image} />
-                  ) : (
-                    <ArchiveReference
-                      key={image.id}
-                      image={image}
-                      source={repository.listSources(image.sourceIds)[0]}
-                    />
-                  ),
-                )}
-              </div>
-            ) : (
-              <div className="media-empty">
-                <ImageOff size={23} strokeWidth={1.5} aria-hidden="true" />
-                资料图片待补充
-              </div>
-            )}
-          </section>
-          <section className="paper-panel" aria-labelledby="sources-heading">
-            <h2 className="detail-section-title" id="sources-heading">
+          <section
+            className="paper-panel archive-evidence-panel"
+            aria-labelledby="sources-heading"
+          >
+            <h2
+              className="detail-section-title"
+              id="sources-heading"
+              tabIndex={-1}
+            >
               <BookOpen size={20} aria-hidden="true" /> 资料来源
             </h2>
             <ol className="source-list">
@@ -393,6 +444,34 @@ export default function PlaceDetail({
                 </li>
               ))}
             </ol>
+          </section>
+          <section
+            className="paper-panel archive-media-panel"
+            aria-labelledby="media-heading"
+          >
+            <h2 id="media-heading" tabIndex={-1}>
+              资料影像
+            </h2>
+            {media.length ? (
+              <div className="media-grid">
+                {media.map((image) =>
+                  image.reuseAllowed && image.localPath ? (
+                    <ArchiveImage key={image.id} image={image} />
+                  ) : (
+                    <ArchiveReference
+                      key={image.id}
+                      image={image}
+                      source={repository.listSources(image.sourceIds)[0]}
+                    />
+                  ),
+                )}
+              </div>
+            ) : (
+              <div className="media-empty">
+                <ImageOff size={23} strokeWidth={1.5} aria-hidden="true" />
+                资料图片待补充
+              </div>
+            )}
           </section>
           <ContributionForm key={place.id} placeId={place.id} />
         </aside>

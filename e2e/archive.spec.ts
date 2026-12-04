@@ -216,7 +216,9 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "浏览影像馆" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("slider")).toBeFocused();
+  await expect(
+    page.getByRole("link", { name: /原图与许可.*武汉长江大桥/ }),
+  ).toBeFocused();
   await page.keyboard.press("Tab");
   const search = page.getByRole("searchbox");
   await expect(search).toBeFocused();
@@ -226,11 +228,13 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(clear).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("slider")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("档案分区")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByLabel("档案年代")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("地点类别")).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(page.getByLabel("档案分区")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("所在区")).toBeFocused();
   await page.keyboard.press("Tab");
@@ -244,6 +248,20 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
     page.getByRole("heading", { name: "江汉关博物馆", level: 1, exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("main")).toBeFocused();
+});
+
+test("手机端地点缩略图随浏览进入视口后加载", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const thumbnails = page.locator(".place-thumbnail");
+  await expect(thumbnails.first()).toHaveAttribute("src", /^\/media\//);
+  const later = thumbnails.last();
+  await expect(later).not.toHaveAttribute("src", /.+/);
+  await later.scrollIntoViewIfNeeded();
+  await expect(later).toHaveAttribute("src", /^\/media\//);
+  await expect
+    .poll(() => later.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
 });
 
 test("年代和类别筛选可分享，详情返回保留筛选", async ({ page }) => {

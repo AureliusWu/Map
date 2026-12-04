@@ -1,15 +1,17 @@
 import {
   ArrowUpRight,
   Building2,
+  ChevronDown,
   Droplets,
   Landmark,
   MapPin,
   Milestone,
+  SlidersHorizontal,
   House,
   Search,
   X,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { city } from "../../data/content";
 import type { DecadeFilter, PlaceRepository } from "../../data/repository";
@@ -50,13 +52,32 @@ function PlaceCard({
   const firstRecord =
     place.recordedPeriod ??
     formatTime(firstDatedEvent?.time ?? place.existence);
+  const thumbnail = repository
+    .listMedia(place)
+    .find(
+      (image) =>
+        image.type === "image" && image.reuseAllowed && image.localPath,
+    );
 
   return (
     <li>
       <article className="place-card" data-selected={selected || undefined}>
-        <div className={`category-icon category-${place.category}`}>
-          <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
-        </div>
+        {thumbnail?.localPath ? (
+          <img
+            className="place-thumbnail"
+            data-thumbnail={`${import.meta.env.BASE_URL}${thumbnail.localPath.slice(1)}`}
+            alt=""
+            loading="lazy"
+            fetchPriority="low"
+            decoding="async"
+            width={thumbnail.width}
+            height={thumbnail.height}
+          />
+        ) : (
+          <div className={`category-icon category-${place.category}`}>
+            <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
+          </div>
+        )}
         <div className="card-body">
           <div className="card-meta">
             <span>{categoryLabels[place.category]}</span>
@@ -104,7 +125,23 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
+  const directory = useRef<HTMLElement>(null);
+  const cover = useMemo(() => {
+    const bridge = repository.findPlaceBySlug("wuhan-yangtze-bridge");
+    return (
+      bridge &&
+      repository
+        .listMedia(bridge)
+        .find(
+          (image) =>
+            image.id === "yangtze-bridge-2007" &&
+            image.reuseAllowed &&
+            image.localPath,
+        )
+    );
+  }, [repository]);
   const [markerIds, setMarkerIds] = useState<string[] | null>(null);
+  const [moreFilters, setMoreFilters] = useState<boolean>();
   const [mapResults, setMapResults] = useState<{
     scope: MapScope;
     ids: string[];
@@ -168,6 +205,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
     ...(repository.hasUndatedPlaces ? (["undated"] as const) : []),
   ];
   const timelineIndex = Math.max(0, timelineOptions.indexOf(decade));
+  const advancedFilters =
+    Number(Boolean(category)) + Number(Boolean(district)) + Number(withImages);
+  const advancedOpen = moreFilters ?? advancedFilters > 0;
   const timelineLabel =
     decade === "undated"
       ? "年代待核实"
@@ -184,6 +224,38 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
       return place ? [place] : [];
     });
   }, [places, mapResults, scope]);
+  useEffect(() => {
+    const pending = directory.current?.querySelectorAll<HTMLImageElement>(
+      "img[data-thumbnail]:not([src])",
+    );
+    if (!pending?.length) return;
+
+    function load(image: HTMLImageElement) {
+      const url = image.dataset.thumbnail;
+      if (url) image.src = url;
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      pending.forEach(load);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (
+            !entry.isIntersecting ||
+            !(entry.target instanceof HTMLImageElement)
+          )
+            continue;
+          load(entry.target);
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "48px" },
+    );
+    pending.forEach((image) => observer.observe(image));
+    return () => observer.disconnect();
+  }, [visiblePlaces]);
   const hasFilters = Boolean(
     query.trim() ||
     category ||
@@ -213,7 +285,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
 
   function locate(place: Place) {
     updateParam("pin", place.id);
-    if (window.matchMedia("(max-width: 730px)").matches) {
+    if (window.matchMedia("(max-width: 800px)").matches) {
       document
         .getElementById("explore-map")
         ?.scrollIntoView({ block: "start" });
@@ -240,112 +312,110 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         title={`时光地图 · ${city.name}城市档案`}
         description={`查阅${city.name}的地点档案、历史时间线与来源。`}
       />
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="section-kicker flex items-center gap-2">
-          <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
-          {city.name} · 城市档案
-        </div>
-        <h1 id="hero-title">
-          从一处地点，
-          <br className="mobile-break" />
-          读一座城<span>。</span>
-        </h1>
-        <p>循着街道、建筑与旧影，查阅{city.name}的历史时间线。</p>
-        <div className="hero-actions">
-          <Link className="text-link" to="/stories">
-            从专题开始 <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-          <Link className="text-link" to="/images">
-            浏览影像馆 <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-      <section className="evidence-timeline" aria-label="档案时间轴">
-        <label htmlFor="evidence-decade">
-          历史档案时间轴 · {timelineLabel}
-        </label>
-        <input
-          id="evidence-decade"
-          type="range"
-          min={0}
-          max={timelineOptions.length - 1}
-          step={1}
-          value={timelineIndex}
-          aria-valuetext={timelineLabel}
-          onChange={(event) =>
-            updateParam(
-              "decade",
-              String(timelineOptions[Number(event.target.value)] ?? ""),
-            )
-          }
-        />
-        <p>按史料记录年代筛选，不代表地点在其他年代不存在。</p>
-      </section>
-      <div
-        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
+      <section
+        className={`explore-intro${cover?.localPath ? " has-cover" : ""}`}
+        aria-labelledby="hero-title"
       >
-        <section className="directory" aria-labelledby="directory-title">
-          <div className="directory-header flex items-end justify-between gap-3">
-            <h2 id="directory-title">地点档案</h2>
-            {mapAdapter.mode === "map" && (
-              <a className="text-link mobile-map-jump" href="#explore-map">
-                查看地图
-              </a>
-            )}
-            <span role="status" className="result-count">
-              {visiblePlaces.length} 个地点
-            </span>
+        <div className="explore-intro-copy">
+          <div className="explore-intro-index">
+            <MapPin size={16} strokeWidth={1.65} aria-hidden="true" />
+            {city.region} · {city.name}
           </div>
-          <div role="search" aria-label="地点搜索" className="search-field">
-            <Search size={20} strokeWidth={1.7} aria-hidden="true" />
-            <input
-              ref={searchInput}
-              type="search"
-              aria-label="搜索地点、旧称或事件"
-              placeholder="例如「江汉关」或「博物馆开放」"
-              value={query}
-              onChange={(event) => updateParam("q", event.target.value)}
+          <h1 id="hero-title">{city.name}城市档案</h1>
+          <p>沿着地点、年代与影像，查阅{city.name}的历史与出处。</p>
+          <div className="explore-intro-links">
+            <Link to="/stories">
+              从专题开始 <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+            <Link to="/images">
+              浏览影像馆 <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        {cover?.localPath && (
+          <figure className="explore-cover">
+            <img
+              src={`${import.meta.env.BASE_URL}${cover.localPath.slice(1)}`}
+              alt="武汉长江大桥横跨长江，近岸树枝与栏杆在画面前景"
+              width={cover.width}
+              height={cover.height}
+              fetchPriority="high"
+              decoding="async"
             />
-            {query && (
-              <button type="button" onClick={clearSearch} aria-label="清空搜索">
-                <X size={18} aria-hidden="true" />
-              </button>
-            )}
+            <figcaption>
+              <span>{cover.title}</span>
+              <a
+                href={cover.referenceUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`原图与许可 · ${cover.title}`}
+              >
+                {cover.attribution} · {cover.license}{" "}
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            </figcaption>
+          </figure>
+        )}
+      </section>
+      <section className="explore-controls" aria-label="筛选武汉档案">
+        <div className="explore-control-row">
+          <div className="explore-search">
+            <label htmlFor="explore-search">搜索档案</label>
+            <div role="search" aria-label="地点搜索" className="search-field">
+              <Search size={20} strokeWidth={1.7} aria-hidden="true" />
+              <input
+                ref={searchInput}
+                id="explore-search"
+                type="search"
+                aria-label="搜索地点、旧称或事件"
+                placeholder="例如「江汉关」或「博物馆开放」"
+                value={query}
+                onChange={(event) => updateParam("q", event.target.value)}
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  aria-label="清空搜索"
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
+          <section className="evidence-timeline" aria-label="档案时间轴">
+            <label htmlFor="evidence-decade">
+              档案时间轴 <strong>{timelineLabel}</strong>
+            </label>
+            <input
+              id="evidence-decade"
+              type="range"
+              min={0}
+              max={timelineOptions.length - 1}
+              step={1}
+              value={timelineIndex}
+              aria-valuetext={timelineLabel}
+              aria-describedby="evidence-scope-note"
+              onChange={(event) =>
+                updateParam(
+                  "decade",
+                  String(timelineOptions[Number(event.target.value)] ?? ""),
+                )
+              }
+            />
+            <p id="evidence-scope-note">
+              按史料记录年代筛选，不代表地点在其他年代不存在。
+            </p>
+          </section>
+        </div>
+        <div className="explore-refinements">
+          <SlidersHorizontal
+            className="explore-filter-icon"
+            size={17}
+            strokeWidth={1.7}
+            aria-hidden="true"
+          />
           <div className="directory-filters" aria-label="档案筛选">
-            <label>
-              档案年代
-              <select
-                value={decade ?? ""}
-                onChange={(event) => updateParam("decade", event.target.value)}
-              >
-                <option value="">全部年代</option>
-                {availableDecades.map((year) => (
-                  <option key={year} value={year}>
-                    {formatDecade(year)}
-                  </option>
-                ))}
-                {repository.hasUndatedPlaces && (
-                  <option value="undated">年代待核实</option>
-                )}
-              </select>
-            </label>
-            <label>
-              地点类别
-              <select
-                value={category ?? ""}
-                onChange={(event) =>
-                  updateParam("category", event.target.value)
-                }
-              >
-                <option value="">全部类别</option>
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {categoryLabels[item]}
-                  </option>
-                ))}
-              </select>
-            </label>
             {districtGroups.length > 0 && (
               <label>
                 档案分区
@@ -363,32 +433,119 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               </label>
             )}
             <label>
-              所在区
+              档案年代
               <select
-                value={district ?? ""}
-                onChange={(event) =>
-                  updateParam("district", event.target.value)
-                }
+                value={decade ?? ""}
+                onChange={(event) => updateParam("decade", event.target.value)}
               >
-                <option value="">全部区</option>
-                {districts.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
+                <option value="">全部年代</option>
+                {availableDecades.map((year) => (
+                  <option key={year} value={year}>
+                    {formatDecade(year)}
                   </option>
                 ))}
+                {repository.hasUndatedPlaces && (
+                  <option value="undated">年代待核实</option>
+                )}
               </select>
             </label>
+            <button
+              type="button"
+              className="explore-more-filters"
+              aria-expanded={advancedOpen}
+              aria-controls="explore-advanced-filters"
+              onClick={() => setMoreFilters(!advancedOpen)}
+            >
+              <SlidersHorizontal size={15} aria-hidden="true" />
+              更多筛选{advancedFilters > 0 && ` · ${advancedFilters} 项`}
+              <ChevronDown size={15} aria-hidden="true" />
+            </button>
+            <div
+              id="explore-advanced-filters"
+              className="explore-advanced-filters"
+              data-open={advancedOpen || undefined}
+            >
+              <label>
+                地点类别
+                <select
+                  value={category ?? ""}
+                  onChange={(event) =>
+                    updateParam("category", event.target.value)
+                  }
+                >
+                  <option value="">全部类别</option>
+                  {categories.map((item) => (
+                    <option key={item} value={item}>
+                      {categoryLabels[item]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                所在区
+                <select
+                  value={district ?? ""}
+                  onChange={(event) =>
+                    updateParam("district", event.target.value)
+                  }
+                >
+                  <option value="">全部区</option>
+                  {districts.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="directory-image-filter">
+                <input
+                  type="checkbox"
+                  checked={withImages}
+                  onChange={(event) =>
+                    updateParam("images", event.target.checked ? "1" : "")
+                  }
+                />
+                只看有影像的地点
+              </label>
+            </div>
           </div>
-          <label className="directory-image-filter">
-            <input
-              type="checkbox"
-              checked={withImages}
-              onChange={(event) =>
-                updateParam("images", event.target.checked ? "1" : "")
-              }
-            />
-            只看有影像的地点
-          </label>
+        </div>
+      </section>
+      <div
+        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
+      >
+        <MapPanel
+          adapter={mapAdapter}
+          area={district ?? group?.name ?? city.name}
+          places={places}
+          selected={selected}
+          scope={scope}
+          onScope={updateScope}
+          onScopeIds={(nextScope, ids) =>
+            setMapResults(ids ? { scope: nextScope, ids } : null)
+          }
+          onReset={resetMap}
+          onSelect={(id) => updateParam("pin", id ?? "")}
+          onMarkers={setMarkerIds}
+        />
+        <section
+          className="directory"
+          id="explore-directory"
+          ref={directory}
+          aria-labelledby="directory-title"
+          tabIndex={-1}
+        >
+          <div className="directory-header flex items-center justify-between gap-3">
+            <h2 id="directory-title">地点档案</h2>
+            {mapAdapter.mode === "map" && (
+              <a className="text-link mobile-map-jump" href="#explore-map">
+                查看地图
+              </a>
+            )}
+            <span role="status" className="result-count">
+              {visiblePlaces.length} 个地点
+            </span>
+          </div>
           {visiblePlaces.length > 0 ? (
             <ul className="place-list">
               {visiblePlaces.map((place) => (
@@ -433,20 +590,6 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
             </div>
           )}
         </section>
-        <MapPanel
-          adapter={mapAdapter}
-          area={`${city.region} · ${city.name}`}
-          places={places}
-          selected={selected}
-          scope={scope}
-          onScope={updateScope}
-          onScopeIds={(nextScope, ids) =>
-            setMapResults(ids ? { scope: nextScope, ids } : null)
-          }
-          onReset={resetMap}
-          onSelect={(id) => updateParam("pin", id ?? "")}
-          onMarkers={setMarkerIds}
-        />
       </div>
     </div>
   );

@@ -62,3 +62,7 @@ Release 的 `-pages.zip` 可直接上传至 Cloudflare Pages，使用平台分�
 本地启用地图时，将 `.env.example` 复制为 `.env.local`，填写高德 Web Key 和服务端安全密钥。使用 `npm run dev` 经本机代理访问。构建产物仅包含公开 Web Key 和代理地址。生产环境的代理配置见 [高德接入说明](docs/AMAP.md)。
 
 [架构](docs/ARCHITECTURE.md) · [v2.0 更新计划](docs/V2_PLAN.md) · [三年产品规划](docs/PRODUCT_ROADMAP.md)
+
+## 许可
+
+本仓库自有的程序代码、样式、测试及构建配置采用 [MIT 许可](LICENSE)。地图档案、史料、影像、地图底图与其他资料沿用各自的条款。影像许可和署名见 [影像来源与许可](docs/MEDIA_CREDITS.md)，史料使用见 [内容政策](docs/CONTENT_POLICY.md)。

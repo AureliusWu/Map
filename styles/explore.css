@@ -252,6 +252,34 @@
   font-variant-numeric: tabular-nums;
 }
 
+.explore-page .active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.84rem;
+}
+
+.active-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding-inline: 0.7rem;
+}
+
+.active-filters button:not(.text-link) {
+  border: 1px solid #c2cdc2;
+  border-radius: 2rem;
+  background: #edf1e7;
+  color: var(--forest);
+}
+
+.active-filters button:not(.text-link):hover {
+  border-color: var(--forest);
+}
+
 .explore-page .place-list {
   gap: 0.48rem;
   margin: 0;

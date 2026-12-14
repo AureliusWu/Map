@@ -30,6 +30,9 @@ const icons = {
   site: Milestone,
 };
 
+type FilterKey =
+  "town" | "decade" | "district" | "category" | "images" | "view";
+
 const categories = Object.keys(categoryLabels) as Place["category"][];
 
 function PlaceCard({
@@ -256,19 +259,25 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
     pending.forEach((image) => observer.observe(image));
     return () => observer.disconnect();
   }, [visiblePlaces]);
-  const hasFilters = Boolean(
-    query.trim() ||
-    category ||
-    district ||
-    group ||
-    decade !== undefined ||
-    withImages ||
-    (scope && mapResults),
-  );
+  const activeFilters: { key: FilterKey; label: string }[] = [];
+  if (group) activeFilters.push({ key: "town", label: group.name });
+  if (decade !== undefined)
+    activeFilters.push({ key: "decade", label: timelineLabel });
+  if (category)
+    activeFilters.push({ key: "category", label: categoryLabels[category] });
+  if (district) activeFilters.push({ key: "district", label: district });
+  if (withImages) activeFilters.push({ key: "images", label: "有影像" });
+  const scopeActive = scope && mapResults?.scope === scope;
+  if (scopeActive)
+    activeFilters.push({
+      key: "view",
+      label: scope === "nearby" ? "附近 2 公里" : "当前视野",
+    });
+  const hasFilters = query.trim() || activeFilters.length > 0;
   const exploreSearch = params.toString();
 
   function updateParam(
-    name: "q" | "decade" | "category" | "district" | "town" | "images" | "pin",
+    name: "q" | Exclude<FilterKey, "view"> | "pin",
     value: string,
   ) {
     const next = new URLSearchParams(params);
@@ -276,6 +285,34 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
     else next.delete(name);
     if (name !== "pin") next.delete("pin");
     setParams(next, { replace: true });
+  }
+
+  function clearFilters() {
+    const next = new URLSearchParams(params);
+    for (const name of [
+      "q",
+      "town",
+      "decade",
+      "district",
+      "category",
+      "images",
+      "view",
+      "pin",
+    ])
+      next.delete(name);
+    setParams(next, { replace: true });
+  }
+
+  function removeFilter(key: FilterKey, button: HTMLButtonElement) {
+    // Keep keyboard focus near the results, without opening the mobile keyboard.
+    const adjacent = button.previousElementSibling ?? button.nextElementSibling;
+    if (activeFilters.length > 1 && adjacent instanceof HTMLButtonElement) {
+      adjacent.focus();
+    } else {
+      directory.current?.focus({ preventScroll: true });
+    }
+    if (key === "view") updateScope();
+    else updateParam(key, "");
   }
 
   function clearSearch() {
@@ -546,6 +583,37 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
               {visiblePlaces.length} 个地点
             </span>
           </div>
+          {activeFilters.length > 0 && (
+            <div
+              className="active-filters"
+              role="group"
+              aria-label="已选筛选条件"
+            >
+              {activeFilters.map(({ key, label }) => (
+                <button
+                  type="button"
+                  key={key}
+                  aria-label={`移除筛选：${label}`}
+                  onClick={(event) => removeFilter(key, event.currentTarget)}
+                >
+                  {label}
+                  <X size={14} aria-hidden="true" />
+                </button>
+              ))}
+              {(activeFilters.length > 1 || query.trim()) && (
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => {
+                    clearFilters();
+                    directory.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  清空全部条件
+                </button>
+              )}
+            </div>
+          )}
           {visiblePlaces.length > 0 ? (
             <ul className="place-list">
               {visiblePlaces.map((place) => (
@@ -577,12 +645,12 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                     type="button"
                     className="text-link"
                     onClick={() => {
-                      if (scope && mapResults) updateScope();
-                      else setParams({}, { replace: true });
+                      if (scopeActive) updateScope();
+                      else clearFilters();
                       searchInput.current?.focus();
                     }}
                   >
-                    {scope && mapResults ? "清除地图范围筛选" : "查看全部地点"}
+                    {scopeActive ? "清除地图范围筛选" : "查看全部地点"}
                   </button>
                   。
                 </p>

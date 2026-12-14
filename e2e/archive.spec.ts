@@ -74,6 +74,36 @@ test("旧称搜索保留在 URL 并支持清空和恢复列表", async ({ page }
   await expect(page.getByRole("article")).toHaveCount(content.places.length);
 });
 
+test("窄屏折叠筛选后可逐项移除并清空条件", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(
+    "/?q=江汉关&town=hankou&category=museum&images=1&pin=jianghan-customs-museum",
+  );
+  await page.getByRole("button", { name: /更多筛选/ }).click();
+  await expect(page.getByLabel("地点类别")).toBeHidden();
+  const filters = page.getByRole("group", { name: "已选筛选条件" });
+  await expect(filters).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await filters.getByRole("button", { name: "移除筛选：博物馆" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(
+    filters.getByRole("button", { name: "移除筛选：汉口" }),
+  ).toBeFocused();
+  await expect(page).toHaveURL(/town=hankou&images=1$/);
+  await page.reload();
+  await expect(
+    filters.getByRole("button", { name: "移除筛选：博物馆" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("searchbox")).toHaveValue("江汉关");
+  await filters.getByRole("button", { name: "清空全部条件" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(filters).toHaveCount(0);
+  await expect(page.getByRole("article")).toHaveCount(content.places.length);
+  await expect(
+    page.getByRole("region", { name: "地点档案", exact: true }),
+  ).toBeFocused();
+});
+
 test("三镇分区可分享，跨江地点在两岸都能查到", async ({ page }) => {
   await page.goto("/?town=hanyang");
   const town = page.getByLabel("档案分区");

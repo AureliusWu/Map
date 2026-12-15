@@ -18,6 +18,7 @@ for (const width of [390, 1366]) {
     const open = panel.getByRole("button", { name: "站内预览高德地图" });
     const close = panel.getByRole("button", { name: "关闭地图预览" });
     const frame = panel.locator("iframe");
+    const select = panel.getByRole("combobox", { name: "选择档案点位" });
     const target =
       "https://www.amap.com/ssr/embed/marker?markers=B001B08BC3&simple=1&platform=pc&src=ChronoMap";
     await expect(open).toBeVisible();
@@ -55,14 +56,25 @@ for (const width of [390, 1366]) {
     await page.getByRole("searchbox").fill("江汉关博物馆");
     await expect(frame).toHaveCount(0);
     await page.getByRole("button", { name: "清空搜索" }).click();
-    await panel.getByRole("combobox").selectOption("jianghan-customs-museum");
+    // The previously selected option is also present in the old, filtered
+    // list. Wait for React Router to render the *unfiltered* choices before
+    // selecting it again, otherwise the stale search can be written back.
+    await expect(page.getByRole("searchbox")).toHaveValue("");
+    await expect(
+      select.locator('option[value="hankou-water-tower"]'),
+    ).toHaveCount(1);
+    await select.selectOption("jianghan-customs-museum");
+    await expect(select).toHaveValue("jianghan-customs-museum");
     await expect(frame).toHaveCount(0);
     await open.click();
     await expect.poll(() => requests.length).toBe(4);
-    await panel.getByRole("combobox").selectOption("hankou-water-tower");
+    await select.selectOption("hankou-water-tower");
+    await expect(select).toHaveValue("hankou-water-tower");
     await expect(frame).toHaveCount(0);
-    await panel.getByRole("combobox").selectOption("jianghan-customs-museum");
+    await select.selectOption("jianghan-customs-museum");
+    await expect(page).toHaveURL(/pin=jianghan-customs-museum/);
     await page.reload();
+    await expect(select).toHaveValue("jianghan-customs-museum");
     await expect(open).toBeVisible();
     await expect(frame).toHaveCount(0);
     expect(requests.map(({ url }) => url)).toEqual(Array(4).fill(target));

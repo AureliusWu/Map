@@ -112,7 +112,7 @@ jobs:
           if (!published) throw Error("Published commit and version could not be verified");
           const browser = await chromium.launch({ headless: true });
           async function verifySite() {
-            if (process.env.AMAP_MODE === "list-only") {
+            if (process.env.AMAP_MODE === "point-directory") {
               const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
               let sdkRequested = false;
               await page.route("https://webapi.amap.com/**", route => {
@@ -120,15 +120,22 @@ jobs:
                 return route.abort();
               });
               await page.goto(base + "?v=" + expected, { waitUntil: "domcontentloaded", timeout: 60000 });
-              await page.getByText("地图尚未启用", { exact: true }).waitFor();
+              const points = page.getByRole("combobox", { name: "选择档案点位" });
+              await points.waitFor();
+              if (await points.locator("option").count() === 0) throw Error("Incomplete point directory");
+              await points.selectOption("jianghan-customs-museum");
+              await page.waitForURL(/pin=jianghan-customs-museum/);
+              const outbound = page.getByRole("link", { name: "在高德地图打开", exact: true });
+              await outbound.and(page.locator('a[href="https://www.amap.com/ssr/embed/marker?markers=B001B08BC3&simple=1&platform=pc&src=ChronoMap"]')).waitFor();
+              if (await page.locator("iframe").count()) throw Error("Unexpected embedded map");
               await page.getByRole("searchbox").fill("江汉关博物馆");
               await page.getByRole("link", { name: "江汉关博物馆", exact: true }).click();
               const heading = page.getByRole("heading", { name: "江汉关博物馆", level: 1, exact: true });
               await heading.waitFor();
               await page.reload();
               await heading.waitFor();
-              if (sdkRequested) throw Error("Unexpected map SDK request in list-only mode");
-              console.log("List-only search, archive and reload verified");
+              if (sdkRequested) throw Error("Unexpected map SDK request in point-directory mode");
+              console.log("Point directory, destination link, search, archive and reload verified");
               return;
             }
             const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -146,7 +153,7 @@ jobs:
             } catch {
               const text = await page.locator("#explore-map").innerText().catch(() => "unavailable");
               const state = text.includes("地图暂不可用") ? "SDK or map initialization failed" :
-                text.includes("地图尚未启用") ? "configuration unavailable" :
+                text.includes("地点索引") ? "configuration unavailable" :
                 text.includes("暂时无法定位") ? "POI lookup failed" : "map or markers not ready";
               throw Error(state + "; SDK HTTP status: " + sdkResponse);
             }

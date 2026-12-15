@@ -384,36 +384,6 @@ button {
   background: #c4dbab;
   border-radius: 50%;
 }
-.map-empty {
-  min-height: 295px;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-  gap: 0.55rem;
-  padding: 1.55rem 1.2rem;
-  background-image: radial-gradient(circle, #d5e7dd22 0.85px, transparent 1px);
-  background-size: 18px 18px;
-  background-position: center;
-}
-.map-icon {
-  display: grid;
-  place-items: center;
-  width: 55px;
-  height: 55px;
-  border: 1px solid #ffffff66;
-  border-radius: 50%;
-  margin-bottom: 0.45rem;
-  background: var(--forest);
-}
-.map-empty-title {
-  font: 750 1.32rem/1.35 var(--serif);
-}
-.map-empty-copy {
-  color: #e1e9df;
-  font-size: 0.84rem;
-  line-height: 1.65;
-}
 .map-panel-footer {
   border-top: 1px solid #ffffff29;
   color: #dde6d9;
@@ -701,9 +671,6 @@ button {
   .detail-grid {
     margin-top: 1.45rem;
     gap: 1.5rem;
-  }
-  .map-empty {
-    min-height: 185px;
   }
   .explore-page,
   .detail-page {

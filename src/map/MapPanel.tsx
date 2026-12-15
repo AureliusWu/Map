@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Focus,
   Layers,
-  List,
   LocateFixed,
   MapPin,
   Radar,
@@ -19,6 +18,7 @@ import {
   useState,
 } from "react";
 import { Link, useLocation } from "react-router";
+import { PointDirectory } from "./PointDirectory";
 import type { Place } from "../domain/schema";
 import { categoryLabels } from "../shared/labels";
 import type {
@@ -39,7 +39,7 @@ type Props = {
   onScopeIds: (scope: MapScope, ids: string[] | null) => void;
   onReset: () => void;
   onSelect: (id: string | null) => void;
-  onMarkers: (ids: string[] | null) => void;
+  onMarkers: (ids: string[] | null | "failed") => void;
 };
 
 export function MapPanel({
@@ -101,7 +101,7 @@ export function MapPanel({
   );
   const reportMapFailure = useEffectEvent(() => {
     setSession("failed");
-    onMarkers(null);
+    onMarkers("failed");
   });
   const mapEnabled = adapter.mode === "map";
   const failed = session === "failed";
@@ -188,7 +188,9 @@ export function MapPanel({
         <div className="map-panel-heading">
           <MapPin size={19} strokeWidth={1.65} aria-hidden="true" />
           <div>
-            <h2 id="map-title">档案地图</h2>
+            <h2 id="map-title">
+              {mapEnabled && !failed ? "档案地图" : "地点索引"}
+            </h2>
             <span>{area}</span>
           </div>
         </div>
@@ -198,13 +200,11 @@ export function MapPanel({
               data-active={(mapEnabled && !failed) || undefined}
               aria-hidden="true"
             />
-            {mapEnabled && !failed ? "高德地图" : "列表模式"}
+            {mapEnabled && !failed ? "高德地图" : "高德外链"}
           </span>
-          {mapEnabled && !failed && (
-            <a className="map-directory-jump" href="#explore-directory">
-              地点目录 <ArrowDown size={14} aria-hidden="true" />
-            </a>
-          )}
+          <a className="map-directory-jump" href="#explore-directory">
+            地点目录 <ArrowDown size={14} aria-hidden="true" />
+          </a>
         </div>
       </div>
       {mapEnabled && (
@@ -217,37 +217,32 @@ export function MapPanel({
           )}
         </div>
       )}
-      {(!mapEnabled || failed) && (
-        <div className="map-empty">
-          <div className="map-icon">
-            <List size={25} strokeWidth={1.5} aria-hidden="true" />
-          </div>
-          <p className="map-empty-title">
-            {failed ? "地图暂不可用" : "地图尚未启用"}
-          </p>
-          <p className="map-empty-copy">
-            {failed
-              ? "仍可搜索、筛选和查看地点档案。"
-              : "当前以列表模式展示，仍可搜索地点、浏览档案和影像。"}
-          </p>
-          {failed && (
-            <button
-              type="button"
-              className="map-retry"
-              onClick={() => {
-                setSession(null);
-                setProgress(null);
-                setTrafficEnabled(false);
-                setTrafficFailed(false);
-                setLocationStatus("idle");
-                onMarkers(null);
-                setAttempt((previous) => previous + 1);
-              }}
-            >
-              重新加载地图
-            </button>
-          )}
+      {failed && (
+        <div className="map-failure">
+          <p>地图暂不可用</p>
+          <button
+            type="button"
+            className="map-retry"
+            onClick={() => {
+              setSession(null);
+              setProgress(null);
+              setTrafficEnabled(false);
+              setTrafficFailed(false);
+              setLocationStatus("idle");
+              onMarkers(null);
+              setAttempt((previous) => previous + 1);
+            }}
+          >
+            重新加载地图
+          </button>
         </div>
+      )}
+      {(!mapEnabled || failed) && (
+        <PointDirectory
+          places={places}
+          selected={selected}
+          onSelect={onSelect}
+        />
       )}
       {mapEnabled && !failed && session && (
         <div className="map-actions">

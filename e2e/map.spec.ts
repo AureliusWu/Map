@@ -420,6 +420,15 @@ test("高德脚本不可用时继续搜索和打开档案", async ({ page }) => 
   await expect(page.getByText("地图暂不可用")).toBeVisible();
   await page.getByRole("searchbox").fill("夷玛街");
   await expect(page.getByRole("article")).toHaveCount(1);
+  await expect(
+    page.getByRole("combobox", { name: "选择档案点位" }),
+  ).toHaveValue("lihuangpi-road");
+  await expect(
+    page.getByRole("link", { name: "在高德地图打开" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.amap.com/ssr/embed/marker?markers=B001B0B59E&simple=1&platform=pc&src=ChronoMap",
+  );
   await page.getByRole("link", { name: "黎黄陂路街区" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "黎黄陂路街区" }),
@@ -443,6 +452,9 @@ test("地图加载失败后可在原页面重试", async ({ page }) => {
   const pins = page.getByLabel("地点地图").getByRole("button");
   await expect(pins).toHaveCount(14, { timeout: 10_000 });
   await expect(page.getByText("地图暂不可用")).toHaveCount(0);
+  await expect(
+    page.getByRole("combobox", { name: "选择档案点位" }),
+  ).toHaveCount(0);
 });
 
 test("手机端地图位于地点列表之前", async ({ page }) => {

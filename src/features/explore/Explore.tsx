@@ -18,6 +18,7 @@ import type { DecadeFilter, PlaceRepository } from "../../data/repository";
 import type { Place } from "../../domain/schema";
 import { formatDecade, formatTime } from "../../domain/time";
 import { mapAdapter, type MapScope } from "../../map/adapter";
+import { searchDestination } from "../../map/PointDirectory";
 import { MapPanel } from "../../map/MapPanel";
 import { categoryLabels, statusLabels } from "../../shared/labels";
 import { PageMeta } from "../../shared/PageMeta";
@@ -41,12 +42,14 @@ function PlaceCard({
   exploreSearch,
   selected,
   locate,
+  directoryMode,
 }: {
   place: Place;
   repository: PlaceRepository;
   exploreSearch: string;
   selected: boolean;
   locate: (() => void) | null;
+  directoryMode: boolean;
 }) {
   const Icon = icons[place.category];
   const firstDatedEvent = repository
@@ -105,12 +108,25 @@ function PlaceCard({
             <button
               className="locate-place"
               type="button"
-              aria-label={`在地图查看${place.name}`}
+              aria-label={`${directoryMode ? "查看点位" : "在地图查看"}${place.name}`}
               aria-pressed={selected}
               onClick={locate}
             >
-              <MapPin size={15} aria-hidden="true" /> 在地图查看
+              <MapPin size={15} aria-hidden="true" />{" "}
+              {directoryMode ? "查看点位" : "在地图查看"}
             </button>
+          )}
+          {directoryMode && !place.amapReference && (
+            <a
+              className="locate-place"
+              href={searchDestination(place.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`在高德搜索同名地点：${place.name}（结果未核对）`}
+              title="仅按名称搜索，结果未核对"
+            >
+              高德搜同名 <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
           )}
         </div>
         <ArrowUpRight
@@ -144,7 +160,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         )
     );
   }, [repository]);
-  const [markerIds, setMarkerIds] = useState<string[] | null>(null);
+  const [markers, setMarkerIds] = useState<string[] | null | "failed">(null);
+  const directoryMode = mapAdapter.mode === "list-only" || markers === "failed";
+  const markerIds = Array.isArray(markers) ? markers : null;
   const [moreFilters, setMoreFilters] = useState<boolean>();
   const [mapResults, setMapResults] = useState<{
     scope: MapScope;
@@ -324,10 +342,10 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   function locate(place: Place) {
     selectionRef.current?.(place.id);
     updateParam("pin", place.id);
-    if (window.matchMedia("(max-width: 800px)").matches) {
-      document
-        .getElementById("explore-map")
-        ?.scrollIntoView({ block: "start" });
+    if (directoryMode || window.matchMedia("(max-width: 800px)").matches) {
+      const map = document.getElementById("explore-map");
+      if (directoryMode) map?.focus({ preventScroll: true });
+      map?.scrollIntoView({ block: "start" });
     }
   }
 
@@ -550,9 +568,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
           </div>
         </div>
       </section>
-      <div
-        className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
-      >
+      <div className="explore-grid map-enabled">
         <MapPanel
           selectionRef={selectionRef}
           adapter={mapAdapter}
@@ -577,11 +593,9 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         >
           <div className="directory-header flex items-center justify-between gap-3">
             <h2 id="directory-title">地点档案</h2>
-            {mapAdapter.mode === "map" && (
-              <a className="text-link mobile-map-jump" href="#explore-map">
-                查看地图
-              </a>
-            )}
+            <a className="text-link mobile-map-jump" href="#explore-map">
+              {directoryMode ? "查看点位" : "查看地图"}
+            </a>
             <span role="status" className="result-count">
               {visiblePlaces.length} 个地点
             </span>
@@ -625,11 +639,15 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
                   place={place}
                   repository={repository}
                   exploreSearch={exploreSearch}
+                  directoryMode={directoryMode}
                   selected={
                     selected?.id === place.id &&
-                    Boolean(markerIds?.includes(place.id))
+                    (directoryMode
+                      ? Boolean(place.amapReference)
+                      : Boolean(markerIds?.includes(place.id)))
                   }
                   locate={
+                    (directoryMode && place.amapReference) ||
                     markerIds?.includes(place.id) ||
                     (markerIds && place.amapReference?.onDemand)
                       ? () => locate(place)

@@ -4,7 +4,8 @@ import { mapProxy } from "../src/map/serviceHost.ts";
 
 export function resolvePagesMap(key: string, host: string) {
   // A legacy Web Key does not constitute permission to embed a test code.
-  if (!host.trim()) return { mode: "list-only", serviceHost: "" } as const;
+  if (!host.trim())
+    return { mode: "point-directory", serviceHost: "" } as const;
   const serviceHost = mapProxy(host, true);
   if (!serviceHost || !key.trim())
     throw Error(
@@ -49,8 +50,8 @@ export function verifyPagesMap(
       bytes.includes("VITE_AMAP_TEST_SECURITY_CODE")
     )
       throw Error("Direct test configuration found in Pages output");
-    if (mode === "list-only" && key && bytes.includes(key))
-      throw Error("Unexpected map key in list-only output");
+    if (mode !== "proxy" && key && bytes.includes(key))
+      throw Error("Unexpected map key in point-directory output");
     if (file.name.endsWith(".js")) {
       hasKey ||= bytes.includes(key);
       hasHost ||= bytes.includes(config.serviceHost);

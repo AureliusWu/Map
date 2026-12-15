@@ -1,6 +1,6 @@
 import { ArrowUpRight, BookOpen, Search } from "lucide-react";
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { city } from "../../data/content";
 import type { PlaceRepository } from "../../data/repository";
 import { evidenceDecade, formatDecade } from "../../domain/time";
@@ -26,6 +26,17 @@ export default function Gallery({
   repository: PlaceRepository;
 }) {
   const [params, setParams] = useSearchParams();
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (!hash.startsWith("#gallery-image-")) return;
+    // Restore the exact archive link after the layout resets focus on route changes.
+    const frame = requestAnimationFrame(() => {
+      const link = document.getElementById(hash.slice(1));
+      link?.focus({ preventScroll: true });
+      link?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, key]);
   const latestFilters = useRef(params);
   useLayoutEffect(() => {
     latestFilters.current = params;
@@ -226,9 +237,13 @@ export default function Gallery({
                       </div>
                     )}
                     <Link
+                      id={`gallery-image-${image.id}`}
                       className="text-link gallery-place"
                       to={`/place/${place.slug}#media-heading`}
-                      state={{ imageSearch: params.toString() }}
+                      state={{
+                        imageSearch: params.toString(),
+                        imageId: image.id,
+                      }}
                     >
                       {place.name}档案{" "}
                       <ArrowUpRight size={15} aria-hidden="true" />

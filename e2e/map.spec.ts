@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readCityPackage } from "../scripts/content-io";
 
 test.use({ baseURL: "http://127.0.0.1:4174" });
@@ -11,6 +11,14 @@ const mockSdk = `
       constructor(host, options) {
         this.host = host;
         this.zoom = options.zoom;
+        if (options.scrollWheel) {
+          host.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            host.dispatchEvent(new Event("mock-map-zoomstart"));
+            this.zoom -= Math.sign(event.deltaY);
+            host.dispatchEvent(new Event("mock-map-zoomend"));
+          });
+        }
         host.dataset.wheelZoom = String(options.scrollWheel);
         host.dataset.touchZoom = String(options.touchZoom);
         host.dataset.doubleClickZoom = String(options.doubleClickZoom);
@@ -113,7 +121,7 @@ const mockSdk = `
           else callback("complete", {
             poiList: { pois: [{ id, location }] }
           });
-        }, 25);
+        }, window.mockPoiDelay?.(id) ?? 25);
       }
     }
   };
@@ -466,4 +474,95 @@ test("手机端地图位于地点列表之前", async ({ page }) => {
   expect(searchBounds).not.toBeNull();
   expect(searchBounds!.y).toBeLessThan(mapBounds!.y);
   expect(mapBounds!.y).toBeLessThan(directoryBounds!.y);
+});
+
+async function openDelayedPoint(page: Page) {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      mockPoiDelay: (id: string) => {
+        if (id !== "B0FFK4IHIB") return 25;
+        document.documentElement.dataset.poiRequested = "true";
+        return 4000;
+      },
+    });
+  });
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  await expect(map.getByRole("button").first()).toBeVisible();
+  await page.clock.runFor(7000);
+  await expect(map.getByRole("button")).toHaveCount(14);
+  return map;
+}
+
+test("延迟点位定位完成后不覆盖用户刚做的滚轮缩放", async ({ page }) => {
+  const map = await openDelayedPoint(page);
+  await page.getByRole("button", { name: "在地图查看巴公房子" }).click();
+  await expect(page).toHaveURL(/pin=banov-mansion/);
+  const pin = map.getByRole("button", { name: "巴公房子", exact: true });
+  await expect(pin).toHaveCount(0);
+  await map.hover();
+  await page.mouse.wheel(0, 120);
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await page.clock.runFor(5000);
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await page.mouse.wheel(0, -120);
+  await expect(map).toHaveAttribute("data-zoom", "15");
+  await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+  await expect(map).toHaveAttribute("data-zoom", "17");
+});
+
+async function selectAndZoom(target: Locator) {
+  // Do not wait for a route transition or the SDK request to start.
+  await target.evaluate((button) => {
+    (button as HTMLButtonElement).click();
+    const canvas = document.querySelector('[aria-label="地点地图"]')!;
+    canvas.dispatchEvent(
+      new WheelEvent("wheel", {
+        deltaY: 120,
+        cancelable: true,
+        bubbles: true,
+      }),
+    );
+  });
+}
+
+test("点击已定位标记后立即缩放会保留用户视野，再次点击仍能定位", async ({
+  page,
+}) => {
+  const map = await openDelayedPoint(page);
+  const pin = map.getByRole("button", { name: "汉口水塔" });
+  await selectAndZoom(pin);
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await pin.click();
+  await expect(map).toHaveAttribute("data-zoom", "17");
+});
+
+test("点击定位后立即滚轮缩放，在路由提交前也保留手动视野", async ({ page }) => {
+  const map = await openDelayedPoint(page);
+  await selectAndZoom(page.getByRole("button", { name: "在地图查看巴公房子" }));
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await expect(page).toHaveURL(/pin=banov-mansion/);
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-poi-requested",
+    "true",
+  );
+  await page.clock.runFor(5500);
+  await expect(
+    map.getByRole("button", { name: "巴公房子", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  // A repeat click is a new request even when the URL is unchanged.
+  await page.getByRole("button", { name: "在地图查看巴公房子" }).click();
+  await expect(map).toHaveAttribute("data-zoom", "17");
+  await map.hover();
+  await page.mouse.wheel(0, 120);
+  await expect(map).toHaveAttribute("data-zoom", "16");
+  await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+  await expect(map).toHaveAttribute("data-zoom", "17");
 });

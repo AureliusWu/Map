@@ -135,14 +135,14 @@ type AmapSdk = {
 declare global {
   interface Window {
     AMap?: AmapSdk;
-    _AMapSecurityConfig?: { serviceHost: string } | { securityJsCode: string };
+    _AMapSecurityConfig?: { serviceHost: string };
     chronomapAmapReady?: () => void;
   }
 }
 
 type Config = {
   webKey: string;
-  security: { serviceHost: string } | { securityJsCode: string };
+  security: { serviceHost: string };
   initialCenter?: Coordinate;
 };
 const waitMs = 10_000;
@@ -494,6 +494,8 @@ export async function mountAmap(
   let nextPoiStart = Promise.resolve();
   let revision = 0;
   let requestedSelection: string | null = null;
+  let selectionCamera = cameraRevision;
+  let pendingCamera: { id: string; revision: number } | undefined;
   let selected: string | null = null;
   let userMarker: AmapMarker | undefined;
   let traffic: AmapTraffic | undefined;
@@ -624,7 +626,13 @@ export async function mountAmap(
     entry.marker.setzIndex(active ? 130 : 120);
   }
 
-  function syncSelection() {
+  function syncSelection(id = requestedSelection) {
+    if (id !== requestedSelection) {
+      requestedSelection = id;
+      selectionCamera =
+        pendingCamera?.id === id ? pendingCamera.revision : cameraRevision;
+      pendingCamera = undefined;
+    }
     const active = requestedSelection
       ? markers.get(requestedSelection)
       : undefined;
@@ -635,8 +643,11 @@ export async function mountAmap(
     selected = next;
     if (active) {
       markSelected(active, true);
-      recordCameraChange();
-      map.setZoomAndCenter(17, active.point, true);
+      // A late POI response may mark the pin, but must not undo a newer pan or zoom.
+      if (selectionCamera === cameraRevision) {
+        recordCameraChange();
+        map.setZoomAndCenter(17, active.point, true);
+      }
       clusterPins();
     }
   }
@@ -710,6 +721,23 @@ export async function mountAmap(
   }
 
   return {
+    rememberSelectionCamera(id) {
+      // The URL can update before React commits the selected place. User
+      // gestures in that gap must win, just like gestures during POI lookup.
+      if (signal.aborted) return;
+      if (id !== requestedSelection) {
+        pendingCamera = { id, revision: cameraRevision };
+        return;
+      }
+      // Repeating the same explicit request does not cause a selection effect.
+      pendingCamera = undefined;
+      selectionCamera = cameraRevision;
+      const active = markers.get(id);
+      if (active) {
+        recordCameraChange();
+        map.setZoomAndCenter(17, active.point, true);
+      }
+    },
     watchScope(scope, onChange) {
       let previous: string[] | undefined;
       function update() {
@@ -777,16 +805,14 @@ export async function mountAmap(
         map.remove([userMarker]);
         userMarker = undefined;
       }
-      requestedSelection = null;
-      syncSelection();
+      syncSelection(null);
       recordCameraChange();
       fitVisible();
     },
     async setSelectedPlace(id) {
       if (signal.aborted || id === requestedSelection) return;
       const hadSelection = selected !== null;
-      requestedSelection = id;
-      syncSelection();
+      syncSelection(id);
       if (id === null && hadSelection) {
         recordCameraChange();
         fitVisible();
@@ -813,8 +839,7 @@ export async function mountAmap(
           changed = true;
         }
 
-        requestedSelection = selectedId;
-        syncSelection();
+        syncSelection(selectedId);
         report(true);
 
         await Promise.all(

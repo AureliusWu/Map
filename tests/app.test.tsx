@@ -50,7 +50,9 @@ describe("档案页面", () => {
   it("无地图服务时提供全部地点档案链接", async () => {
     go("/");
     expect(
-      await screen.findByText("地图需配置高德 Key，当前展示地点列表。"),
+      await screen.findByText(
+        "当前以列表模式展示，仍可搜索地点、浏览档案和影像。",
+      ),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(placeCount);
     for (const name of ["江汉关博物馆", "汉口水塔", "黎黄陂路街区"]) {
@@ -131,10 +133,10 @@ describe("地图适配器", () => {
     });
   });
 
-  it("临时直连仅在挂载时设置安全验证参数", async () => {
+  it("仅在挂载时设置代理地址，不写入浏览器安全码", async () => {
     const adapter = createMapAdapter({
       webKey: "test",
-      securityJsCode: "test-only",
+      serviceHost: "/_AMapService",
     });
     if (adapter.mode !== "map") throw new Error("地图未启用");
     expect(document.querySelector("script[src*='webapi.amap.com']")).toBeNull();
@@ -144,7 +146,7 @@ describe("地图适配器", () => {
       new AbortController().signal,
     );
     expect(window._AMapSecurityConfig).toEqual({
-      securityJsCode: "test-only",
+      serviceHost: window.location.origin + "/_AMapService",
     });
     const script = document.querySelector<HTMLScriptElement>(
       "script[src*='webapi.amap.com']",

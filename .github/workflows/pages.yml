@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -35,42 +35,13 @@ jobs:
         id: map_config
         env:
           AMAP_KEY: ${{ secrets.AMAP_WEB_KEY }}
-          AMAP_TEST_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
           AMAP_SERVICE_HOST: ${{ vars.AMAP_SERVICE_HOST }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { appendFileSync } from "node:fs";
-          const key = process.env.AMAP_KEY?.trim();
-          const testCode = process.env.AMAP_TEST_CODE?.trim();
-          const configuredHost = process.env.AMAP_SERVICE_HOST?.trim() || "";
-          let mode = "list-only";
-          let serviceHost = "";
-          if (configuredHost) {
-            if (!key) throw Error("AMap proxy requires AMAP_WEB_KEY");
-            const parsed = URL.canParse(configuredHost) ? new URL(configuredHost) : null;
-            if (
-              !parsed || !configuredHost.startsWith("https://") ||
-              /[\s?#]/u.test(configuredHost) || parsed.username || parsed.password ||
-              !parsed.pathname.endsWith("/_AMapService")
-            ) {
-              throw Error("AMAP_SERVICE_HOST must be an absolute HTTPS URL ending in /_AMapService without credentials, query or fragment");
-            }
-            mode = "proxy";
-            serviceHost = parsed.href;
-          } else if (key && testCode) {
-            mode = "test-direct";
-          } else if (key || testCode) {
-            throw Error("Configure AMAP_SERVICE_HOST with AMAP_WEB_KEY for production, or both test-direct credentials for temporary testing");
-          }
-          appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\nenabled=${mode !== "list-only"}\nservice_host=${serviceHost}\n`);
-          console.log("Pages map mode: " + mode);
-          if (mode === "test-direct") console.log("::warning::Temporary test-direct map. The test security code is browser-visible.");
-          NODE
+        run: node scripts/pages-map.ts resolve
       - name: Build website
         env:
           CHRONOMAP_BASE: /Map/
-          VITE_AMAP_WEB_KEY: ${{ steps.map_config.outputs.enabled == 'true' && secrets.AMAP_WEB_KEY || '' }}
-          VITE_AMAP_TEST_SECURITY_CODE: ${{ steps.map_config.outputs.mode == 'test-direct' && secrets.AMAP_TEST_SECURITY_CODE || '' }}
+          VITE_AMAP_WEB_KEY: ${{ steps.map_config.outputs.mode == 'proxy' && secrets.AMAP_WEB_KEY || '' }}
+          VITE_AMAP_TEST_SECURITY_CODE: ""
           VITE_AMAP_SERVICE_HOST: ${{ steps.map_config.outputs.service_host }}
         run: npm run build
       - name: Check deployable files
@@ -91,30 +62,8 @@ jobs:
         env:
           AMAP_MODE: ${{ steps.map_config.outputs.mode }}
           AMAP_KEY: ${{ secrets.AMAP_WEB_KEY }}
-          AMAP_TEST_CODE: ${{ secrets.AMAP_TEST_SECURITY_CODE }}
           AMAP_SERVICE_HOST: ${{ steps.map_config.outputs.service_host }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { readdirSync, readFileSync } from "node:fs";
-          const mode = process.env.AMAP_MODE;
-          const key = process.env.AMAP_KEY?.trim();
-          const testCode = process.env.AMAP_TEST_CODE?.trim();
-          const host = process.env.AMAP_SERVICE_HOST;
-          const js = readdirSync("dist/assets").filter((name) => name.endsWith(".js"))
-            .map((name) => readFileSync("dist/assets/" + name, "utf8")).join("\n");
-          if (mode !== "list-only" && (!key || !js.includes(key))) {
-            throw Error("AMap Web Key missing from the browser bundle");
-          }
-          if (mode === "test-direct") {
-            if (!testCode || !js.includes(testCode)) throw Error("AMap test code missing from the browser bundle");
-          } else if (testCode && js.includes(testCode)) {
-            throw Error("AMap test code found in the browser bundle outside test-direct mode");
-          }
-          if (mode === "proxy" && (!host || !js.includes(host))) {
-            throw Error("AMap service host missing from the browser bundle");
-          }
-          console.log("Compiled map configuration verified for " + mode);
-          NODE
+        run: node scripts/pages-map.ts verify
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -138,10 +87,8 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Install browser for live map verification
-        if: steps.map_config.outputs.enabled == 'true'
         run: npx playwright install --with-deps chromium
-      - name: Verify actual deployed map and points
-        if: steps.map_config.outputs.enabled == 'true'
+      - name: Verify deployed version and archive or live map
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           AMAP_MODE: ${{ steps.map_config.outputs.mode }}
@@ -164,7 +111,26 @@ jobs:
           }
           if (!published) throw Error("Published commit and version could not be verified");
           const browser = await chromium.launch({ headless: true });
-          try {
+          async function verifySite() {
+            if (process.env.AMAP_MODE === "list-only") {
+              const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+              let sdkRequested = false;
+              await page.route("https://webapi.amap.com/**", route => {
+                sdkRequested = true;
+                return route.abort();
+              });
+              await page.goto(base + "?v=" + expected, { waitUntil: "domcontentloaded", timeout: 60000 });
+              await page.getByText("地图尚未启用", { exact: true }).waitFor();
+              await page.getByRole("searchbox").fill("江汉关博物馆");
+              await page.getByRole("link", { name: "江汉关博物馆", exact: true }).click();
+              const heading = page.getByRole("heading", { name: "江汉关博物馆", level: 1, exact: true });
+              await heading.waitFor();
+              await page.reload();
+              await heading.waitFor();
+              if (sdkRequested) throw Error("Unexpected map SDK request in list-only mode");
+              console.log("List-only search, archive and reload verified");
+              return;
+            }
             const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
             let sdkResponse = "not observed";
             page.on("response", (response) => {
@@ -223,6 +189,9 @@ jobs:
             await page.getByLabel("地点地图").scrollIntoViewIfNeeded();
             if (!await page.getByLabel("地点地图").isVisible()) throw Error("Mobile map missing");
             console.log("Mobile viewport map present: true");
+          }
+          try {
+            await verifySite();
           } finally {
             await browser.close();
           }

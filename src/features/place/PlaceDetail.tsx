@@ -105,6 +105,7 @@ export default function PlaceDetail({
     state: {
       exploreSearch?: unknown;
       imageSearch?: unknown;
+      imageId?: unknown;
       researchSearch?: unknown;
       storySlug?: string;
     } | null;
@@ -138,6 +139,7 @@ export default function PlaceDetail({
   const story = state?.storySlug
     ? repository.findStoryBySlug(state.storySlug)
     : undefined;
+  const media = repository.listMedia(place);
   let back: { label: string; to: To } = {
     label: "返回地点档案",
     to: { pathname: "/", search: exploreSearch },
@@ -154,13 +156,17 @@ export default function PlaceDetail({
       },
     };
   } else if (imageSearch !== undefined) {
+    const image = media.find(({ id }) => id === state?.imageId);
     back = {
       label: "返回影像馆",
-      to: { pathname: "/images", search: imageSearch },
+      to: {
+        pathname: "/images",
+        search: imageSearch,
+        hash: image ? `#gallery-image-${image.id}` : "",
+      },
     };
   }
   const events = repository.listEvents(place);
-  const media = repository.listMedia(place);
   const cover = media.find(
     (entry) => entry.type === "image" && entry.reuseAllowed && entry.localPath,
   );

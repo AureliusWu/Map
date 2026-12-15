@@ -93,3 +93,63 @@ test("快速切换影像类型和年代会保留两项操作", async ({ page }) 
   await expect(page).toHaveURL(/\?decade=1870$/);
   await expect(page.getByRole("status")).toHaveText("1 条影像");
 });
+
+for (const [kind, width] of [
+  ["photos", 390],
+  ["archives", 1366],
+] as const) {
+  test(`从档案返回并刷新时定位原影像，更新筛选后清除定位（${kind}）`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`/images?kind=${kind}`);
+    const links = page.locator(".gallery-place");
+    const target = links.last();
+    const imageId = await page
+      .locator('.gallery-entry [id^="media-"]')
+      .last()
+      .getAttribute("id");
+    expect(imageId).toBeTruthy();
+    await target.click();
+    await expect(page.getByRole("heading", { name: "资料影像" })).toBeFocused();
+    await page.getByRole("link", { name: "返回影像馆" }).click();
+    await expect(page).toHaveURL(
+      `/images?kind=${kind}#gallery-image-${imageId!.slice(6)}`,
+    );
+    await expect(target).toBeFocused();
+    await expect(target).toBeInViewport();
+    await page.reload();
+    await expect(target).toBeFocused();
+    await expect(target).toBeInViewport();
+    await page.getByRole("button", { name: "清除筛选" }).click();
+    await expect(page).toHaveURL("/images");
+  });
+}
+
+for (const [kind, width] of [
+  ["photos", 390],
+  ["archives", 1366],
+] as const) {
+  test(`浏览器后退与前进保留影像馆的原位置（${kind}）`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`/images?kind=${kind}`);
+    const target = page.locator(".gallery-place").last();
+    const heading = page.getByRole("heading", { name: "资料影像" });
+    const historyLength = await page.evaluate(() => history.length);
+    await target.click();
+    await expect(heading).toBeFocused();
+    expect(await page.evaluate(() => history.length)).toBe(historyLength + 1);
+    await page.goBack();
+    await expect(target).toBeFocused();
+    await expect(target).toBeInViewport();
+    await page.goForward();
+    await expect(heading).toBeFocused();
+    await page.reload();
+    await expect(heading).toBeFocused();
+    await page.goBack();
+    await expect(target).toBeFocused();
+    await expect(target).toBeInViewport();
+    await page.getByRole("button", { name: "清除筛选" }).click();
+    await expect(page).toHaveURL("/images");
+  });
+}

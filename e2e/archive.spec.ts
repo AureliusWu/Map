@@ -286,6 +286,10 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
     page.getByRole("link", { name: "查看地点档案", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "站内预览高德地图" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(

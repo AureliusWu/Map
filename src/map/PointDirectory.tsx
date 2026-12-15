@@ -3,8 +3,9 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPinned,
+  RefreshCw,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { city } from "../data/content";
 import type { Place } from "../domain/schema";
@@ -18,6 +19,78 @@ export function searchDestination(name: string) {
     callnative: "0",
   });
   return `https://uri.amap.com/search?${query}`;
+}
+
+function MarkerPreview({
+  name,
+  url,
+  places,
+}: {
+  name: string;
+  url: string;
+  places: readonly Place[];
+}) {
+  // A shared pin is not consent to contact a third party. The parent keys this
+  // component by place ID and a filter change invalidates the request too.
+  const [request, setRequest] = useState<{
+    places: readonly Place[];
+    attempt: number;
+  }>();
+  const active = request?.places === places;
+  const toolbar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (active)
+      toolbar.current
+        ?.closest(".point-directory")
+        ?.scrollIntoView({ block: "start" });
+  }, [active]);
+  return (
+    <div className="marker-preview">
+      <div ref={toolbar} className="preview-toolbar">
+        <button
+          type="button"
+          className="preview-toggle"
+          aria-expanded={active}
+          aria-controls="map-preview"
+          onClick={() =>
+            setRequest(active ? undefined : { places, attempt: 0 })
+          }
+        >
+          {active ? "关闭地图预览" : "站内预览高德地图"}
+        </button>
+        {active ? (
+          <button
+            type="button"
+            onClick={() => setRequest({ places, attempt: request.attempt + 1 })}
+          >
+            <RefreshCw size={14} aria-hidden="true" />
+            重新加载
+          </button>
+        ) : (
+          <span>点击后连接高德</span>
+        )}
+      </div>
+      <div id="map-preview" hidden={!active}>
+        {active && (
+          <>
+            <iframe
+              key={request.attempt}
+              src={url}
+              title={`高德地图 · ${name}`}
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="geolocation 'none'; camera 'none'; microphone 'none'"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              allowFullScreen
+            />
+            <p>
+              按住 Ctrl 或 ⌘
+              滚轮缩放。若未显示或位置不符，请核对地址或在高德地图打开。
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function CopyAddress({ address }: { address: string }) {
@@ -88,6 +161,7 @@ export function PointDirectory({
       </div>
     );
   }
+  const url = `https://www.amap.com/ssr/embed/marker?markers=${point.amapReference.poiId}&simple=1&platform=pc&src=ChronoMap`;
   function move(step: number) {
     const next = points[index + step];
     if (next) onSelect(next.id);
@@ -140,7 +214,7 @@ export function PointDirectory({
       <div className="point-actions">
         <a
           className="open-point"
-          href={`https://www.amap.com/ssr/embed/marker?markers=${point.amapReference.poiId}&simple=1&platform=pc&src=ChronoMap`}
+          href={url}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -154,6 +228,12 @@ export function PointDirectory({
           查看地点档案 <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>
+      <MarkerPreview
+        key={point.id}
+        name={point.name}
+        url={url}
+        places={places}
+      />
     </div>
   );
 }

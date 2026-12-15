@@ -13,9 +13,9 @@ import {
 const key = "fixture-browser-key";
 const host = "https://map.example/proxy/_AMapService";
 
-it("旧 Web Key 单独存在时 Pages 仍只发布档案，不从工作流读取临时安全码", () => {
+it("旧 Web Key 单独存在时 Pages 使用点位索引，不从工作流读取临时安全码", () => {
   expect(resolvePagesMap(key, " ")).toEqual({
-    mode: "list-only",
+    mode: "point-directory",
     serviceHost: "",
   });
   const workflow = readFileSync(".github/workflows/pages.yml", "utf8");
@@ -95,10 +95,11 @@ it("验收编译结果时检查非脚本文件和模式，代理的 Key 与地�
     const js = join(dir, "app.js");
     const html = join(dir, "index.html");
     writeFileSync(js, "archive");
-    expect(() => verify("list-only")).not.toThrow();
+    expect(() => verify("point-directory")).not.toThrow();
     expect(() => verify("test-direct")).toThrow();
-    writeFileSync(html, key);
     expect(() => verify("list-only")).toThrow();
+    writeFileSync(html, key);
+    expect(() => verify("point-directory")).toThrow();
     expect(() => verify("proxy", host)).toThrow();
     writeFileSync(js, key + host);
     expect(() => verify("proxy", host)).not.toThrow();

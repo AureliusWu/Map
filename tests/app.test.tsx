@@ -50,9 +50,7 @@ describe("档案页面", () => {
   it("无地图服务时提供全部地点档案链接", async () => {
     go("/");
     expect(
-      await screen.findByText(
-        "当前以列表模式展示，仍可搜索地点、浏览档案和影像。",
-      ),
+      await screen.findByRole("combobox", { name: "选择档案点位" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("article")).toHaveLength(placeCount);
     for (const name of ["江汉关博物馆", "汉口水塔", "黎黄陂路街区"]) {

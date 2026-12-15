@@ -29,7 +29,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   });
   await page.goto("/");
   await expect(
-    page.getByText("当前以列表模式展示，仍可搜索地点、浏览档案和影像。"),
+    page.getByRole("combobox", { name: "选择档案点位" }),
   ).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(content.places.length);
   for (const { name, slug, events } of cases) {
@@ -130,7 +130,7 @@ test("三镇分区可分享，跨江地点在两岸都能查到", async ({ page 
   await town.selectOption("hankou");
   await expect(bridge).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: "既济水电公司宗关水厂旧址" }),
+    page.getByRole("link", { name: "既济水电公司宗关水厂旧址", exact: true }),
   ).toBeVisible();
 });
 
@@ -270,6 +270,20 @@ test("键盘可跳过导航、搜索并打开详情", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("checkbox", { name: "只看有影像的地点" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("combobox", { name: "选择档案点位" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "在高德地图打开" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "复制地址" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "查看地点档案", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "江汉关博物馆" })).toBeFocused();

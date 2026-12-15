@@ -1,11 +1,13 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, searchForWorkspaceRoot } from "vite";
+import { checkMapBuild } from "./scripts/pages-map.ts";
 import { cityDirectories, readCityPackage } from "./scripts/content-io.ts";
 import { createResearchData, researchDataPath } from "./src/data/research.ts";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const root = process.cwd();
+  if (command === "build") checkMapBuild(loadEnv(mode, root, "VITE_"));
   const { directory, publicDir } = cityDirectories(root);
   const archiveDirectory = directory.replaceAll("\\", "/") + "/";
   const cityId = readCityPackage(root).city.id;

@@ -11,6 +11,14 @@ const mockSdk = `
       constructor(host, options) {
         this.host = host;
         this.zoom = options.zoom;
+        if (options.scrollWheel) {
+          host.addEventListener("wheel", (event) => {
+            event.preventDefault();
+            host.dispatchEvent(new Event("mock-map-zoomstart"));
+            this.zoom -= Math.sign(event.deltaY);
+            host.dispatchEvent(new Event("mock-map-zoomend"));
+          });
+        }
         host.dataset.wheelZoom = String(options.scrollWheel);
         host.dataset.touchZoom = String(options.touchZoom);
         host.dataset.doubleClickZoom = String(options.doubleClickZoom);
@@ -113,7 +121,7 @@ const mockSdk = `
           else callback("complete", {
             poiList: { pois: [{ id, location }] }
           });
-        }, 25);
+        }, window.mockPoiDelay?.(id) ?? 25);
       }
     }
   };
@@ -466,4 +474,35 @@ test("手机端地图位于地点列表之前", async ({ page }) => {
   expect(searchBounds).not.toBeNull();
   expect(searchBounds!.y).toBeLessThan(mapBounds!.y);
   expect(mapBounds!.y).toBeLessThan(directoryBounds!.y);
+});
+
+test("延迟点位定位完成后不覆盖用户刚做的滚轮缩放", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      mockPoiDelay: (id: string) => (id === "B0FFK4IHIB" ? 4000 : 25),
+    });
+  });
+  await page.route(sdkUrl, (route) =>
+    route.fulfill({ contentType: "application/javascript", body: mockSdk }),
+  );
+  await page.goto("/");
+  const map = page.getByLabel("地点地图");
+  await expect(map.getByRole("button").first()).toBeVisible();
+  await page.clock.runFor(7000);
+  await expect(map.getByRole("button")).toHaveCount(14);
+  await page.getByRole("button", { name: "在地图查看巴公房子" }).click();
+  await expect(page).toHaveURL(/pin=banov-mansion/);
+  const pin = map.getByRole("button", { name: "巴公房子", exact: true });
+  await expect(pin).toHaveCount(0);
+  await map.hover();
+  await page.mouse.wheel(0, 120);
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await page.clock.runFor(5000);
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(map).toHaveAttribute("data-zoom", "14");
+  await page.mouse.wheel(0, -120);
+  await expect(map).toHaveAttribute("data-zoom", "15");
+  await page.getByRole("button", { name: "在地图查看汉口水塔" }).click();
+  await expect(map).toHaveAttribute("data-zoom", "17");
 });

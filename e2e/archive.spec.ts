@@ -29,7 +29,7 @@ test("在无地图配置时浏览全部档案及其史料", async ({ page }) => 
   });
   await page.goto("/");
   await expect(
-    page.getByText("地图需配置高德 Key，当前展示地点列表。"),
+    page.getByText("当前以列表模式展示，仍可搜索地点、浏览档案和影像。"),
   ).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(content.places.length);
   for (const { name, slug, events } of cases) {

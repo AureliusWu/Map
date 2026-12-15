@@ -1,6 +1,12 @@
 import { ArrowUpRight, BookOpen, Search } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Link, useLocation, useSearchParams } from "react-router";
+import {
+  type MouseEvent,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { city } from "../../data/content";
 import type { PlaceRepository } from "../../data/repository";
 import { evidenceDecade, formatDecade } from "../../domain/time";
@@ -26,7 +32,25 @@ export default function Gallery({
   repository: PlaceRepository;
 }) {
   const [params, setParams] = useSearchParams();
-  const { hash, key } = useLocation();
+  const { hash, key, search, state } = useLocation();
+  const navigate = useNavigate();
+
+  function rememberImage(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    const anchor = `#${event.currentTarget.id}`;
+    if (hash === anchor) return;
+    // Mark this entry before Link pushes the archive. Back needs no extra step.
+    void navigate({ search, hash: anchor }, { replace: true, state });
+  }
+
   useEffect(() => {
     if (!hash.startsWith("#gallery-image-")) return;
     // Restore the exact archive link after the layout resets focus on route changes.
@@ -239,6 +263,7 @@ export default function Gallery({
                     <Link
                       id={`gallery-image-${image.id}`}
                       className="text-link gallery-place"
+                      onClick={rememberImage}
                       to={`/place/${place.slug}#media-heading`}
                       state={{
                         imageSearch: params.toString(),

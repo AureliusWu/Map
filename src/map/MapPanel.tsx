@@ -207,7 +207,7 @@ export function MapPanel({
           <p className="map-empty-copy">
             {failed
               ? "仍可搜索、筛选和查看地点档案。"
-              : "地图需配置高德 Key，当前展示地点列表。"}
+              : "当前以列表模式展示，仍可搜索地点、浏览档案和影像。"}
           </p>
           {failed && (
             <button

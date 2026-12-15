@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { expect, it } from "vitest";
+import { join, resolve } from "node:path";
+import { expect, it, vi } from "vitest";
+import viteConfig from "../vite.config";
 import {
   checkMapBuild,
   resolvePagesMap,
@@ -63,6 +64,26 @@ it("普通静态构建拒绝测试安全码和无代理的 Key，允许同源代
         VITE_AMAP_SERVICE_HOST: serviceHost,
       }),
     ).toThrow(/VITE_AMAP_TEST_SECURITY_CODE/);
+  }
+});
+
+it("开发服务器读取旧 .env.local 时拒绝把测试码注入浏览器模块", () => {
+  const dir = mkdtempSync(join(tmpdir(), "chronomap-vite-"));
+  vi.stubEnv("CHRONOMAP_CITY_DIR", resolve("content"));
+  const cwd = vi.spyOn(process, "cwd").mockReturnValue(dir);
+  vi.stubEnv("VITE_AMAP_TEST_SECURITY_CODE", undefined);
+  try {
+    writeFileSync(
+      join(dir, ".env.local"),
+      "VITE_AMAP_TEST_SECURITY_CODE=fixture-legacy-code\n",
+    );
+    expect(() => viteConfig({ command: "serve", mode: "development" })).toThrow(
+      /VITE_AMAP_TEST_SECURITY_CODE/,
+    );
+  } finally {
+    cwd.mockRestore();
+    vi.unstubAllEnvs();
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

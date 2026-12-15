@@ -495,6 +495,7 @@ export async function mountAmap(
   let revision = 0;
   let requestedSelection: string | null = null;
   let selectionCamera = cameraRevision;
+  let pendingCamera: { id: string; revision: number } | undefined;
   let selected: string | null = null;
   let userMarker: AmapMarker | undefined;
   let traffic: AmapTraffic | undefined;
@@ -628,7 +629,9 @@ export async function mountAmap(
   function syncSelection(id = requestedSelection) {
     if (id !== requestedSelection) {
       requestedSelection = id;
-      selectionCamera = cameraRevision;
+      selectionCamera =
+        pendingCamera?.id === id ? pendingCamera.revision : cameraRevision;
+      pendingCamera = undefined;
     }
     const active = requestedSelection
       ? markers.get(requestedSelection)
@@ -718,6 +721,23 @@ export async function mountAmap(
   }
 
   return {
+    rememberSelectionCamera(id) {
+      // The URL can update before React commits the selected place. User
+      // gestures in that gap must win, just like gestures during POI lookup.
+      if (signal.aborted) return;
+      if (id !== requestedSelection) {
+        pendingCamera = { id, revision: cameraRevision };
+        return;
+      }
+      // Repeating the same explicit request does not cause a selection effect.
+      pendingCamera = undefined;
+      selectionCamera = cameraRevision;
+      const active = markers.get(id);
+      if (active) {
+        recordCameraChange();
+        map.setZoomAndCenter(17, active.point, true);
+      }
+    },
     watchScope(scope, onChange) {
       let previous: string[] | undefined;
       function update() {

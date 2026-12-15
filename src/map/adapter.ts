@@ -23,6 +23,7 @@ export type VisitRoute = {
 };
 
 export interface MapSession {
+  rememberSelectionCamera: (id: string) => void;
   resetView: () => void;
   setTraffic?: (enabled: boolean) => void;
   locate?: () => Promise<"found" | "unavailable" | "canceled">;

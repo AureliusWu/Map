@@ -128,6 +128,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const searchInput = useRef<HTMLInputElement>(null);
+  const selectionRef = useRef<(id: string) => void>(null);
   const directory = useRef<HTMLElement>(null);
   const cover = useMemo(() => {
     const bridge = repository.findPlaceBySlug("wuhan-yangtze-bridge");
@@ -321,6 +322,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
   }
 
   function locate(place: Place) {
+    selectionRef.current?.(place.id);
     updateParam("pin", place.id);
     if (window.matchMedia("(max-width: 800px)").matches) {
       document
@@ -552,6 +554,7 @@ export function Explore({ repository }: { repository: PlaceRepository }) {
         className={`explore-grid${mapAdapter.mode === "map" ? " map-enabled" : ""}`}
       >
         <MapPanel
+          selectionRef={selectionRef}
           adapter={mapAdapter}
           area={district ?? group?.name ?? city.name}
           places={places}

@@ -16,7 +16,7 @@ export function resolvePagesMap(key: string, host: string) {
 export function checkMapBuild(env: Record<string, string | undefined>) {
   if (env.VITE_AMAP_TEST_SECURITY_CODE?.trim())
     throw Error(
-      "Remove VITE_AMAP_TEST_SECURITY_CODE before building. Use a server-side proxy.",
+      "Remove VITE_AMAP_TEST_SECURITY_CODE before serving or building. Use a server-side proxy.",
     );
   if (
     env.VITE_AMAP_WEB_KEY?.trim() &&

@@ -5,9 +5,10 @@ import { checkMapBuild } from "./scripts/pages-map.ts";
 import { cityDirectories, readCityPackage } from "./scripts/content-io.ts";
 import { createResearchData, researchDataPath } from "./src/data/research.ts";
 
-export default defineConfig(({ mode, command }) => {
+export default defineConfig(({ mode }) => {
   const root = process.cwd();
-  if (command === "build") checkMapBuild(loadEnv(mode, root, "VITE_"));
+  // Vite also injects VITE_* into transformed modules on the dev server.
+  checkMapBuild(loadEnv(mode, root, "VITE_"));
   const { directory, publicDir } = cityDirectories(root);
   const archiveDirectory = directory.replaceAll("\\", "/") + "/";
   const cityId = readCityPackage(root).city.id;

@@ -9,7 +9,15 @@ import {
   Radar,
   ScanLine,
 } from "lucide-react";
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import {
+  type Ref,
+  useEffect,
+  useEffectEvent,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Link, useLocation } from "react-router";
 import type { Place } from "../domain/schema";
 import { categoryLabels } from "../shared/labels";
@@ -21,6 +29,7 @@ import type {
 } from "./adapter";
 
 type Props = {
+  selectionRef: Ref<MapSession["rememberSelectionCamera"]>;
   adapter: MapAdapter;
   area: string;
   places: readonly Place[];
@@ -34,6 +43,7 @@ type Props = {
 };
 
 export function MapPanel({
+  selectionRef,
   adapter,
   area,
   places,
@@ -81,7 +91,10 @@ export function MapPanel({
   const [locationStatus, setLocationStatus] = useState<
     "idle" | "locating" | "found" | "unavailable"
   >("idle");
-  const selectPlace = useEffectEvent((id: string) => onSelect(id));
+  const selectPlace = useEffectEvent((id: string) => {
+    if (session && session !== "failed") session.rememberSelectionCamera(id);
+    onSelect(id);
+  });
   const updateMarkers = useEffectEvent((ids: string[]) => onMarkers(ids));
   const reportScope = useEffectEvent((scope: MapScope, ids: string[] | null) =>
     onScopeIds(scope, ids),
@@ -125,6 +138,14 @@ export function MapPanel({
       reportScope(scope, null);
     };
   }, [scope, session]);
+
+  useImperativeHandle(
+    selectionRef,
+    () => (id) => {
+      if (session && session !== "failed") session.rememberSelectionCamera(id);
+    },
+    [session],
+  );
 
   const selectedId = selected?.id ?? null;
   const readSelection = useEffectEvent(() => selectedId);

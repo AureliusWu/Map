@@ -389,6 +389,7 @@
 }
 
 .point-directory {
+  scroll-margin-top: 0.85rem;
   display: grid;
   gap: 0.8rem;
   padding: 1.15rem;
@@ -472,6 +473,42 @@
 .point-directory .open-point:hover {
   background: #ffe1c8;
   color: var(--forest);
+}
+.marker-preview {
+  min-width: 0;
+  color: #d8e7df;
+  font-size: 0.78rem;
+}
+.preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+}
+.preview-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #ffffff65;
+  border-radius: 0.35rem;
+  color: #fff9ef;
+}
+.preview-toolbar button:hover {
+  background: #284d48;
+}
+.marker-preview iframe {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 52svh, 30rem);
+  margin: 0.65rem 0;
+  border: 0;
+  background: var(--light-paper);
+}
+.explore-page .map-panel:has(.marker-preview iframe) {
+  position: static;
 }
 .map-failure {
   font-size: 0.85rem;
@@ -560,7 +597,19 @@
     min-height: 1.45rem;
   }
 
+  .explore-controls {
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    margin-top: 0.65rem;
+  }
+  .explore-refinements {
+    padding-top: 0.5rem;
+  }
+  .explore-page .explore-grid {
+    margin-top: 0.7rem;
+  }
   .explore-control-row {
+    gap: 0.45rem;
     grid-template-columns: minmax(0, 1fr);
   }
 

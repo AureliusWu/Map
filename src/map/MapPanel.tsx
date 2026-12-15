@@ -200,7 +200,7 @@ export function MapPanel({
               data-active={(mapEnabled && !failed) || undefined}
               aria-hidden="true"
             />
-            {mapEnabled && !failed ? "高德地图" : "高德外链"}
+            {mapEnabled && !failed ? "高德地图" : "按需预览"}
           </span>
           <a className="map-directory-jump" href="#explore-directory">
             地点目录 <ArrowDown size={14} aria-hidden="true" />
